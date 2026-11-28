@@ -523,6 +523,9 @@ footer{padding-bottom:105px}
 }
 .tape .bottom-ticker-dot{background:#31c38d;box-shadow:0 0 0 4px rgba(49,195,141,.18)}
 .tape .bottom-ticker-tv{min-width:0;flex:1;height:40px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);overflow:hidden;padding:0 2px}
+.tape .tv-market-bottom .tradingview-widget-container,
+.tape .tv-market-bottom .tradingview-widget-container__widget{height:40px;min-height:40px;width:100%}
+.tape .tv-market-bottom iframe{height:40px!important;min-height:40px!important}
 .tape .bottom-ticker-status{
   flex:none;padding:0 12px;height:34px;display:inline-flex;align-items:center;justify-content:center;
   border-radius:999px;border:1px solid rgba(63,211,155,.18);background:rgba(63,211,155,.09);color:#9deac9;
@@ -537,6 +540,9 @@ footer{padding-bottom:105px}
   .glass-bottom-tv{padding:0 8px;gap:8px}
   .tape .bottom-ticker-label{padding:0 10px;font-size:10px}
   .tape .bottom-ticker-tv{height:38px}
+  .tape .tv-market-bottom .tradingview-widget-container,
+  .tape .tv-market-bottom .tradingview-widget-container__widget,
+  .tape .tv-market-bottom iframe{height:38px!important;min-height:38px!important}
   .tape .bottom-ticker-status{display:none}
 }
 @media(max-width:520px){

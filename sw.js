@@ -1,11 +1,11 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-28-tape-fit';
+const CACHE='ict-shell-2026-11-28-compact-tape';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-unity.js?v=7.0.71-tools-nav",
  "./platform.js?v=7.0.71-tools-nav",
  "./platform.css?v=7.0.71-tools-nav",
- "./ict-market-tape.js?v=7.0.72-tape-fit",
+ "./ict-market-tape.js?v=7.0.70-market-tape",
  "./",
  "./academy-learning.css?v=6.8.81",
  "./analysis-lifecycle.css?v=6.8.61",
@@ -36,7 +36,7 @@ const CORE=[
  "./assets/XAGUSD.html",
  "./assets/XAUUSD.html",
  "./bento-glass.css?v=6.8.5",
- "./bottom-bars-order.css?v=7.0.72-tape-fit",
+ "./bottom-bars-order.css?v=7.0.73-compact-tape",
  "./daily-readiness-6885.css?v=6.8.85",
  "./decision-center.html",
  "./design-consistency.css?v=7.0.51-shared-design",
@@ -204,7 +204,7 @@ const CORE=[
  "./smart-desk.html",
  "./smart-desk.js",
  "./smart-weekly-agenda.css?v=6833",
- "./style.css?v=7.0.72-tape-fit",
+ "./style.css?v=7.0.61-agenda",
  "./theme-surfaces.css?v=6.8.14",
  "./tools.html",
  "./trade-flow-links-6886.css?v=6.8.86",
