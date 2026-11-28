@@ -21,6 +21,7 @@ function updateCurrent(){
  const active=new URL(page==='index.html'?'./'+(location.hash||'#home'):page,base).href;
  for(const a of links.querySelectorAll('a')){
   if(a.href===active)a.setAttribute('aria-current','page');
+  else if(document.body.hasAttribute('data-ict-tools-navigation')&&a.dataset.navIcon==='more')a.setAttribute('aria-current','location');
   else a.removeAttribute('aria-current');
  }
 }

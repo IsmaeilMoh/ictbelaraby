@@ -3,6 +3,7 @@
 const page=location.pathname.split('/').pop()||'index.html';
 const base=new URL('./',document.currentScript.src).href;
 const theme=window.ICTTheme;
+const toolsNavigation=document.body.hasAttribute('data-ict-tools-navigation');
 function syncTheme(){if(theme)theme.apply()}
 function icon(name,box=false){const inner=(window.ICTSharedIcons&&window.ICTSharedIcons.makeIcon(name))||document.createElement('span');if(box){const outer=document.createElement('span');outer.className='uii-iconbox';outer.append(inner);return outer}return inner;}
 const quick=[['home','الرئيسية','#home'],['markets','الأسواق','#markets'],['agenda','الأجندة','#agenda'],['recs','التوصيات','#recs']];
@@ -30,7 +31,7 @@ function makeDock(){
  // Original bottom navigation, with the same More destination as the homepage.
  document.querySelectorAll('.ict65-dock,.ict65-sheet,.ict65-dim,.ict-unity-dock,.ict-unity-sheet,.ict-unity-dim').forEach(n=>n.remove());
  document.body.classList.remove('ict65-has-dock','ict-unity-more-open');
- const dock=document.createElement('nav');dock.className=page==='tools.html'?'mobile-bottom':'ict-unity-dock';dock.setAttribute('aria-label','التنقل السريع');
+ const dock=document.createElement('nav');dock.className=toolsNavigation?'mobile-bottom':'ict-unity-dock';dock.setAttribute('aria-label','التنقل السريع');
  quick.forEach(([key,label,path])=>{
   const a=link(key,label,base+path);const original=a.firstChild;if(original){a.removeChild(original);a.prepend(icon(key,true));}
   dock.append(a);
@@ -38,7 +39,7 @@ function makeDock(){
  const [key,label,path]=toolsRoute;
  const more=link(key,label,base+path);
  const oldIcon=more.firstChild;if(oldIcon)oldIcon.remove();more.prepend(icon('more',true));
- if(page==='tools.html')more.setAttribute('aria-current','page');
+ if(toolsNavigation)more.setAttribute('aria-current',page==='tools.html'?'page':'location');
  more.setAttribute('aria-label','الأدوات — دليل أقسام الموقع');dock.append(more);
  document.body.append(dock);document.body.dataset.ictNavOwner='unity';
 }
