@@ -22,7 +22,7 @@ html{scroll-padding-top:22px}
 /* 6.8.78: hide shared upper toolbar on ALL mobile site pages. Laptop keeps existing bar. */
 @media(max-width:760px){.ict54-hub{display:none!important}}
 
-/* Tools uses the homepage navigation treatment with its own active destination. */
+/* Use the homepage navigation treatment throughout the Tools sections. */
 body[data-ict-tools-navigation] > .ict54-hub {
   box-sizing:border-box;
   color:var(--ict-text);
@@ -43,10 +43,13 @@ body[data-ict-tools-navigation] .ict54-hub a:is(:hover,:focus-visible) {
   background:var(--ict-hover);
   color:var(--ict-highlight);
 }
-body[data-ict-tools-navigation] .ict54-hub a[aria-current="page"] {
+body[data-ict-tools-navigation] .ict54-hub a:is([aria-current="page"],[aria-current="location"]) {
   background:color-mix(in srgb,var(--ict-accent) 15%,var(--ict-card));
   border-color:color-mix(in srgb,var(--ict-accent) 56%,var(--ict-border));
   color:var(--ict-highlight);
+}
+@media screen and (min-width:761px) {
+  body[data-ict-tools-navigation] > .ict54-hub {display:block}
 }
 body[data-ict-tools-navigation] .mobile-bottom {display:none}
 @media(max-width:760px) {
@@ -77,14 +80,15 @@ body[data-ict-tools-navigation] .mobile-bottom {display:none}
     min-width:0;
     padding:4px 2px;
     border-radius:6px;
-    color:light-dark(var(--ict-muted),#a3b1a8);
+    color:light-dark(var(--ict-muted),#a3b1a8)!important;
     font-size:11px;
+    line-height:1.82;
     text-align:center;
     text-decoration:none;
     touch-action:manipulation;
   }
-  body[data-ict-tools-navigation] .mobile-bottom a[aria-current="page"] {
-    color:light-dark(var(--ict-text),#f1f6f1);
+  body[data-ict-tools-navigation] .mobile-bottom a:is([aria-current="page"],[aria-current="location"]) {
+    color:light-dark(var(--ict-text),#f1f6f1)!important;
     background:light-dark(var(--ict-hover),#27382e);
     font-weight:700;
   }

@@ -1,7 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-28-market-tape';
+const CACHE='ict-shell-2026-11-28-tools-nav';
 const PREFIX='ict-shell-';
 const CORE=[
+ "./site-unity.js?v=7.0.71-tools-nav",
+ "./platform.js?v=7.0.71-tools-nav",
+ "./platform.css?v=7.0.71-tools-nav",
  "./ict-market-tape.js?v=7.0.70-market-tape",
  "./",
  "./academy-learning.css?v=6.8.81",
