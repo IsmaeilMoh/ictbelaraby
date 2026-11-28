@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-28-shared-selects';
+const CACHE='ict-shell-2026-11-28-tools-navigation';
 const PREFIX='ict-shell-';
 const CORE=[
  "./",
@@ -178,6 +178,7 @@ const CORE=[
  "./notify-luxury.js?v=6.8.30",
  "./ops-room-fix.css?v=6.8.5",
  "./platform.css?v=5.4.0",
+ "./platform.css?v=5.4.2-tools-navigation",
  "./platform.js?v=5.4.1-navigation",
  "./push-config.js",
  "./push.js",
@@ -194,6 +195,7 @@ const CORE=[
  "./site-unity.css?v=6.8.34",
  "./site-unity.css?v=6.9.19.4",
  "./site-unity.js?v=7.0.58-navigation",
+ "./site-unity.js?v=7.0.68-tools-navigation",
  "./site-visual-system.css?v=7.0.51-shared-design",
  "./smart-desk.html",
  "./smart-desk.js",
