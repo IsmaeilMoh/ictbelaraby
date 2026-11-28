@@ -21,7 +21,7 @@
     isolation:isolate;
   }
   .ict-bottom-stack > .tape,
-  .ict-bottom-stack > .mobile-bottom{
+  .ict-bottom-stack > :is(.mobile-bottom,.ict-unity-dock){
     position:relative!important;
     inset:auto!important;
     top:auto!important;
@@ -36,7 +36,7 @@
     flex-shrink:0;
   }
   .ict-bottom-stack > .tape{order:0;z-index:1}
-  .ict-bottom-stack > .mobile-bottom{
+  .ict-bottom-stack > :is(.mobile-bottom,.ict-unity-dock){
     order:1;
     z-index:2;
     /* Respect bottom system gesture area in installed PWA mode. */
@@ -46,4 +46,77 @@
   /* Keep page/footer accessible when two bars occupy the bottom of the screen. */
   body{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
   html{scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Standalone tool pages use the same compact tape without loading homepage CSS. */
+.ict-tools-bottom-stack .tape {
+  box-sizing:border-box;
+  position:fixed;
+  inset:auto clamp(10px,2.1vw,32px) 10px;
+  z-index:30;
+  height:58px;
+  border:1px solid var(--ict-border);
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(32,39,43,.96),rgba(18,24,28,.97)),var(--ict-card2);
+  box-shadow:0 15px 36px rgba(5,13,17,.27),inset 0 1px rgba(255,255,255,.06);
+}
+.ict-tools-bottom-stack .glass-bottom-tv {
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  height:100%;
+  padding:0 8px;
+}
+.ict-tools-bottom-stack .bottom-ticker-label {
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:7px;
+  height:34px;
+  padding:0 11px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:10px;
+  background:rgba(255,255,255,.075);
+  color:#f2f8f5;
+  font:800 10px/1 Inter,Arial,sans-serif;
+  white-space:nowrap;
+}
+.ict-tools-bottom-stack .bottom-ticker-dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#56dfaa;
+  box-shadow:0 0 0 4px rgba(56,211,148,.12);
+}
+.ict-tools-bottom-stack .bottom-ticker-tv {display:flex;align-items:center;flex:1;min-width:0}
+.ict-tools-bottom-stack .tv-compact-tape {display:block;width:100%;min-width:0;color-scheme:dark}
+.ict-tools-bottom-stack .tv-ticker-fallback {color:#dcece4;font-size:12px;line-height:1.35}
+.ict-tools-bottom-stack .bottom-ticker-brand {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:38px;
+  height:38px;
+  padding:3px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 2px 7px rgba(0,0,0,.22);
+}
+.ict-tools-bottom-stack .bottom-ticker-brand img {display:block;width:100%;height:100%;object-fit:contain;border-radius:6px}
+@media(min-width:761px) {
+  body.ict-has-market-tape {padding-bottom:78px}
+}
+@media(max-width:760px) {
+  .ict-tools-bottom-stack .tape {height:55px}
+  .ict-tools-bottom-stack .glass-bottom-tv {gap:6px;padding:0 6px}
+  .ict-tools-bottom-stack .bottom-ticker-label {height:31px;padding:0 7px;font-size:9px}
+  .ict-tools-bottom-stack .bottom-ticker-brand {width:33px;height:33px;border-radius:9px}
+  body.ict-has-market-tape[data-ict-nav-owner="unity"] {padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
+}
+@media print {
+  .ict-tools-bottom-stack {display:none!important}
 }

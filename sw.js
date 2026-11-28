@@ -1,13 +1,14 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-28-social-glass';
+const CACHE='ict-shell-2026-11-28-market-tape';
 const PREFIX='ict-shell-';
 const CORE=[
+ "./ict-market-tape.js?v=7.0.70-market-tape",
  "./",
  "./academy-learning.css?v=6.8.81",
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=7.0.63-coverage",
+ "./app.js?v=7.0.70-market-tape",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.31-biquote",
@@ -32,7 +33,7 @@ const CORE=[
  "./assets/XAGUSD.html",
  "./assets/XAUUSD.html",
  "./bento-glass.css?v=6.8.5",
- "./bottom-bars-order.css?v=6.8.26",
+ "./bottom-bars-order.css?v=7.0.70-market-tape",
  "./daily-readiness-6885.css?v=6.8.85",
  "./decision-center.html",
  "./design-consistency.css?v=7.0.51-shared-design",
@@ -178,7 +179,7 @@ const CORE=[
  "./notify-luxury.js?v=6.8.30",
  "./ops-room-fix.css?v=6.8.5",
  "./platform.css?v=5.4.0",
- "./platform.css?v=5.4.2-tools-navigation",
+ "./platform.css?v=7.0.70-market-tape",
  "./platform.js?v=5.4.1-navigation",
  "./push-config.js",
  "./push.js",
