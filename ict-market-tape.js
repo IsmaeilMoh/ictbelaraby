@@ -33,6 +33,13 @@ function ticker(){
      <tv-ticker-tape class="tv-compact-tape" symbols="${symbols.join(',')}" item-size="compact" theme="dark" transparent="true" dir="ltr"></tv-ticker-tape>
    </div>
    <span class="bottom-ticker-brand" title="ICT بالعربي" aria-label="شعار ICT بالعربي"><img src="${new URL('logo-original.jpeg',base).href}" alt="ICT بالعربي" loading="eager" decoding="async"></span></div>`;
+ if(typeof ResizeObserver==='function'){
+   const observer=new ResizeObserver(()=>{
+     const height=Math.ceil(host.getBoundingClientRect().height);
+     document.documentElement.style.setProperty('--ict-market-tape-height',height+'px');
+   });
+   observer.observe(host);
+ }
  // TradingView's current Web Component can render its own compact layout.
  // Do not crop or force a shorter iframe than the widget's internal content.
  if(!document.querySelector('script[data-ict-tv-tape]')){
