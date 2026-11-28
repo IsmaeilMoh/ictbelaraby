@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-28-academy-card';
+const CACHE='ict-shell-2026-11-28-social-glass';
 const PREFIX='ict-shell-';
 const CORE=[
  "./",
@@ -138,7 +138,7 @@ const CORE=[
  "./ict-tools-directory.js?v=7.0.59-short-directory",
  "./ict-tools-entry-7011.css",
  "./ict-tools-hub-7011.css",
- "./ict-tools-unified-7012.css?v=7.0.52-directory",
+ "./ict-tools-unified-7012.css?v=7.0.69-social-glass",
  "./ict-validation-console-704c.css",
  "./ict-validation-console-704c.js",
  "./ict-validation-engine-704c.js",

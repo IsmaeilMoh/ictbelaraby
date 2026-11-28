@@ -1,7 +1,7 @@
 /* ICT بالعربي 7.0.12 — Unified tools hub; scoped, no shell overrides */
 #ict-tools-hub{max-width:1180px;margin:0 auto;padding:20px 16px 72px;direction:rtl;min-height:60vh;color:var(--text,#e9f4ef)}
 #ict-tools-hub *{box-sizing:border-box}#ict-tools-hub svg{flex-shrink:0}
-#ict-tools-hub a{text-decoration:none;color:inherit}#ict-tools-hub .tools-hero,#ict-tools-hub .tools-phase,#ict-tools-hub .tools-last{background:linear-gradient(140deg,rgba(54,95,85,.18),rgba(17,43,49,.13)),var(--card,rgba(20,39,43,.82));border:1px solid var(--border,rgba(130,174,158,.24));border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.09);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+#ict-tools-hub a{text-decoration:none;color:inherit}#ict-tools-hub .tools-hero,#ict-tools-hub .tools-phase,#ict-tools-hub .tools-last,#ict-tools-hub > .tools-social-card{background:linear-gradient(140deg,rgba(54,95,85,.18),rgba(17,43,49,.13)),var(--card,rgba(20,39,43,.82));border:1px solid var(--border,rgba(130,174,158,.24));border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.09);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
 #ict-tools-hub .tools-hero{padding:clamp(18px,3vw,30px);margin:12px 0 14px;overflow:hidden}#ict-tools-hub .tools-eyebrow,#ict-tools-hub .tools-phase-index{font-size:11px;color:var(--accent,#69c6a3);font-weight:800;letter-spacing:.02em}#ict-tools-hub .tools-hero-row{display:flex;align-items:center;justify-content:space-between;gap:16px}#ict-tools-hub h1{font-size:clamp(21px,3.5vw,31px);margin:7px 0;line-height:1.45;color:inherit}#ict-tools-hub .tools-hero p{font-size:13px;max-width:680px;line-height:1.9;margin:0;color:var(--muted,#afc9be)}#ict-tools-hub .tools-hero-icon{width:64px;height:64px;border:1px solid rgba(98,197,160,.35);border-radius:18px;background:linear-gradient(145deg,rgba(74,170,136,.25),rgba(45,101,100,.1));display:grid;place-items:center;color:var(--accent,#6bc9aa)}#ict-tools-hub .tools-hero-icon svg{width:30px;height:30px}
 #ict-tools-hub .tools-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}#ict-tools-hub .tools-cta,#ict-tools-hub .tools-more-link{border:1px solid rgba(105,192,158,.34);border-radius:12px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;font-size:12px;font-weight:700;background:rgba(91,169,141,.18)}#ict-tools-hub .tools-cta svg,#ict-tools-hub .tools-more-link svg{width:17px;height:17px}#ict-tools-hub .tools-cta-sub{background:rgba(123,159,188,.10)}#ict-tools-hub .tools-more-link{background:transparent;margin-inline-start:auto}
 #ict-tools-hub .tools-note{display:flex;align-items:start;gap:10px;border:1px solid rgba(128,173,153,.21);border-radius:14px;padding:12px 14px;background:rgba(100,157,129,.07);margin-bottom:12px}#ict-tools-hub .tools-note svg{color:var(--accent,#69c6a3);margin-top:3px}#ict-tools-hub .tools-note p{font-size:12px;line-height:1.85;color:var(--muted,#b2c8c0);margin:0}#ict-tools-hub .tools-note strong{color:var(--text,#e9f4ef)}
@@ -31,3 +31,10 @@ body[data-theme="light"] #ict-tools-hub,html[data-theme="light"] #ict-tools-hub{
 #ict-tools-hub .tools-asset-list {margin-top:12px;padding:10px 12px;border:1px solid var(--ict-border);border-radius:13px}
 #ict-tools-hub .tools-asset-list > summary {cursor:pointer;padding:8px 0;font-weight:700}
 #ict-tools-hub .tools-asset-list[open] > .tools-cards {margin-top:8px}
+
+/* A standalone card sits at the same level as the glass section panels. */
+#ict-tools-hub > .tools-social-card {
+  background:var(--ict-panel-gradient)!important;
+  border-color:var(--ict-glass-border)!important;
+  border-radius:22px!important;
+}
