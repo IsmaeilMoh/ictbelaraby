@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T19:58:16.325374Z",
+  "updatedAt": "2026-11-29T20:53:56.786328Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -27,9 +27,9 @@
       "symbol": "USDJPY",
       "label": "دولار / ين",
       "category": "forex",
-      "change": 0.3423,
-      "price": 159.475,
-      "quotedAt": "2026-11-29T19:58:01Z",
+      "change": 0.3316,
+      "price": 159.458,
+      "quotedAt": "2026-11-29T20:53:31Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/USDJPY/"
     },
@@ -39,7 +39,7 @@
       "category": "forex",
       "change": -0.6541,
       "price": 0.8354,
-      "quotedAt": "2026-11-29T19:57:58Z",
+      "quotedAt": "2026-11-29T20:53:44Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/USDCHF/"
     },
@@ -47,9 +47,9 @@
       "symbol": "USDCAD",
       "label": "دولار / كندي",
       "category": "forex",
-      "change": -0.6765,
-      "price": 1.4242,
-      "quotedAt": "2026-11-29T19:38:34Z",
+      "change": -0.6835,
+      "price": 1.4241,
+      "quotedAt": "2026-11-29T20:25:38Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/USDCAD/"
     },
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": 0.0458,
-      "price": 60405.88,
-      "quotedAt": "2026-11-29T19:58:12Z",
+      "change": -0.3271,
+      "price": 60180.72,
+      "quotedAt": "2026-11-29T20:53:53Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": -1.3869,
-      "price": 1667.32,
-      "quotedAt": "2026-11-29T19:58:09Z",
+      "change": -1.6116,
+      "price": 1663.52,
+      "quotedAt": "2026-11-29T20:53:53Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
