@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-11-29T19:16:46.675296Z",
+  "checkedAt": "2026-11-29T22:06:07.477477Z",
   "thisWeek": {
     "ok": true,
-    "count": 2,
+    "count": 104,
     "coverage": "full"
   },
   "nextWeek": {
     "ok": true,
-    "count": 97,
+    "count": 83,
     "coverage": "full",
     "via": "forexfactory-week-page",
-    "sourceUrl": "https://www.forexfactory.com/calendar?week=nov30.2026"
+    "sourceUrl": "https://www.forexfactory.com/calendar?week=dec7.2026"
   }
 }
