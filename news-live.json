@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-29T09:29:47Z",
+  "updated_at": "2026-11-29T10:30:22Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "3ace2bef1908e6290c4a",
+      "title": "الإمارات تُصدر قانوناً جديداً لتنظيم المناطق الحرة المالية",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-11-29T10:06:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1153631/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7-%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A7%D9%84%D8%AD%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/11/29/1713166.webp"
+    },
     {
       "id": "279536b53516f7fd3970",
       "title": "«ساب» السويدية تفوز بصفقة رادارات لأوكرانيا بقيمة 492 مليون دولار",
@@ -375,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/11/25/1712853.webp"
-    },
-    {
-      "id": "5bd97f9dad5230f55d28",
-      "title": "بيانات أميركية جديدة.. الاقتصاد ينمو 4.3% في الربع الثالث",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-11-25T13:23:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1153400/%D8%B9%D8%A7%D8%AC%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%86%D9%85%D9%88-43-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D9%82%D8%A7%D8%A8%D9%84-22-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/11/25/1712851.webp"
     }
   ],
   "source_count": 1,
