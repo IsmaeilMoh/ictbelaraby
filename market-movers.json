@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T23:16:45.146061Z",
+  "updatedAt": "2026-11-29T00:10:24.989487Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": -0.6323,
-      "price": 59370.0,
-      "quotedAt": "2026-11-28T23:16:41Z",
+      "change": -1.8323,
+      "price": 59271.91,
+      "quotedAt": "2026-11-29T00:10:20Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": -1.854,
-      "price": 1646.59,
-      "quotedAt": "2026-11-28T23:16:35Z",
+      "change": -2.7253,
+      "price": 1644.69,
+      "quotedAt": "2026-11-29T00:10:23Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
