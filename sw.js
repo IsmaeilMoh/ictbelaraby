@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-29-smt';
+const CACHE='ict-shell-2026-11-29-shared-tape';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-unity.js?v=7.0.71-tools-nav",
@@ -36,10 +36,10 @@ const CORE=[
  "./assets/XAGUSD.html",
  "./assets/XAUUSD.html",
  "./bento-glass.css?v=6.8.5",
- "./bottom-bars-order.css?v=7.0.73-compact-tape",
+ "./bottom-bars-order.css?v=7.0.75-shared-tape",
  "./daily-readiness-6885.css?v=6.8.85",
  "./decision-center.html",
- "./design-consistency.css?v=7.0.51-shared-design",
+ "./design-consistency.css?v=7.0.75-shared-tape",
  "./design-consistency.js?v=6.8.6",
  "./economic-calendar-bridge.js?v=7.0.63-coverage",
  "./economic-impact-engine.js?v=6.8.54",
