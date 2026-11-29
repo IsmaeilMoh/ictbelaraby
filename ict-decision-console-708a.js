@@ -429,6 +429,11 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
   const el=node('div','',levels);node('small',name,el);node('strong',value,el);
  }
 
+ if(o.smt?.status==='matched'){
+  const bullish=o.side==='BUY';
+  node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+o.smt.symbol+' · '+o.frame+' د · '+dual(o.smt.at),c);
+  node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(o.smt.level)+'، وحافظ '+o.smt.symbol+' على المستوى المقابل '+money(o.smt.peerLevel)+'.',c,'dc-muted');
+ }else if(o.smt?.status==='unavailable')node('p','تعذّر تقييم SMT لهذه الفرصة.',c,'dc-muted');
  if(o.stopLiquidity)node('p',
   (o.side==='BUY'?'الوقف أسفل ':'الوقف أعلى ')+(o.stopLiquidity.type==='sweep'?'ذيل سحب السيولة':o.side==='BUY'?'قاع مؤكّد':'قمة مؤكّدة')+
   ' · '+money(o.stopLiquidity.level)+' · '+dual(o.stopLiquidity.at),c);
@@ -563,6 +568,22 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
  if(batch)for(const plan of res.opportunities)plan.blocks.push('الفحص الجماعي بحثي؛ افحص الأصل منفردًا للتحقق من قراءة Bid/Ask ومتابعة السعر.');
  return res;
 }
+async function addSmtEvidence(result,entryBars,requests,abortSignal){
+ if(result.market!=='crypto'||!result.opportunities.length)return;
+ const normalize=bars=>structure.normalize(bars,result.frame,result.checkedAt).rows;
+ const peers=api.smtPeers(result.symbol);
+ const references=new Map(await Promise.all(peers.map(async peer=>{
+  const key=peer+':'+result.frame;
+  const cached=requests.get(key);
+  if(!cached||cached.close!==result.lastCompleteAt){
+   const rows=live.fetchHistory({symbol:peer,interval:result.frame,limit:250,signal:abortSignal}).catch(()=>[]);
+   requests.set(key,{close:result.lastCompleteAt,rows});
+  }
+  return [peer,normalize(await requests.get(key).rows)];
+ })));
+ const bars=normalize(entryBars),ms=structure.FRAME_MS[result.frame];
+ for(const plan of result.opportunities)plan.smt=api.smtEvidence(plan,bars,references,ms);
+}
 function cancelGroupedScan(){batchController?.abort()}
 async function scanBatch(){
  const market=selectedMarket(),isCrypto=market==='crypto';
@@ -600,6 +621,9 @@ async function scanBatch(){
   {value:'BUY',textContent:'شراء (BUY)'},
   {value:'SELL',textContent:'بيع (SELL)'}
  ]);
+ const smtFilter=isCrypto?addFilter('دليل SMT','جميع الفرص',[
+  {value:'matched',textContent:'الفرص المدعومة بـ SMT فقط'}
+ ]):null;
  const sortFilter=isCrypto?addFilter('ترتيب النتائج','ترتيب الفحص',[
   {value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'}
  ]):null;
@@ -608,10 +632,12 @@ async function scanBatch(){
  const filterStatus=node('p','',filterControls,'dc-muted');
  filterStatus.setAttribute('role','status');
  const cardsByAsset=new Map();
+ const smtRequests=new Map();
  const matchesFilter=item=>(!phaseFilter.value||item.phase===phaseFilter.value)&&
   (!frameFilter.value||item.frame===frameFilter.value)&&
   (!typeFilter.value||item.types.includes(typeFilter.value))&&
-  (!sideFilter.value||item.opportunity.side===sideFilter.value);
+  (!sideFilter.value||item.opportunity.side===sideFilter.value)&&
+  (!smtFilter?.value||item.opportunity.smt?.status===smtFilter.value);
  const visibleAssets=new Set();
  const updateAssetCards=(asset,cards)=>{
   const [visible]=api.latestByAsset(cards.filter(matchesFilter).map(item=>item.opportunity));
@@ -660,6 +686,8 @@ async function scanBatch(){
      const data=await getCandles(market,asset,tf,signal,requests);
      if(signal.aborted)break;
      const res=inspectContract(market,asset,tf,data,news,true);
+     await addSmtEvidence(res,data.entryBars,smtRequests,signal);
+     if(signal.aborted)break;
      checked++;
      if(res.opportunities.length){
       const cards=cardsByAsset.get(asset)||[];
@@ -709,6 +737,8 @@ async function scan(auto=false){if(busy||(symbol.value==='all'||frame.value==='a
   if(id!==generation||selection!==[symbol.value,frame.value,roll.value].join('|'))return;
   const res=inspectContract(market,contract,frame.value,data,news);
   const {entryBars}=data,now=res.checkedAt;
+  await addSmtEvidence(res,entryBars,new Map());
+  if(id!==generation||selection!==[symbol.value,frame.value,roll.value].join('|'))return;
   res.book=book;
   const visible=api.latestByAsset(res.opportunities);
   show(res,visible);record(res);

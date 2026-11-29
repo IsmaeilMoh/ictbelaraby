@@ -17,6 +17,38 @@ const interval = 15 * minute;
 const hour = 60 * minute;
 const iso = instant => new Date(instant).toISOString();
 
+function testSmtEvidence() {
+  const start=now-33*interval;
+  const candles=(offset=0)=>Array.from({length:33},(_,i)=>{
+    const close=100+offset+Math.sin(i/2);
+    return {start:start+i*interval,open:close,close,low:close-2,high:close+2};
+  });
+  const own=candles(),eth=candles(50);
+  own[25]={...own[25],low:94};
+  eth[26]={...eth[26],low:144};
+  own[32]={...own[32],low:93};
+  const plan={symbol:'BTCUSDT',side:'BUY',modelEvidence:[own[32].start],formedAt:now};
+  const reference=new Map([['ETHUSDT',eth]]);
+  assert.deepEqual(decision.smtEvidence(plan,own,reference,interval),{
+    status:'matched',symbol:'ETHUSDT',at:now,level:94,peerLevel:144,
+    pivotAt:own[25].start,peerPivotAt:eth[26].start
+  });
+  const future=[...eth,{...eth[32],start:now,low:130}];
+  assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',future]]),interval).status,'matched');
+  assert.equal(decision.smtEvidence({...plan,formedAt:now-1},own,reference,interval).status,'unavailable');
+  assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',eth.filter((_,i)=>i!==29)]]),interval).status,'unavailable');
+  const swept=[...eth.slice(0,32),{...eth[32],low:143}];
+  assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',swept]]),interval).status,'none');
+  const mirror=rows=>rows.map(bar=>({...bar,open:300-bar.open,close:300-bar.close,low:300-bar.high,high:300-bar.low}));
+  assert.equal(decision.smtEvidence({...plan,side:'SELL'},mirror(own),new Map([['ETHUSDT',mirror(eth)]]),interval).status,'matched');
+  // BTC tracks the alt more closely before the sweep. ETH's divergence cannot replace it.
+  const btc=own.map(bar=>({...bar}));
+  btc[25]={...btc[25],low:94};
+  const alt={...plan,symbol:'SOLUSDT'};
+  assert.equal(decision.smtEvidence(alt,own,new Map([['BTCUSDT',btc],['ETHUSDT',eth]]),interval).status,'none');
+  assert.equal(decision.smtEvidence(alt,own,reference,interval).status,'unavailable');
+}
+
 function syntheticBars() {
   // Deterministic unit-test prices. This OHLC sequence ends with a bearish sweep/MSS/FVG.
   let seed = 20;
@@ -434,6 +466,7 @@ function testProviderWeek(){
 
 (async () => {
   testSessions();
+  testSmtEvidence();
   testProviderWeek();
   testContinuationCandidates();
   testTurtleSoup();
