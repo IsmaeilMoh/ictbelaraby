@@ -285,6 +285,53 @@ function inspect(input){
  if(!opportunities.length)warnings.push(displayCompleteModels?'لم تظهر فرصة بوقف هيكلي وهدف سيولة يحقق 2R على الأقل':'لم يظهر نموذج حديث مع Premium/Discount وهدف سيولة يؤمّن 2R على الأقل');
  return {symbol,market,frame,checkedAt:now,source:market==='crypto'?'Bybit V5 · عقد دائم · USDT':market==='kraken'?'Kraken Futures · USD perpetual':traditional.SOURCE,sourceBars:evaluation.analysis.sourceBars,lastCompleteAt:Number.isFinite(latest)?latest+ms:null,entryFreshUntil:Number.isFinite(latest)?latest+2*ms:null,context,scenarios,opportunities,warnings,blocks,nearbyNews:nearby,newsChecked,newsCovered,eventFeedsLoaded,priceAt:context?.priceAt,price:context?.price,disclaimer:'هذه فرص بحثية مشروطة مستخرجة من إغلاقات شموع، وليست أسعار Bid/Ask لحظية أو أوامر تنفيذ. لا تعتمد الربحية ولا الملاءمة المالية ولا تتضمن سبريدًا أو انزلاقًا أو حجم عقد. تتوقف المراقبة بإغلاق الصفحة.'};
 }
+const smtBenchmarks=['BTCUSDT','ETHUSDT'];
+function smtPeers(symbol){return smtBenchmarks.filter(peer=>peer!==symbol)}
+function returnCorrelation(a,b){
+ const returns=rows=>rows.slice(1).map((bar,i)=>Math.log(bar.close/rows[i].close));
+ const center=values=>{const mean=values.reduce((sum,x)=>sum+x,0)/values.length;return values.map(x=>x-mean)};
+ const x=center(returns(a)),y=center(returns(b));
+ const norm=values=>Math.hypot(...values);
+ return x.reduce((sum,v,i)=>sum+v*y[i],0)/(norm(x)*norm(y));
+}
+function smtEvidence(plan,bars,references,ms){
+ const at=plan.modelEvidence?.[0];
+ if(!Number.isSafeInteger(at)||at+ms>plan.formedAt)return {status:'unavailable'};
+ const history=bars.filter(bar=>bar.start<=at).slice(-33);
+ if(history.length!==33||history.at(-1).start!==at||history.some((bar,i)=>i&&bar.start-history[i-1].start!==ms))
+  return {status:'unavailable'};
+ const pairs=smtPeers(plan.symbol).map(symbol=>{
+  const byTime=new Map((references.get(symbol)||[]).map(bar=>[bar.start,bar]));
+  const rows=history.map(bar=>byTime.get(bar.start));
+  return {symbol,rows};
+ });
+ if(!pairs.length||pairs.some(peer=>peer.rows.some(bar=>!bar)))return {status:'unavailable'};
+ let [peer]=pairs;
+ if(pairs.length>1){
+  for(const candidate of pairs)candidate.correlation=returnCorrelation(history.slice(0,-1),candidate.rows.slice(0,-1));
+  const eligible=pairs.filter(candidate=>candidate.correlation>=0.4).sort((a,b)=>b.correlation-a.correlation);
+  if(!eligible.length)return {status:'none'};
+  [peer]=eligible;
+ }
+ const bullish=plan.side==='BUY';
+ const extreme=bar=>bullish?bar.low:bar.high;
+ const breaks=(a,b)=>bullish?a<b:a>b;
+ const pivot=(rows,i)=>[-2,-1,1,2].every(offset=>breaks(extreme(rows[i]),extreme(rows[i+offset])));
+ const index=history.length-1;
+ let ownPivot=-1,peerPivot=-1;
+ for(let i=index-3;i>=3;i--){
+  if(!pivot(history,i))continue;
+  const match=[i,i-1,i+1].find(j=>j+2<index&&pivot(peer.rows,j));
+  if(match!==undefined){ownPivot=i;peerPivot=match;break;}
+ }
+ if(ownPivot<0)return {status:'none'};
+ const level=extreme(history[ownPivot]),peerLevel=extreme(peer.rows[peerPivot]);
+ if(!breaks(extreme(history[index]),level)||
+  history.slice(ownPivot+1,index).some(bar=>breaks(extreme(bar),level))||
+  peer.rows.slice(peerPivot+1).some(bar=>breaks(extreme(bar),peerLevel)))return {status:'none'};
+ return {status:'matched',symbol:peer.symbol,at:at+ms,level,peerLevel,
+  pivotAt:history[ownPivot].start,peerPivotAt:peer.rows[peerPivot].start};
+}
 // Keep the newest matching opportunity within each market and instrument.
 function latestByAsset(plans){
  const latest=new Map();
@@ -303,5 +350,5 @@ function latestByAsset(plans){
 function qualifiesFocused(plan){
  return plan.research?.phase==='observed'&&!plan.blocks.length&&!plan.interveningLiquidity;
 }
-return Object.freeze({continuationCandidates,inversionFvg,turtleSoup,latestByAsset,qualifiesFocused,inspect,nearNews,contextFrame,structuralStop,liquidityPlan,displacementRange,displacementLeg});
+return Object.freeze({continuationCandidates,inversionFvg,turtleSoup,smtPeers,smtEvidence,latestByAsset,qualifiesFocused,inspect,nearNews,contextFrame,structuralStop,liquidityPlan,displacementRange,displacementLeg});
 });
