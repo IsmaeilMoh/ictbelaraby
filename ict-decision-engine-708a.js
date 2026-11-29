@@ -294,18 +294,23 @@ function returnCorrelation(a,b){
  const norm=values=>Math.hypot(...values);
  return x.reduce((sum,v,i)=>sum+v*y[i],0)/(norm(x)*norm(y));
 }
-function smtEvidence(plan,bars,references,ms){
+function smtSweepAt(plan,ms){
  const at=plan.modelEvidence?.[0];
- if(!Number.isSafeInteger(at)||at+ms>plan.formedAt)return {status:'unavailable'};
+ return Number.isSafeInteger(at)&&Number.isFinite(ms)&&ms>0&&
+  Number.isSafeInteger(plan.formedAt)&&at+ms<=plan.formedAt?at:null;
+}
+function smtEvidence(plan,bars,references,ms){
+ const at=smtSweepAt(plan,ms);
+ if(at===null)return {status:'unavailable',reason:'no_sweep'};
  const history=bars.filter(bar=>bar.start<=at).slice(-33);
  if(history.length!==33||history.at(-1).start!==at||history.some((bar,i)=>i&&bar.start-history[i-1].start!==ms))
-  return {status:'unavailable'};
+  return {status:'unavailable',reason:'asset_history'};
  const pairs=smtPeers(plan.symbol).map(symbol=>{
   const byTime=new Map((references.get(symbol)||[]).map(bar=>[bar.start,bar]));
   const rows=history.map(bar=>byTime.get(bar.start));
   return {symbol,rows};
  });
- if(!pairs.length||pairs.some(peer=>peer.rows.some(bar=>!bar)))return {status:'unavailable'};
+ if(!pairs.length||pairs.some(peer=>peer.rows.some(bar=>!bar)))return {status:'unavailable',reason:'reference_history'};
  let [peer]=pairs;
  if(pairs.length>1){
   for(const candidate of pairs)candidate.correlation=returnCorrelation(history.slice(0,-1),candidate.rows.slice(0,-1));
@@ -350,5 +355,5 @@ function latestByAsset(plans){
 function qualifiesFocused(plan){
  return plan.research?.phase==='observed'&&!plan.blocks.length&&!plan.interveningLiquidity;
 }
-return Object.freeze({continuationCandidates,inversionFvg,turtleSoup,smtPeers,smtEvidence,latestByAsset,qualifiesFocused,inspect,nearNews,contextFrame,structuralStop,liquidityPlan,displacementRange,displacementLeg});
+return Object.freeze({continuationCandidates,inversionFvg,turtleSoup,smtPeers,smtSweepAt,smtEvidence,latestByAsset,qualifiesFocused,inspect,nearNews,contextFrame,structuralStop,liquidityPlan,displacementRange,displacementLeg});
 });

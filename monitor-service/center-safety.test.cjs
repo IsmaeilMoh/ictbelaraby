@@ -35,8 +35,10 @@ function testSmtEvidence() {
   });
   const future=[...eth,{...eth[32],start:now,low:130}];
   assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',future]]),interval).status,'matched');
-  assert.equal(decision.smtEvidence({...plan,formedAt:now-1},own,reference,interval).status,'unavailable');
-  assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',eth.filter((_,i)=>i!==29)]]),interval).status,'unavailable');
+  assert.deepEqual(decision.smtEvidence({...plan,formedAt:now-1},own,reference,interval),{status:'unavailable',reason:'no_sweep'});
+  assert.equal(decision.smtSweepAt({...plan,modelEvidence:[]},interval),null);
+  assert.deepEqual(decision.smtEvidence(plan,own.slice(1),reference,interval),{status:'unavailable',reason:'asset_history'});
+  assert.deepEqual(decision.smtEvidence(plan,own,new Map([['ETHUSDT',eth.filter((_,i)=>i!==29)]]),interval),{status:'unavailable',reason:'reference_history'});
   const swept=[...eth.slice(0,32),{...eth[32],low:143}];
   assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',swept]]),interval).status,'none');
   const mirror=rows=>rows.map(bar=>({...bar,open:300-bar.open,close:300-bar.close,low:300-bar.high,high:300-bar.low}));

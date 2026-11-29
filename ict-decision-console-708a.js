@@ -433,7 +433,15 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
   const bullish=o.side==='BUY';
   node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+o.smt.symbol+' · '+o.frame+' د · '+dual(o.smt.at),c);
   node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(o.smt.level)+'، وحافظ '+o.smt.symbol+' على المستوى المقابل '+money(o.smt.peerLevel)+'.',c,'dc-muted');
- }else if(o.smt?.status==='unavailable')node('p','تعذّر تقييم SMT لهذه الفرصة.',c,'dc-muted');
+ }else if(o.smt?.status==='none')node('p','لم تُرصد مطابقة SMT وفق شروط المقارنة.',c,'dc-muted');
+ else if(o.smt?.status==='unavailable'){
+  const reasons={
+   no_sweep:'هذا النموذج لا يتضمن شمعة سحب سيولة صالحة للمقارنة.',
+   asset_history:'الشموع السابقة للأصل غير كافية أو غير متصلة.',
+   reference_history:'شموع المقارنة من Bybit غير متاحة أو غير متزامنة.'
+  };
+  node('p','تعذّر تقييم SMT. '+reasons[o.smt.reason],c,'dc-muted');
+ }
  if(o.stopLiquidity)node('p',
   (o.side==='BUY'?'الوقف أسفل ':'الوقف أعلى ')+(o.stopLiquidity.type==='sweep'?'ذيل سحب السيولة':o.side==='BUY'?'قاع مؤكّد':'قمة مؤكّدة')+
   ' · '+money(o.stopLiquidity.level)+' · '+dual(o.stopLiquidity.at),c);
@@ -485,6 +493,20 @@ root.addEventListener('ict:background-scanned',e=>{
   message:'انتهت حداثة الشموع المعروضة؛ بانتظار تقرير جديد.'
  }})),Math.max(0,expires-Date.now()));
 });
+function resultFilter(parent,label,all,options){
+ const select=node('select','',node('label',label,parent));
+ select.setAttribute('aria-label',label);
+ node('option',all,select).value='';
+ for(const option of options)node('option',option.textContent,select).value=option.value;
+ return select;
+}
+function makeSmtFilter(parent){
+ return resultFilter(parent,'دليل SMT','جميع الفرص',[
+  {value:'matched',textContent:'الفرص المدعومة بـ SMT فقط'}
+ ]);
+}
+function matchesSmt(plan,filter){return !filter?.value||plan.smt?.status===filter.value}
+let singleSmtSelection='';
 function show(res,visible){
  clear(output);
  if(!visible.length){
@@ -505,10 +527,27 @@ node('p','آخر إغلاق ساعة مرجعي: '+(res.price==null?'غير مت
  node('p','نظام اليوم: '+(res.context?.sourceDay||'غير متاح'),ctx);
  const safety=block('بوابات جودة البيانات والأخبار');const checks=[...res.blocks,...res.warnings];node('p',checks.length?'ملاحظات توقف اعتماد الخطة أو تحد من الوثوق:':'الفحوص العامة متاحة؛ كل نموذج يخضع أيضًا لشروطه الخاصة.',safety);if(checks.length){const ul=document.createElement('ul');safety.append(ul);checks.forEach(x=>node('li',x,ul))}if(res.nearbyNews.length){const ul=document.createElement('ul');safety.append(ul);res.nearbyNews.forEach(x=>node('li',x.title+' · '+dual(x.when),ul))}
  const quoteRows=[];
- for(const o of visible)card(output,{
-  ...o,frame:res.frame,source:res.source,marketType:res.market==='crypto'?'PERPETUAL':'PROVIDER_NATIVE',
-  detectedAt:res.checkedAt,lastCompleteAt:res.lastCompleteAt
- },'فحص يدوي',{quoteRows});
+ if(visible.length){
+  const filterPanel=res.market==='crypto'?node('div','',output):null;
+  if(filterPanel){
+   filterPanel.className='dc-card dc-wide dc-form dc-result-filters';
+  }
+  const smtFilter=filterPanel?makeSmtFilter(filterPanel):null;
+  if(smtFilter)smtFilter.value=singleSmtSelection;
+  const empty=filterPanel?node('p','',filterPanel,'dc-muted'):null;
+  if(empty)empty.setAttribute('role','status');
+  const cards=res.opportunities.map(o=>({opportunity:o,element:card(output,{
+   ...o,frame:res.frame,source:res.source,marketType:res.market==='crypto'?'PERPETUAL':'PROVIDER_NATIVE',
+   detectedAt:res.checkedAt,lastCompleteAt:res.lastCompleteAt
+  },'فحص يدوي',{quoteRows})}));
+  const updateCards=()=>{
+   const [selected]=api.latestByAsset(res.opportunities.filter(o=>matchesSmt(o,smtFilter)));
+   for(const {opportunity,element} of cards)element.hidden=opportunity!==selected;
+   if(empty)empty.textContent=selected?'':'لا توجد فرصة مدعومة بـ SMT في نتائج هذا الفحص.';
+  };
+  smtFilter?.addEventListener('change',()=>{singleSmtSelection=smtFilter.value;updateCards()});
+  updateCards();
+ }
  res.updateCardQuotes=quote=>updateCardQuoteRows(quoteRows,res.market,quote);
  res.updateCardQuotes(res.book);
  const note=block('حدود هذا الإصدار');note.classList.add('dc-wide');node('p',res.disclaimer,note);node('p','لا يتم تداول آلي ولا حفظ توصية كصفقة منفذة. المراقبة اليدوية المتكررة تعمل أثناء فتح الصفحة. سعر المرجع آخر إغلاق شمعة، وليس Bid/Ask مباشرًا.',note);
@@ -570,6 +609,11 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
 }
 async function addSmtEvidence(result,entryBars,requests,abortSignal){
  if(result.market!=='crypto'||!result.opportunities.length)return;
+ const ms=structure.FRAME_MS[result.frame];
+ if(!result.opportunities.some(plan=>api.smtSweepAt(plan,ms)!==null)){
+  for(const plan of result.opportunities)plan.smt=api.smtEvidence(plan,[],new Map(),ms);
+  return;
+ }
  const normalize=bars=>structure.normalize(bars,result.frame,result.checkedAt).rows;
  const peers=api.smtPeers(result.symbol);
  const references=new Map(await Promise.all(peers.map(async peer=>{
@@ -581,7 +625,7 @@ async function addSmtEvidence(result,entryBars,requests,abortSignal){
   }
   return [peer,normalize(await requests.get(key).rows)];
  })));
- const bars=normalize(entryBars),ms=structure.FRAME_MS[result.frame];
+ const bars=normalize(entryBars);
  for(const plan of result.opportunities)plan.smt=api.smtEvidence(plan,bars,references,ms);
 }
 function cancelGroupedScan(){batchController?.abort()}
@@ -607,13 +651,7 @@ async function scanBatch(){
  const filters=node('div','',filterControls,'dc-form dc-result-filters');
  filters.setAttribute('role','group');
  filters.setAttribute('aria-label','فلترة نتائج الفحص الجماعي');
- const addFilter=(label,all,options)=>{
-  const select=node('select','',node('label',label,filters));
-  select.setAttribute('aria-label',label);
-  node('option',all,select).value='';
-  for(const option of options)node('option',option.textContent,select).value=option.value;
-  return select;
- };
+ const addFilter=(label,all,options)=>resultFilter(filters,label,all,options);
  const phaseFilter=addFilter('الحالة','جميع الحالات',[...modelPhase.options].filter(o=>o.value));
  const frameFilter=addFilter('إطار الدخول','كل الأطر الزمنية',[...frame.options].filter(o=>frames.includes(o.value)));
  const typeFilter=addFilter('نوع النموذج','جميع النماذج',[...modelType.options].filter(o=>o.value));
@@ -621,9 +659,7 @@ async function scanBatch(){
   {value:'BUY',textContent:'شراء (BUY)'},
   {value:'SELL',textContent:'بيع (SELL)'}
  ]);
- const smtFilter=isCrypto?addFilter('دليل SMT','جميع الفرص',[
-  {value:'matched',textContent:'الفرص المدعومة بـ SMT فقط'}
- ]):null;
+ const smtFilter=isCrypto?makeSmtFilter(filters):null;
  const sortFilter=isCrypto?addFilter('ترتيب النتائج','ترتيب الفحص',[
   {value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'}
  ]):null;
@@ -637,7 +673,7 @@ async function scanBatch(){
   (!frameFilter.value||item.frame===frameFilter.value)&&
   (!typeFilter.value||item.types.includes(typeFilter.value))&&
   (!sideFilter.value||item.opportunity.side===sideFilter.value)&&
-  (!smtFilter?.value||item.opportunity.smt?.status===smtFilter.value);
+  matchesSmt(item.opportunity,smtFilter);
  const visibleAssets=new Set();
  const updateAssetCards=(asset,cards)=>{
   const [visible]=api.latestByAsset(cards.filter(matchesFilter).map(item=>item.opportunity));
