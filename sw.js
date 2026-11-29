@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-11-29-result-filters';
+const CACHE='ict-shell-2026-11-29-volume-sort';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-unity.js?v=7.0.71-tools-nav",
@@ -78,7 +78,7 @@ const CORE=[
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=7.0.77-result-filters",
- "./ict-decision-console-708a.js?v=7.0.77-result-filters",
+ "./ict-decision-console-708a.js?v=7.0.78-volume-sort",
  "./ict-decision-engine-708a.js?v=7.0.76-smt-center",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",
  "./ict-economic-compare-console-706c.css?v=7.0.6c.1",
@@ -101,7 +101,7 @@ const CORE=[
  "./ict-learning-review-705c.js?v=7.0.53-audit",
  "./ict-live-console-702a.css",
  "./ict-live-console-702a.js",
- "./ict-live-feed-702a.js?v=7.0.64-turnover-sort",
+ "./ict-live-feed-702a.js?v=7.0.78-volume-sort",
  "./ict-live-feed-702a.js?v=7.0.22-bybit-batch",
  "./ict-live-feed-702a.js?v=7.0.5b.1",
  "./ict-market-times-702e.js",

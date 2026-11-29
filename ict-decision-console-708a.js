@@ -665,7 +665,14 @@ async function scanBatch(){
   smtFilter.disabled=true;
  }
  const sortOptions=[{value:'newest',textContent:'أحدث نموذج أولًا'}];
- if(isCrypto)sortOptions.push({value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'});
+ const activityLabels={
+  turnover:'قيمة التداول خلال 24 ساعة بالـ USDT',
+  volume:'حجم التداول خلال 24 ساعة بوحدات العملة الأساسية لكل عقد'
+ };
+ if(isCrypto)sortOptions.push(
+  {value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'},
+  {value:'volume',textContent:'الأعلى فوليوم خلال 24 ساعة'}
+ );
  const sortFilter=addFilter('ترتيب النتائج','ترتيب الفحص',sortOptions);
  const sortStatus=isCrypto?node('p','',filterControls,'dc-muted'):null;
  if(sortStatus)sortStatus.setAttribute('role','status');
@@ -688,30 +695,31 @@ async function scanBatch(){
  const updateFilterStatus=()=>{
   filterStatus.textContent=visibleAssets.size?'عرض '+visibleAssets.size+' من '+cardsByAsset.size+' أصل مطابق':'لا توجد نتائج تطابق الفلاتر المحددة.';
  };
- let turnoverRequest,turnover=null;
+ let activityRequest,activity=null;
  const applySort=()=>{
-  const byTurnover=sortFilter.value==='turnover';
+  const metric=sortFilter.value,label=activityLabels[metric];
+  const values=activity?.[metric];
   let order=[...cardsByAsset.keys()];
-  if(byTurnover&&turnover)order=live.rankByTurnover(order,turnover);
+  if(values)order=live.rankByTradingActivity(order,values);
   if(sortFilter.value==='newest'){
    const formedAt=asset=>visibleAssets.get(asset)?.formedAt??0;
    order.sort((a,b)=>formedAt(b)-formedAt(a));
   }
   for(const asset of order)for(const item of cardsByAsset.get(asset))results.append(item.element);
   if(!sortStatus)return;
-  if(!byTurnover){sortStatus.textContent='';return;}
-  if(!turnover){sortStatus.textContent='جارٍ جلب قيمة التداول من Bybit…';return;}
-  const covered=[...visibleAssets.keys()].filter(asset=>turnover.has(asset)).length;
+  if(!label){sortStatus.textContent='';return;}
+  if(!activity){sortStatus.textContent='جارٍ جلب بيانات التداول من Bybit…';return;}
+  const covered=[...visibleAssets.keys()].filter(asset=>values?.has(asset)).length;
   sortStatus.textContent=covered
-   ?'قيمة التداول خلال 24 ساعة بالـ USDT من Bybit'+(covered<visibleAssets.size?' · الأصول دون قراءة تظهر أخيرًا.':'.')
-   :'قيمة التداول غير متاحة للنتائج المعروضة.';
+   ?label+' من Bybit'+(covered<visibleAssets.size?' · الأصول دون قراءة تظهر أخيرًا.':'.')
+   :label+' غير متاح للنتائج المعروضة.';
  };
  filters.addEventListener('change',()=>{
   for(const [asset,cards] of cardsByAsset)updateAssetCards(asset,cards);
   updateFilterStatus();
-  if(sortFilter.value==='turnover'&&!turnoverRequest){
-   turnoverRequest=live.fetchTurnover24h().catch(()=>new Map()).then(values=>{
-    turnover=values;
+  if(activityLabels[sortFilter.value]&&!activityRequest){
+   activityRequest=live.fetchTradingActivity24h().catch(()=>({})).then(values=>{
+    activity=values;
     if(id===generation)applySort();
    });
   }
