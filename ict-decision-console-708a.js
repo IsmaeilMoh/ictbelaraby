@@ -659,10 +659,14 @@ async function scanBatch(){
   {value:'BUY',textContent:'شراء (BUY)'},
   {value:'SELL',textContent:'بيع (SELL)'}
  ]);
- const smtFilter=isCrypto?makeSmtFilter(filters):null;
- const sortFilter=isCrypto?addFilter('ترتيب النتائج','ترتيب الفحص',[
-  {value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'}
- ]):null;
+ const smtFilter=makeSmtFilter(filters);
+ if(!isCrypto){
+  smtFilter.options[0].textContent='غير متاح لهذه الفئة';
+  smtFilter.disabled=true;
+ }
+ const sortOptions=[{value:'newest',textContent:'أحدث نموذج أولًا'}];
+ if(isCrypto)sortOptions.push({value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'});
+ const sortFilter=addFilter('ترتيب النتائج','ترتيب الفحص',sortOptions);
  const sortStatus=isCrypto?node('p','',filterControls,'dc-muted'):null;
  if(sortStatus)sortStatus.setAttribute('role','status');
  const filterStatus=node('p','',filterControls,'dc-muted');
@@ -674,11 +678,11 @@ async function scanBatch(){
   (!typeFilter.value||item.types.includes(typeFilter.value))&&
   (!sideFilter.value||item.opportunity.side===sideFilter.value)&&
   matchesSmt(item.opportunity,smtFilter);
- const visibleAssets=new Set();
+ const visibleAssets=new Map();
  const updateAssetCards=(asset,cards)=>{
   const [visible]=api.latestByAsset(cards.filter(matchesFilter).map(item=>item.opportunity));
   for(const item of cards)item.element.hidden=item.opportunity!==visible;
-  if(visible)visibleAssets.add(asset);
+  if(visible)visibleAssets.set(asset,visible);
   else visibleAssets.delete(asset);
  };
  const updateFilterStatus=()=>{
@@ -686,13 +690,18 @@ async function scanBatch(){
  };
  let turnoverRequest,turnover=null;
  const applySort=()=>{
-  if(!sortFilter)return;
   const byTurnover=sortFilter.value==='turnover';
-  const order=byTurnover&&turnover?live.rankByTurnover(cardsByAsset.keys(),turnover):cardsByAsset.keys();
+  let order=[...cardsByAsset.keys()];
+  if(byTurnover&&turnover)order=live.rankByTurnover(order,turnover);
+  if(sortFilter.value==='newest'){
+   const formedAt=asset=>visibleAssets.get(asset)?.formedAt??0;
+   order.sort((a,b)=>formedAt(b)-formedAt(a));
+  }
   for(const asset of order)for(const item of cardsByAsset.get(asset))results.append(item.element);
+  if(!sortStatus)return;
   if(!byTurnover){sortStatus.textContent='';return;}
   if(!turnover){sortStatus.textContent='جارٍ جلب قيمة التداول من Bybit…';return;}
-  const covered=[...visibleAssets].filter(asset=>turnover.has(asset)).length;
+  const covered=[...visibleAssets.keys()].filter(asset=>turnover.has(asset)).length;
   sortStatus.textContent=covered
    ?'قيمة التداول خلال 24 ساعة بالـ USDT من Bybit'+(covered<visibleAssets.size?' · الأصول دون قراءة تظهر أخيرًا.':'.')
    :'قيمة التداول غير متاحة للنتائج المعروضة.';
@@ -700,7 +709,7 @@ async function scanBatch(){
  filters.addEventListener('change',()=>{
   for(const [asset,cards] of cardsByAsset)updateAssetCards(asset,cards);
   updateFilterStatus();
-  if(sortFilter?.value==='turnover'&&!turnoverRequest){
+  if(sortFilter.value==='turnover'&&!turnoverRequest){
    turnoverRequest=live.fetchTurnover24h().catch(()=>new Map()).then(values=>{
     turnover=values;
     if(id===generation)applySort();
@@ -737,7 +746,7 @@ async function scanBatch(){
       filterControls.hidden=false;
       updateAssetCards(asset,cards);
       updateFilterStatus();
-      if(sortFilter?.value==='turnover'&&turnover)applySort();
+      if(sortFilter.value)applySort();
      }
     }catch(error){
      if(signal.aborted)break;
