@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T22:01:49.809961Z",
+  "updatedAt": "2026-11-30T23:16:44.507095Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
@@ -10,66 +10,44 @@
       "label": "يورو / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-11-30T22:01:02Z",
-      "price": 1.08873165,
-      "5": 0.0109,
-      "15": 0.0109,
-      "60": 0.0
+      "quotedAt": "2026-11-30T23:16:04Z",
+      "price": 1.08885014,
+      "5": 0.01088,
+      "15": 0.0,
+      "60": 0.03266
     },
     {
       "symbol": "GBPUSD",
       "label": "جنيه / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-11-30T22:01:02Z",
-      "price": 1.30425715,
-      "5": 0.00391,
-      "15": 0.01175,
-      "60": 0.02739
-    },
-    {
-      "symbol": "USDCHF",
-      "label": "دولار / فرنك",
-      "category": "forex",
-      "proxy": false,
-      "quotedAt": "2026-11-30T22:00:46Z",
-      "price": 0.8405,
-      "5": 0.03094,
-      "15": -0.11528,
-      "60": -0.11053
+      "quotedAt": "2026-11-30T23:16:04Z",
+      "price": 1.3043251,
+      "5": 0.0,
+      "15": -0.00131,
+      "60": 0.03391
     },
     {
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-11-30T22:00:02Z",
-      "price": 0.66159445,
-      "5": -0.01985,
-      "15": 0.00662,
-      "60": 0.04631
+      "quotedAt": "2026-11-30T23:16:04Z",
+      "price": 0.66176957,
+      "5": 0.01323,
+      "15": 0.02647,
+      "60": 0.03971
     },
     {
       "symbol": "NZDUSD",
       "label": "نيوزيلندي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-11-30T22:00:02Z",
-      "price": 0.54300612,
-      "5": -0.01085,
-      "15": 0.00543,
-      "60": 0.03259
-    },
-    {
-      "symbol": "XAGUSD",
-      "label": "الفضة — عقود COMEX الآجلة",
-      "category": "metals",
-      "proxy": true,
-      "quotedAt": "2026-11-30T21:51:18Z",
-      "price": 43.19499969,
-      "5": 0.03474,
-      "15": -0.02315,
-      "60": -0.30006
+      "quotedAt": "2026-11-30T23:16:04Z",
+      "price": 0.54294711,
+      "5": 0.01086,
+      "15": 0.00542,
+      "60": 0.03257
     }
   ]
 }
