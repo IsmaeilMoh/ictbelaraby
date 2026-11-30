@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T19:27:08.129764Z",
+  "updatedAt": "2026-11-30T22:22:59.185917Z",
   "weekStart": "2026-11-30",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -341,7 +341,7 @@
       "date": "2026-12-01T07:30:00Z",
       "country": "CHF",
       "impact": "Low",
-      "forecast": "1.3%",
+      "forecast": "1.8%",
       "previous": "1.6%",
       "actual": "—"
     },
@@ -371,7 +371,7 @@
       "date": "2026-12-01T08:30:00Z",
       "country": "CHF",
       "impact": "Low",
-      "forecast": "56.4",
+      "forecast": "56.2",
       "previous": "56.7",
       "actual": "—"
     },
@@ -381,7 +381,7 @@
       "date": "2026-12-01T08:45:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "49.9",
+      "forecast": "50.0",
       "previous": "49.4",
       "actual": "—"
     },
@@ -391,7 +391,7 @@
       "date": "2026-12-01T08:50:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "48.0",
+      "forecast": "47.9",
       "previous": "47.9",
       "actual": "—"
     },
@@ -491,7 +491,7 @@
       "date": "2026-12-01T15:00:00Z",
       "country": "USD",
       "impact": "Medium",
-      "forecast": "55.2",
+      "forecast": "55.0",
       "previous": "55.5",
       "actual": "—"
     },
@@ -501,7 +501,7 @@
       "date": "2026-12-01T15:00:00Z",
       "country": "USD",
       "impact": "Medium",
-      "forecast": "7.49M",
+      "forecast": "7.44M",
       "previous": "7.52M",
       "actual": "—"
     },
@@ -511,7 +511,7 @@
       "date": "2026-12-01T15:00:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "0.8%",
+      "forecast": "0.7%",
       "previous": "-1.9%",
       "actual": "—"
     },
@@ -531,7 +531,7 @@
       "date": "2026-12-01T15:00:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "71.1",
+      "forecast": "71.4",
       "previous": "75.2",
       "actual": "—"
     },
@@ -551,7 +551,7 @@
       "date": "2026-12-01T15:15:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "15.7M",
+      "forecast": "15.8M",
       "previous": "15.5M",
       "actual": "—"
     },
@@ -591,7 +591,7 @@
       "date": "2026-12-01T21:45:00Z",
       "country": "NZD",
       "impact": "Low",
-      "forecast": "3.5%",
+      "forecast": "3.1%",
       "previous": "-9.0%",
       "actual": "—"
     },
@@ -621,7 +621,7 @@
       "date": "2026-12-02T05:00:00Z",
       "country": "JPY",
       "impact": "Low",
-      "forecast": "34.7",
+      "forecast": "34.6",
       "previous": "35.0",
       "actual": "—"
     },
@@ -631,7 +631,7 @@
       "date": "2026-12-02T07:30:00Z",
       "country": "CHF",
       "impact": "High",
-      "forecast": "-0.3%",
+      "forecast": "-0.2%",
       "previous": "0.2%",
       "actual": "—"
     },
@@ -651,7 +651,7 @@
       "date": "2026-12-02T08:00:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "-4.8K",
+      "forecast": "14.2K",
       "previous": "43.1K",
       "actual": "—"
     },
@@ -731,7 +731,7 @@
       "date": "2026-12-03T00:30:00Z",
       "country": "AUD",
       "impact": "Low",
-      "forecast": "1.52B",
+      "forecast": "1.55B",
       "previous": "2.83B",
       "actual": "—"
     },
@@ -741,7 +741,7 @@
       "date": "2026-12-03T01:45:00Z",
       "country": "CNY",
       "impact": "Low",
-      "forecast": "50.5",
+      "forecast": "50.7",
       "previous": "50.8",
       "actual": "—"
     },
@@ -761,7 +761,7 @@
       "date": "2026-12-03T08:15:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "56.0",
+      "forecast": "56.1",
       "previous": "57.2",
       "actual": "—"
     },
@@ -771,7 +771,7 @@
       "date": "2026-12-03T08:45:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "51.6",
+      "forecast": "51.8",
       "previous": "52.0",
       "actual": "—"
     },
@@ -831,7 +831,7 @@
       "date": "2026-12-03T10:00:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "1.4%",
+      "forecast": "1.5%",
       "previous": "2.5%",
       "actual": "—"
     },
@@ -861,7 +861,7 @@
       "date": "2026-12-03T13:30:00Z",
       "country": "CAD",
       "impact": "Low",
-      "forecast": "1.1%",
+      "forecast": "-0.3%",
       "previous": "1.0%",
       "actual": "—"
     },
@@ -871,7 +871,7 @@
       "date": "2026-12-03T13:30:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "188K",
+      "forecast": "190K",
       "previous": "189K",
       "actual": "—"
     },
@@ -881,7 +881,7 @@
       "date": "2026-12-03T14:45:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "54.7",
+      "forecast": "54.8",
       "previous": "54.7",
       "actual": "—"
     },
@@ -921,7 +921,7 @@
       "date": "2026-12-04T07:45:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "0.3%",
+      "forecast": "0.2%",
       "previous": "-0.5%",
       "actual": "—"
     },
@@ -931,7 +931,7 @@
       "date": "2026-12-04T09:30:00Z",
       "country": "GBP",
       "impact": "Low",
-      "forecast": "44.3",
+      "forecast": "44.2",
       "previous": "43.6",
       "actual": "—"
     },
@@ -951,7 +951,7 @@
       "date": "2026-12-04T10:00:00Z",
       "country": "EUR",
       "impact": "Low",
-      "forecast": "0.4%",
+      "forecast": "0.3%",
       "previous": "-0.7%",
       "actual": "—"
     },
@@ -961,7 +961,7 @@
       "date": "2026-12-04T13:30:00Z",
       "country": "CAD",
       "impact": "High",
-      "forecast": "20.3K",
+      "forecast": "19.2K",
       "previous": "-4.7K",
       "actual": "—"
     },
@@ -991,7 +991,7 @@
       "date": "2026-12-04T13:30:00Z",
       "country": "USD",
       "impact": "High",
-      "forecast": "92K",
+      "forecast": "94K",
       "previous": "165K",
       "actual": "—"
     },
@@ -1031,7 +1031,7 @@
       "date": "2026-12-04T15:00:00Z",
       "country": "USD",
       "impact": "Medium",
-      "forecast": "53.1",
+      "forecast": "53.4",
       "previous": "51.0",
       "actual": "—"
     },
