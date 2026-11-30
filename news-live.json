@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-11-30T04:18:13Z",
+  "updated_at": "2026-11-30T05:51:01Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "f9d87ec9614a37af0fc5",
+      "title": "النشاط الصناعي في الصين ينكمش للمرة الرابعة خلال 5 أشهر",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-11-30T05:37:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1153659/%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D9%8A%D9%86%D9%83%D9%85%D8%B4-%D9%84%D9%84%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-5-%D8%A3%D8%B4%D9%87%D8%B1",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/11/30/1713217.webp"
+    },
     {
       "id": "3206ff19e095e1486232",
       "title": "موازين الاقتصاد العالمي تنقلب.. الأسواق الناشئة تتجاوز المتقدمة بحلول 2034",
@@ -375,17 +386,6 @@
       "priority": 4,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/11/25/1712857.webp"
-    },
-    {
-      "id": "ca622d9150f6526b821b",
-      "title": "الاقتصاد الأميركي يفاجئ الأسواق.. النمو يقفز إلى 4.3% في أقوى أداء منذ 2023",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-11-25T13:52:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1153404/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%81%D8%A7%D8%AC%D8%A6-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D9%86%D9%85%D9%88-%D9%8A%D9%82%D9%81%D8%B2-%D8%A5%D9%84%D9%89-43-%D9%81%D9%8A-%D8%A3%D9%82%D9%88%D9%89-%D8%A3%D8%AF%D8%A7%D8%A1-%D9%85%D9%86%D8%B0-2023",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/11/25/1712856.webp"
     }
   ],
   "source_count": 2,
