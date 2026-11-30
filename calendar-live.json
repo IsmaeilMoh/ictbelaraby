@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T07:58:06.635935Z",
+  "updatedAt": "2026-11-30T10:41:32.168062Z",
   "weekStart": "2026-11-30",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -186,9 +186,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-11-30T09:30:00+00:00-GBP-Net Lending to Individuals m/m",
+      "id": "2026-11-30T09:32:00+00:00-GBP-Net Lending to Individuals m/m",
       "title": "Net Lending to Individuals m/m",
-      "date": "2026-11-30T09:30:00Z",
+      "date": "2026-11-30T09:32:00Z",
       "country": "GBP",
       "impact": "Low",
       "forecast": "5.6B",
