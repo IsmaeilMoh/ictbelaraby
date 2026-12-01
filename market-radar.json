@@ -1,31 +1,53 @@
 {
-  "updatedAt": "2026-12-01T16:27:11.975318Z",
+  "updatedAt": "2026-12-01T18:27:00.846920Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
   "items": [
     {
+      "symbol": "EURUSD",
+      "label": "يورو / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-01T18:26:00Z",
+      "price": 1.08660221,
+      "5": 0.0,
+      "15": 0.0,
+      "60": 0.01087
+    },
+    {
+      "symbol": "GBPUSD",
+      "label": "جنيه / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-01T18:26:00Z",
+      "price": 1.30174434,
+      "5": 0.01042,
+      "15": -0.0013,
+      "60": -0.02213
+    },
+    {
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-01T16:26:02Z",
-      "price": 0.6634379,
-      "5": 0.00663,
-      "15": -0.03318,
-      "60": 0.01327
+      "quotedAt": "2026-12-01T18:26:00Z",
+      "price": 0.66334987,
+      "5": 0.01326,
+      "15": 0.01326,
+      "60": 0.02652
     },
     {
       "symbol": "NZDUSD",
       "label": "نيوزيلندي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-01T16:26:02Z",
-      "price": 0.5425936,
-      "5": 0.00543,
-      "15": -0.02713,
-      "60": -0.02713
+      "quotedAt": "2026-12-01T18:26:00Z",
+      "price": 0.54250526,
+      "5": 0.01085,
+      "15": -0.02171,
+      "60": -0.01628
     }
   ]
 }
