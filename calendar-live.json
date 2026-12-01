@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T20:24:53.987738Z",
+  "updatedAt": "2026-12-01T22:57:50.096312Z",
   "weekStart": "2026-11-30",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -711,7 +711,7 @@
       "date": "2026-12-02T15:30:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "0.3M",
+      "forecast": "1.0M",
       "previous": "1.1M",
       "actual": "—"
     },
@@ -871,7 +871,7 @@
       "date": "2026-12-03T13:30:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "190K",
+      "forecast": "192K",
       "previous": "189K",
       "actual": "—"
     },
@@ -881,7 +881,7 @@
       "date": "2026-12-03T14:45:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "54.8",
+      "forecast": "54.7",
       "previous": "54.7",
       "actual": "—"
     },
@@ -911,7 +911,7 @@
       "date": "2026-12-03T15:30:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "—",
+      "forecast": "-21B",
       "previous": "-24B",
       "actual": "—"
     },
@@ -991,7 +991,7 @@
       "date": "2026-12-04T13:30:00Z",
       "country": "USD",
       "impact": "High",
-      "forecast": "94K",
+      "forecast": "92K",
       "previous": "165K",
       "actual": "—"
     },
