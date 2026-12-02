@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T11:32:54.368083Z",
+  "checkedAt": "2026-12-02T14:36:05.000393Z",
   "thisWeek": {
     "ok": true,
     "count": 104,
@@ -10,6 +10,6 @@
     "count": 84,
     "coverage": "full",
     "retained": true,
-    "primaryError": "HTTPSConnectionPool(host='www.forexfactory.com', port=443): Read timed out. (read timeout=35)"
+    "primaryError": "403 Client Error: Forbidden for url: https://www.forexfactory.com/calendar?week=dec7.2026"
   }
 }
