@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T08:51:00.849430Z",
+  "checkedAt": "2026-12-02T11:32:54.368083Z",
   "thisWeek": {
     "ok": true,
     "count": 104,
@@ -9,7 +9,7 @@
     "ok": true,
     "count": 84,
     "coverage": "full",
-    "via": "forexfactory-week-page",
-    "sourceUrl": "https://www.forexfactory.com/calendar?week=dec7.2026"
+    "retained": true,
+    "primaryError": "HTTPSConnectionPool(host='www.forexfactory.com', port=443): Read timed out. (read timeout=35)"
   }
 }
