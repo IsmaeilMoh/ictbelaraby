@@ -1,7 +1,8 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-home-alignment';
+const CACHE='ict-shell-2026-12-03-content-width';
 const PREFIX='ict-shell-';
 const CORE=[
+ "./site-content-width.css?v=1",
  "./site-unity.js?v=7.0.71-tools-nav",
  "./platform.js?v=7.0.71-tools-nav",
  "./platform.css?v=7.0.71-tools-nav",
@@ -75,7 +76,7 @@ const CORE=[
  "./ict-context-console-703a.js",
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
- "./ict-decision-center-708a.css?v=7.0.77-result-filters",
+ "./ict-decision-center-708a.css?v=7.0.83-content-width",
  "./ict-decision-console-708a.js?v=7.0.80-market-evidence",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=7.0.80-market-evidence",
@@ -140,7 +141,7 @@ const CORE=[
  "./ict-tools-directory.js?v=7.0.59-short-directory",
  "./ict-tools-entry-7011.css",
  "./ict-tools-hub-7011.css",
- "./ict-tools-unified-7012.css?v=7.0.69-social-glass",
+ "./ict-tools-unified-7012.css?v=7.0.83-content-width",
  "./ict-validation-console-704c.css",
  "./ict-validation-console-704c.js",
  "./ict-validation-engine-704c.js",
