@@ -65,13 +65,13 @@ html body > #ict-master-header .ict-master-theme{
 html body > #ict-master-header .ict-master-theme-icon{display:inline-block!important;font-size:20px!important;line-height:1!important;color:var(--ims-ink)!important}
 html body > #ict-master-header .ict-master-theme-label{display:inline-block!important;white-space:nowrap!important;font-size:12px!important;color:var(--ims-ink)!important}
 html body > #ict-master-header :is(a,button):focus-visible{outline:2px solid #dcbfaf!important;outline-offset:3px!important}
-/* Full home-footer content, shared typography and vertical rhythm. */
+/* Resolve footer surfaces from the editorial palette when it is present. */
 html body > #ict-master-footer{
  display:block!important;box-sizing:border-box!important;position:relative!important;inset:auto!important;
  width:100%!important;max-width:none!important;min-width:0!important;
  margin:0!important;padding:30px 0 82px!important;
- border:0!important;border-top:1px solid var(--line,var(--ict-border,rgba(159,147,140,.24)))!important;
- border-radius:0!important;background:var(--surface,var(--ict-card,#27201c))!important;
+ border:0!important;border-top:1px solid var(--preview-line,var(--line,var(--ict-border,rgba(159,147,140,.24))))!important;
+ border-radius:0!important;background:var(--preview-surface,var(--surface,var(--ict-card,#27201c)))!important;
  color:var(--ink,var(--ict-text,#f0f6f1))!important;
  font:400 14px/1.82 'Almarai','Noto Kufi Arabic',Tahoma,Arial,sans-serif!important;
  text-align:start!important;direction:rtl!important;box-shadow:none!important;overflow:visible!important;
@@ -109,7 +109,7 @@ html body > #ict-master-footer .ict-master-footer-nav a{
 }
 html body > #ict-master-footer .ict-master-footer-disclaimer{
  display:block!important;width:100%!important;margin:18px 0 0!important;padding:16px 0 0!important;
- border:0!important;border-top:1px solid var(--line,var(--ict-border,rgba(159,147,140,.24)))!important;
+ border:0!important;border-top:1px solid var(--preview-line,var(--line,var(--ict-border,rgba(159,147,140,.24))))!important;
  background:transparent!important;color:var(--muted,var(--ict-muted,#c5beba))!important;
  font-size:13px!important;line-height:2!important;font-weight:400!important;overflow-wrap:anywhere!important;
 }

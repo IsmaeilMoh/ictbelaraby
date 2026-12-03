@@ -34,10 +34,13 @@ html.ict-chime-preview[data-theme="dark"] {
  --preview-raised:7px 9px 20px #08090ba0,-4px -4px 14px #5e626328;
  --preview-inset:inset 2px 3px 7px #08090b80,inset -2px -2px 6px #5e626329;
 }
-html.ict-chime-preview body {
+/* Resolve the shared shell aliases and gradients at the same level as their palette. */
+html.ict-chime-preview[data-theme] {
  --ict-bg:var(--preview-canvas);
+ --ict-bg2:var(--preview-canvas);
  --ict-card:var(--preview-surface);
  --ict-card2:var(--preview-tint);
+ --ict-card3:var(--preview-badge);
  --ict-border:var(--preview-line);
  --ict-text:var(--preview-ink);
  --ict-muted:var(--preview-muted);
@@ -49,8 +52,20 @@ html.ict-chime-preview body {
  --green:var(--ict-green);
  --up:var(--ict-green);
  --ict-hover:var(--preview-tint);
+ --ict-page-gradient:var(--preview-canvas);
  --ict-panel-gradient:var(--preview-surface);
+ --unity-bg:var(--preview-canvas);
+ --unity-panel:var(--preview-surface);
+ --unity-panel-alt:var(--preview-tint);
+ --unity-field:var(--preview-canvas);
+}
+html.ict-chime-preview[data-theme] body {
  background:var(--preview-canvas)!important;
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] body > footer:not(#ict-master-footer) {
+ background:var(--preview-surface)!important;
+ border-color:var(--preview-line)!important;
  color:var(--preview-ink)!important;
 }
 .ict-chime-preview :is(#app,#ict-decision-8a) a:focus-visible,
@@ -272,7 +287,7 @@ html.ict-chime-preview body :is(.hero-news-indicator,.hero-news-dot.is-active,.b
 html.ict-chime-preview body .pulse-mover-row.up::before {
  box-shadow:none!important;
 }
-html.ict-chime-preview body :is(.ict-master-footer,.site-search-details,.public-notify-card) {
+html.ict-chime-preview body :is(.site-search-details,.public-notify-card) {
  background:var(--preview-surface)!important;
  color:var(--preview-ink)!important;
  border-color:var(--preview-line)!important;
