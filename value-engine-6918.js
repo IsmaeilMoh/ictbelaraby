@@ -30,7 +30,7 @@ const title=(n,t,p)=>`<header class="ve-head"><span class="ve-eyebrow">${E(n)} �
 const wrap=(slug,inner)=>`<section class="ve-lab" id="ve-${slug}" aria-label="${E(slug)}">${inner}</section>`;
 const warning=s=>`<p class="ve-warning">${E(s)}</p>`;
 const badge=s=>`<span class="ve-badge">${E(s)}</span>`;
-function insert(page,html){if(location.hash.slice(1)!==page||!root)return null;const section=document.createElement('div');section.innerHTML=html;const el=section.firstElementChild;const heading=root.querySelector('.lead');const calcGrid=page==='calculators'?root.querySelector('.calc-grid'):null;if(calcGrid)calcGrid.insertAdjacentElement('afterend',el);else if(heading)heading.insertAdjacentElement('afterend',el);else root.prepend(el);return el}
+function insert(page,html){if((location.hash.slice(1)||'home')!==page||!root)return null;const section=document.createElement('div');section.innerHTML=html;const el=section.firstElementChild;const heading=root.querySelector('.lead');const calcGrid=page==='calculators'?root.querySelector('.calc-grid'):null;if(page==='home'&&root.querySelector('.welcome-news-layout'))root.querySelector('.welcome-news-layout').after(el);else if(calcGrid)calcGrid.insertAdjacentElement('afterend',el);else if(heading)heading.insertAdjacentElement('afterend',el);else root.prepend(el);return el}
 function watchTable(rows,stamp,basis,catalog){
  const ts=age(stamp),stale=!Number.isFinite(ts)||ts<-.083||ts>6;
  const body=state.watch.map(key=>{
@@ -133,8 +133,30 @@ window.ICTMarketCatalog?.populate(box.querySelector('#ve-study-asset'),{selected
 const fields=[['ve-study-asset','studyAsset'],['ve-study-rule','studyRule'],['ve-study-invalidation','studyInvalidation'],['ve-study-evidence','studyEvidence']];const pull=()=>fields.forEach(([id,k])=>{state[k]=box.querySelector('#'+id)?.value||''});
 box.querySelector('[data-ve-study-save]')?.addEventListener('click',()=>{pull();state.studyUpdated=new Date().toISOString();save();box.querySelector('#ve-study-status').textContent='حُفظت البطاقة على هذا الجهاز: '+dated(state.studyUpdated)});
 box.querySelector('[data-ve-study-export]')?.addEventListener('click',()=>{pull();const output=['ICT بالعربي — بطاقة تطبيق تعليمي',`الأصل: ${state.studyAsset}`,`قاعدة الدخول: ${state.studyRule}`,`شرط الإبطال: ${state.studyInvalidation}`,`الدليل المطلوب: ${state.studyEvidence}`,'بطاقة تدريب وليست توصية مالية.'].join('\n');const a=document.createElement('a');const url=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='ICT_Study_Card.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});}
-function mount(){const page=location.hash.slice(1);const type={markets:['markets',markets],news:['news',news],calculators:['risk',calculator],academy:['practice',training]}[page];if(!type||!root||document.getElementById('ve-'+type[0]))return;const box=insert(page,wrap(type[0],''));if(!box)return;const f=type[1];try{Promise.resolve(f(box)).catch(()=>{if(box.isConnected)box.innerHTML=warning('حدث خطأ في عرض الوحدة؛ ما زالت أدوات الصفحة الأصلية متاحة.')})}catch{box.innerHTML=warning('تعذر تحميل الوحدة؛ يمكنك استخدام القسم الأساسي كما كان.')}}
+function homeWatch(box){
+ const catalog=window.ICTMarketCatalog;
+ const profiles=window.ICT_ASSETS||[];
+ box.innerHTML=`<header class="ve-head"><h2>أصول أتابعها</h2></header><div class="ve-chips">${state.watch.map(key=>{
+  const {market,symbol}=watchEntry(key);
+  const profile=profiles.find(item=>item.symbol===symbol);
+  const group=market||catalog?.marketOf(symbol);
+  const href=profile&&(!market||market===catalog?.marketOf(symbol))
+   ?'assets/'+encodeURIComponent(symbol)+'.html'
+   :group&&catalog?.marketUrl(group,symbol);
+  return href?`<a class="chip" href="${E(href)}"><bdi>${E(symbol)}</bdi></a>`:'';
+ }).join('')||'<p>أضف أصلًا من قائمة مراقبة الأسواق.</p>'}</div><p><a href="#markets">إدارة قائمة المتابعة ←</a></p>`;
+}
+function mount(){const page=location.hash.slice(1)||'home';const type={home:['watch-home',homeWatch],markets:['markets',markets],news:['news',news],calculators:['risk',calculator],academy:['practice',training]}[page];if(!type||!root||document.getElementById('ve-'+type[0]))return;const box=insert(page,wrap(type[0],''));if(!box)return;const f=type[1];try{Promise.resolve(f(box)).catch(()=>{if(box.isConnected)box.innerHTML=warning('حدث خطأ في عرض الوحدة؛ ما زالت أدوات الصفحة الأصلية متاحة.')})}catch{box.innerHTML=warning('تعذر تحميل الوحدة؛ يمكنك استخدام القسم الأساسي كما كان.')}}
 document.addEventListener('ict-view-rendered',mount);
+window.addEventListener('storage',event=>{
+ if(event.key!==key)return;
+ try{
+  const next=JSON.parse(event.newValue||'null');
+  if(Array.isArray(next?.watch))state.watch=next.watch.filter(value=>typeof value==='string').slice(0,15);
+ }catch{return;}
+ const home=document.getElementById('ve-watch-home');
+ if(home)homeWatch(home);
+});
 if(document.readyState==='complete')mount();
 else document.addEventListener('DOMContentLoaded',mount,{once:true});
 })();

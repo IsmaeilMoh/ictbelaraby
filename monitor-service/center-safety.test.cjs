@@ -466,8 +466,28 @@ function testProviderWeek(){
   assert.equal(context.priorProviderWeek(equity,Date.parse('2026-11-23T02:00:00Z')),null,'New York Sunday has not rolled into Monday');
 }
 
+function testSavedOpportunityOutcomes(){
+  const {evaluate}=require('../ict-saved-opportunities.js');
+  const first=Date.UTC(2026,11,3),ms=300000;
+  const plan={side:'BUY',entry:100,stop:95,target:110,detectedAt:first-1};
+  const candle=(i,low,high)=>({start:first+i*ms,low,high});
+  const entry=candle(0,99,105),win=candle(1,101,111);
+  assert.equal(evaluate(plan,[candle(-1,94,111),entry,win],ms,first+2*ms).status,'target');
+  assert.equal(evaluate(plan,[entry,win],ms,first+ms).status,'entered');
+  assert.equal(evaluate(plan,[candle(0,94,99)],ms,first+ms).status,'invalidated');
+  assert.equal(evaluate(plan,[candle(0,94,111)],ms,first+ms).status,'ambiguous');
+  assert.equal(evaluate(plan,[entry,candle(1,94,111)],ms,first+2*ms).status,'ambiguous');
+  assert.equal(evaluate(plan,[entry,candle(1,94,101)],ms,first+2*ms).status,'stop');
+  assert.equal(evaluate(plan,[entry,candle(2,101,111)],ms,first+3*ms).status,'gap');
+  const noEntry=Array.from({length:6},(_,i)=>candle(i,101,108));
+  assert.equal(evaluate(plan,noEntry,ms,first+6*ms).status,'expired');
+  const short={...plan,side:'SELL',stop:105,target:90};
+  assert.equal(evaluate(short,[candle(0,95,101),candle(1,89,97)],ms,first+2*ms).status,'target');
+}
+
 (async () => {
   testSessions();
+  testSavedOpportunityOutcomes();
   testSmtEvidence();
   testProviderWeek();
   testContinuationCandidates();

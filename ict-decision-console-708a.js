@@ -196,6 +196,80 @@ const marketRow=row=>row?.market===selectedMarket()&&(row.market==='crypto'?/^[A
 function saved(){return archiveRows().filter(marketRow).slice(0,30)}
 function record(res){try{let arr=saved();arr=arr.filter(x=>!(x.symbol===res.symbol&&x.market===res.market&&x.frame===res.frame&&x.checkedAt===res.checkedAt));arr.unshift(strip(res));localStorage.setItem(STORAGE,JSON.stringify([...arr.slice(0,30),...archiveRows().filter(row=>!marketRow(row))]))}catch{}showArchive()}
 function showArchive(){clear(archive);const arr=saved().slice(0,8);if(!arr.length){node('p','لا يوجد سجل فحوص محلي بعد.',archive);return}for(const x of arr){const b=node('div','',archive,'dc-archive-row');node('strong',x.symbol+' · '+x.opportunities.length+' نموذج/فرصة',b);node('small',dual(x.checkedAt)+' · فحص تاريخي محفوظ وليس عرضًا حيًا',b)}}
+const savedPlanKey='ict-saved-opportunities-v1';
+const outcomeEngine=window.ICTSavedOpportunities;
+function savedPlans(){
+ try{
+  const rows=JSON.parse(localStorage.getItem(savedPlanKey)||'[]');
+  return Array.isArray(rows)?rows.filter(row=>row&&typeof row.id==='string'&&outcomeEngine?.levelsValid(row)).slice(0,30):[];
+ }catch{return []}
+}
+function writePlans(plans){localStorage.setItem(savedPlanKey,JSON.stringify(plans))}
+function renderSavedPlans(){
+ const panel=$('dc-saved-plans');
+ if(!panel)return;
+ panel.replaceChildren();
+ const plans=savedPlans();
+ if(!plans.length){node('p','احفظ فرصة من بطاقة النتائج لتراجع مآلها هنا.',panel);return;}
+ const labels={
+  waiting:'بانتظار لمس الدخول المرجعي',entered:'لامس الدخول المرجعي والمآل غير محسوم',
+  invalidated:'وصل السعر إلى مستوى الإبطال قبل لمس الدخول المرجعي',
+  expired:'انتهت نافذة المتابعة دون لمس الدخول المرجعي',
+  target:'وصل السعر إلى مستوى الهدف بعد لمس الدخول المرجعي',
+  stop:'وصل السعر إلى مستوى الوقف بعد لمس الدخول المرجعي',
+  ambiguous:'غير محسومة: لا تكشف الشمعة ترتيب لمس المستويات',
+  gap:'غير محسومة: شموع الفترة ناقصة أو غير متصلة',
+  unresolved:'غير محسومة: البيانات غير كافية'
+ };
+ for(const plan of plans){
+  const item=node('article','',panel,'dc-card');
+  node('h3',plan.symbol+' · '+plan.frame+' د · '+plan.side,item);
+  node('p','الرصد '+dual(plan.detectedAt)+' · '+plan.source,item);
+  node('p','الدخول '+money(plan.entry)+' · الوقف '+money(plan.stop)+' · الهدف '+money(plan.target),item);
+  const describe=outcome=>labels[outcome.status]+(Number.isSafeInteger(outcome.at)?' · حتى إغلاق '+dual(outcome.at):'');
+  const previous=plan.outcome;
+  const status=node('p',previous&&Object.hasOwn(labels,previous.status)?describe(previous):'لم تُراجع الشموع اللاحقة بعد.',item);
+  status.setAttribute('role','status');
+  const actions=node('div','',item,'dc-actions');
+  const review=node('button','راجع الشموع اللاحقة',actions,'secondary');
+  review.type='button';
+  const resolved=['invalidated','expired','target','stop','ambiguous'];
+  review.hidden=resolved.includes(previous?.status);
+  review.addEventListener('click',async()=>{
+   review.disabled=true;status.textContent='جارٍ جلب الشموع المكتملة…';
+   try{
+    const ms=structure.FRAME_MS[plan.frame];
+    const rows=plan.market==='crypto'
+     ?await live.fetchHistory({symbol:plan.symbol,interval:plan.frame,limit:1000})
+     :await traditional.get(traditional.resolve(plan.market,plan.symbol),traditional.FRAME_BY_MINUTES[plan.frame],{limit:1000});
+    const now=Date.now();
+    const outcome=outcomeEngine.evaluate(plan,structure.normalize(rows,plan.frame,now).rows,ms,now);
+    status.textContent=describe(outcome);
+    try{
+     writePlans(savedPlans().map(row=>row.id===plan.id?{...row,outcome}:row));
+     review.hidden=resolved.includes(outcome.status);
+    }
+    catch{status.textContent+=' · تعذّر حفظ المراجعة.';}
+   }catch{status.textContent='غير محسومة: تعذّر الحصول على الشموع من المزوّد.';}
+   finally{review.disabled=false;}
+  });
+  const remove=node('button','إزالة من السجل',actions,'secondary');
+  remove.type='button';
+  remove.addEventListener('click',()=>{
+   try{writePlans(savedPlans().filter(row=>row.id!==plan.id));renderSavedPlans();}
+   catch{status.textContent='تعذّرت إزالة الفرصة من المتصفح.';}
+  });
+ }
+}
+function modelResources(plan){
+ const type=plan.modelMatches?.find(match=>match.type!=='composite')?.type||plan.modelType||'composite';
+ return ({
+  composite:['structure','ict-cases-4b'],ifvg:['fvg','ict-cases-4b'],
+  'turtle-soup':['liq','ict-cases-4b'],'silver-bullet':['sb','ict-cases-4b'],
+  '2022':['structure','ict-cases-4b'],ote:['ote','ict-playbooks-4a'],
+  amd:['kz','ict-playbooks-4a'],breaker:['ob','ict-playbooks-4a']
+ })[type]||['structure','ict-playbooks-4a'];
+}
 function block(title,parent=output){const c=document.createElement('section');c.className='dc-card';node('h3',title,c);parent.append(c);return c}
 const phases={observed:'مرصودة',awaiting_confirmation:'بانتظار التأكيد',confirmed_research:'مؤكدة بحثيًا'};
 const types={SPOT_RESEARCH:'Spot · سوق فوري',SPOT_RESEARCH_PROXY:'Spot · سوق فوري',PERPETUAL:'عقد دائم',PROVIDER_NATIVE:'أداة المزود'};
@@ -405,6 +479,14 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
  c.classList.add('dc-wide');
  const source=[origin,types[o.marketType],o.source].filter(Boolean).join(' · ');
  node('p',source,c);
+ const match=o.modelMatches?.find(item=>item.type!=='composite')||o.modelMatches?.[0];
+ const model=match?.label||modelLabels[o.modelType];
+ if(model||o.waiting?.[0]){
+  const summary=node('div','',c,'dc-muted');
+  if(model)node('p','النموذج المرصود: '+model+(match?.evidence?' · '+match.evidence:''),summary);
+  if(o.waiting?.[0])node('p','الشرط المرجعي للمتابعة: '+o.waiting[0],summary);
+  if(Number.isFinite(o.stop))node('p','مستوى الإبطال المرجعي: '+money(o.stop),summary);
+ }
  const tradingView=traditional.tradingViewLink(o.market,o.symbol,o.frame);
  if(tradingView){
   const label=tradingView.ticker?'فتح الشارت على TradingView · '+tradingView.ticker:'صفحة الرمز على TradingView · '+o.symbol;
@@ -463,6 +545,25 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
  for(const text of [...(o.blocks||[]),...(o.waiting||[])])node('li',text,list);
  const actions=node('div','',c,'dc-actions');
  if(quoteRow&&batchQuote)addBatchQuoteButton(actions,quoteRow);
+ const [lessonId,researchId]=modelResources(o);
+ node('a','شرح النموذج أو مفهومه',actions).href='./?lesson='+encodeURIComponent(lessonId)+'#academy';
+ node('a','أمثلة واختبارات تاريخية',actions).href='research.html#'+researchId;
+ if(outcomeEngine?.levelsValid(o)&&Number.isSafeInteger(o.detectedAt)&&o.id&&
+    (o.market==='crypto'&&o.marketType==='PERPETUAL'||Object.hasOwn(traditional.MARKETS,o.market))){
+  const pin=node('button','حفظ في سجل الفرص',actions,'secondary');
+  pin.type='button';
+  const id=JSON.stringify([o.market,o.symbol,o.frame,o.id]);
+  if(savedPlans().some(plan=>plan.id===id))pin.textContent='عرض في سجل الفرص';
+  pin.addEventListener('click',()=>{
+   const {market,symbol,frame,side,entry,stop,target,source,detectedAt}=o;
+   try{
+    const plans=savedPlans();
+    if(!plans.some(plan=>plan.id===id))writePlans([{id,market,symbol,frame,side,entry,stop,target,source,detectedAt},...plans].slice(0,30));
+    pin.textContent='عرض في سجل الفرص';renderSavedPlans();
+    $('saved-opportunities').scrollIntoView({block:'start'});
+   }catch{feedback.textContent='تعذّر حفظ الفرصة في المتصفح.';}
+  });
+ }
  const save=node('button','حفظ البطاقة كصورة',actions,'secondary');save.type='button';save.dataset.ictIcon='install';
  const feedback=node('p','',actions,'dc-muted');feedback.setAttribute('role','status');
  save.addEventListener('click',async()=>{
@@ -877,10 +978,14 @@ function openLinkedDetails(){
 const params=new URLSearchParams(window.location.search);
 const requestedMarket=params.get('market');
 const requestedSymbol=params.get('symbol');
+const requestedModel=params.get('model');
+if([...modelType.options].some(option=>option.value===requestedModel))modelType.value=requestedModel;
 if(Object.hasOwn(traditional.MARKETS,requestedMarket))marketSelect.value=requestedMarket;
 const validSelection=requestedSymbol==='all'||(selectedMarket()==='crypto'?/^[A-Z0-9]{1,31}USDT$/.test(requestedSymbol??''):true);
 initCatalog(validSelection?requestedSymbol:undefined);
 showArchive();
+renderSavedPlans();
+window.addEventListener('storage',event=>{if(event.key===savedPlanKey)renderSavedPlans()});
 window.addEventListener('hashchange',openLinkedDetails);
 openLinkedDetails();
 loadAdvanced();
