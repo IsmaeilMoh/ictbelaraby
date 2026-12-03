@@ -9,7 +9,11 @@
  function chosen(){try{const m=localStorage.getItem(key);return modes.includes(m)?m:'auto'}catch(_){return 'auto'}}
  function resolved(){const m=chosen();return m==='auto'?(media.matches?'dark':'light'):m}
  function apply(){const current=resolved();root.dataset.theme=current;root.style.colorScheme=current;
-  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=current==='dark'?'#0c141b':'#f4eee2';
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta){
+    const editorial=root.classList.contains('ict-chime-preview');
+    meta.content=current==='dark'?(editorial?'#111418':'#0c141b'):(editorial?'#FBEEE2':'#f4eee2');
+  }
   const names={auto:'تلقائي',light:'فاتح',dark:'داكن'},label=names[chosen()];
   document.querySelectorAll('.ict-unity-theme-text').forEach(el=>{if(el.textContent!==label)el.textContent=label});
   document.querySelectorAll('.ict-unity-theme').forEach(el=>el.setAttribute('aria-label','تغيير المظهر، الوضع الحالي: '+label));

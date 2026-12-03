@@ -260,7 +260,7 @@ function home(){
  <div id="home-brief" class="home-brief preview-timing" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</div>
  <section class="preview-tools" aria-labelledby="home-tools-heading">
   <div class="preview-section-heading"><h2 id="home-tools-heading">أدوات المتداول</h2><a data-ict-icon="dashboard" href="tools.html">دليل الأدوات</a></div>
-  <div id="home-tools-grid">${homeTools.map(tool=>`<a class="preview-tool-row" href="${tool.href}"><strong>${tool.title}</strong><span>${tool.description}</span></a>`).join('')}</div>
+  <div id="home-tools-grid">${homeTools.map(tool=>`<a class="preview-tool-row" href="${tool.href}"><span class="preview-tool-copy"><strong>${tool.title}</strong><span>${tool.description}</span></span></a>`).join('')}</div>
  </section>
  ${homeReading()}<div class="editorial-discovery">${siteSearchSection()}${visitorGuideSection()}</div>${notificationCenter('compact')}`;
 }

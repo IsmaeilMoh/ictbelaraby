@@ -6,7 +6,7 @@ html.ict-chime-preview {
  --palette-metal:#5E6263;
  --palette-charcoal:#22242B;
  --palette-black:#111418;
- --preview-canvas:#F1E7DE;
+ --preview-canvas:#FBEEE2;
  --preview-surface:#FFF8EF;
  --preview-header:#EAD7CA;
  --preview-badge:#F3E4D8;
@@ -22,7 +22,7 @@ html.ict-chime-preview {
  background:var(--preview-canvas)!important;
 }
 html.ict-chime-preview[data-theme="dark"] {
- --preview-canvas:color-mix(in srgb,var(--palette-copper) 10%,var(--palette-black));
+ --preview-canvas:var(--palette-black);
  --preview-header:color-mix(in srgb,var(--palette-copper) 18%,var(--palette-black));
  --preview-badge:color-mix(in srgb,var(--palette-copper) 30%,var(--palette-black));
  --preview-surface:var(--palette-charcoal);
@@ -136,14 +136,6 @@ html.ict-chime-preview[data-theme="light"] #app .hero-news-slider:not(:has(.hero
 .ict-chime-preview .preview-tools {margin-block:42px}
 .ict-chime-preview .preview-section-heading {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ict-chime-preview #app .preview-tools #home-tools-grid {display:grid;grid-template-columns:1fr;gap:0;border-block:1px solid var(--preview-line)}
-.ict-chime-preview .preview-tool-row {
- display:grid;grid-template-columns:minmax(130px,.8fr) 1fr auto;align-items:center;gap:16px;
- padding:17px 9px;border-bottom:1px solid var(--preview-line);color:var(--preview-ink);
-}
-.ict-chime-preview .preview-tool-row:last-child {border-bottom:0}
-.ict-chime-preview .preview-tool-row span {color:var(--preview-muted)}
-.ict-chime-preview .preview-tool-row b {color:var(--preview-accent-ink)}
-.ict-chime-preview .preview-tool-row:hover {background:var(--preview-tint)}
 .ict-chime-preview #ict-decision-8a .preview-scan-intro {
  background:var(--palette-black)!important;color:var(--palette-peach)!important;
  padding:clamp(20px,3vw,36px);
@@ -172,9 +164,6 @@ html.ict-chime-preview[data-theme="light"] #app .hero-news-slider:not(:has(.hero
 }
 @media(max-width:560px) {
  .ict-chime-preview #app .preview-timing {margin-bottom:22px}
- .ict-chime-preview .preview-tool-row {grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
- .ict-chime-preview .preview-tool-row span {grid-row:2}
- .ict-chime-preview .preview-tool-row b {grid-column:2;grid-row:1 / span 2}
 }
 
 /* Keep common chrome consistent between the two preview routes. */
