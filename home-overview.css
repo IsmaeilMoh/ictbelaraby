@@ -174,22 +174,67 @@
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:7px;
  }
- #app .home-market-rail #market-pulse .pulse-mover-row {
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:4px;
-  min-height:38px;
- }
- #app .home-market-rail #market-pulse .pulse-mover-quote {
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
- }
  #app .home-brief-card {padding:12px 14px;gap:6px}
  #app .home-brief-actions :is(a,summary) {min-height:29px}
 }
-@media (min-width: 901px) and (max-width: 1150px) {
- #app .home-market-rail #market-pulse .pulse-mover-main > :is(.mover-currency-pair,.mover-icon) {
+/* Each ranking column controls its own density, independent of screen size. */
+#app .home-movers .pulse-movers-col {
+ container: home-ranking / inline-size;
+ min-width:0;
+}
+#app .home-movers .pulse-mover-row {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:center;
+ width:100%;
+ min-width:0;
+ gap:6px;
+ padding:7px 6px;
+}
+#app .home-movers .pulse-mover-main {
+ min-width:0;
+ overflow:visible;
+}
+#app .home-movers :is(.pulse-mover-copy b,.pulse-mover-price,.pulse-mover-change strong) {
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+#app .home-movers .pulse-mover-copy b {
+ overflow:visible;
+ text-overflow:clip;
+}
+#app .home-movers .pulse-mover-quote {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:flex-end;
+ align-items:center;
+ width:100%;
+ min-width:0;
+ gap:4px 6px;
+ text-align:right;
+}
+#app .home-movers .pulse-mover-change {
+ box-sizing:border-box;
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+}
+@container home-ranking (max-width: 240px) {
+ #app .home-movers .pulse-mover-main > :is(.mover-currency-pair,.mover-icon) {
   display:none;
  }
- #app .home-market-rail #market-pulse .pulse-mover-copy b {font-size:.72rem}
+ #app .home-movers .pulse-mover-quote {
+  flex-direction:column;
+  align-items:flex-end;
+ }
+}
+@container home-ranking (max-width: 126px) {
+ #app .home-movers .pulse-mover-row {grid-template-columns:minmax(0,1fr)}
+ #app .home-movers .pulse-mover-quote {
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+ }
 }
