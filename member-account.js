@@ -109,7 +109,17 @@
   await store.importGuest();
   message.textContent='تم استيراد البيانات المتاحة من هذا الجهاز.';
  }));
- if(settings?.enabled!==true||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(settings?.url||'')||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(settings?.publishableKey||'')){
+ // Keep the opt-in in this browser so the approved callback URL can stay exact.
+ const pilotKey='ict-member-email-pilot';
+ const parameters=new URLSearchParams(location.search);
+ let pilot=false;
+ if(settings?.emailPilot===true){
+  try{
+   if(parameters.get('account-test')==='1')localStorage.setItem(pilotKey,'1');
+   pilot=localStorage.getItem(pilotKey)==='1';
+  }catch{pilot=parameters.get('account-test')==='1';}
+ }
+ if((settings?.enabled!==true&&!pilot)||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(settings?.url||'')||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(settings?.publishableKey||'')){
   message.textContent='الحسابات غير مفعّلة حاليًا. يمكنك متابعة استخدام الموقع وحفظ بياناتك على هذا الجهاز.';
   return;
  }
@@ -124,12 +134,16 @@
   });
   const {createClient}=window.supabase;
   client=createClient(settings.url,settings.publishableKey,{auth:{flowType:'pkce'}});
-  google.hidden=!settings.googleEnabled;
+  google.hidden=settings.enabled!==true||!settings.googleEnabled;
   client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>renderUser(session),0);});
   const {data,error}=await client.auth.getSession();
   if(error)throw error;
   renderUser(data.session);
   message.textContent='';
+  if(pilot&&parameters.has('code')){
+   message.textContent=data.session?'تم تسجيل الدخول.':'تعذّر استكمال رابط الدخول. اطلب رابطًا جديدًا في هذا المتصفح.';
+   if(!dialog.open)dialog.showModal();
+  }
  }catch{
   message.textContent='تعذّر الاتصال بخدمة الحسابات.';
  }

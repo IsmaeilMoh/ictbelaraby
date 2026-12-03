@@ -1,11 +1,11 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-supabase-project';
+const CACHE='ict-shell-2026-12-03-member-email-pilot';
 const PREFIX='ict-shell-';
 const CORE=[
  "./member-account.css?v=1",
- "./member-config.js?v=2",
+ "./member-config.js?v=3",
  "./member-data.js?v=1",
- "./member-account.js?v=2",
+ "./member-account.js?v=3",
  "./site-content-width.css?v=1",
  "./site-unity.js?v=7.0.71-tools-nav",
  "./platform.js?v=7.0.71-tools-nav",
