@@ -212,14 +212,11 @@ const savedPlanKey='ict-saved-opportunities-v1';
 const outcomeEngine=window.ICTSavedOpportunities;
 function savedPlans(){
  try{
-  const rows=window.ICTMemberData?window.ICTMemberData.get('opportunities'):JSON.parse(localStorage.getItem(savedPlanKey)||'[]');
+  const rows=JSON.parse(localStorage.getItem(savedPlanKey)||'[]');
   return Array.isArray(rows)?rows.filter(row=>row&&typeof row.id==='string'&&outcomeEngine?.levelsValid(row)).slice(0,30):[];
  }catch{return []}
 }
-function writePlans(plans){
- if(window.ICTMemberData)return window.ICTMemberData.set('opportunities',plans);
- localStorage.setItem(savedPlanKey,JSON.stringify(plans));
-}
+function writePlans(plans){localStorage.setItem(savedPlanKey,JSON.stringify(plans))}
 function renderSavedPlans(){
  const panel=$('dc-saved-plans');
  if(!panel)return;
@@ -569,7 +566,6 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
   const pin=node('button','حفظ في سجل الفرص',actions,'secondary');
   pin.type='button';
   const id=JSON.stringify([o.market,o.symbol,o.frame,o.id]);
-  pin.dataset.memberPlan=id;
   if(savedPlans().some(plan=>plan.id===id))pin.textContent='عرض في سجل الفرص';
   pin.addEventListener('click',()=>{
    const {market,symbol,frame,side,entry,stop,target,source,detectedAt}=o;
@@ -1007,11 +1003,6 @@ const validSelection=requestedSymbol==='all'||(selectedMarket()==='crypto'?/^[A-
 initCatalog(validSelection?requestedSymbol:undefined);
 showArchive();
 renderSavedPlans();
-document.addEventListener('ict:member-data',()=>{
- renderSavedPlans();
- for(const pin of document.querySelectorAll('[data-member-plan]'))
-  pin.textContent=savedPlans().some(plan=>plan.id===pin.dataset.memberPlan)?'عرض في سجل الفرص':'حفظ في سجل الفرص';
-});
 window.addEventListener('storage',event=>{if(event.key===savedPlanKey)renderSavedPlans()});
 window.addEventListener('hashchange',openLinkedDetails);
 openLinkedDetails();

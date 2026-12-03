@@ -825,7 +825,7 @@ function academyPracticeAnswer(id,caseIndex,choice){
  const summary=document.querySelector('#academy-practice>summary');if(summary){const count=academyExercises[id].filter((_,i)=>saved[id]?.[i]).length;summary.textContent=`تدرّب على اتخاذ القرار · ${count}/${academyExercises[id].length} إجابات صحيحة محفوظة`;}
 }
 
-function academyDone(){try{const raw=window.ICTMemberData?window.ICTMemberData.get('academy'):JSON.parse(localStorage.getItem('ict-academy-completed')||'[]');return Array.isArray(raw)?raw.filter(id=>academyLessons.some(l=>l.id===id)):[]}catch{return []}}
+function academyDone(){try{const raw=JSON.parse(localStorage.getItem('ict-academy-completed')||'[]');return Array.isArray(raw)?raw.filter(id=>academyLessons.some(l=>l.id===id)):[]}catch{return []}}
 function academyProgressHTML(done){const count=academyLessons.filter(x=>done.includes(x.id)).length;return `تقدمك: <strong>${count} من ${academyLessons.length}</strong> دروس · ${Math.round(count/academyLessons.length*100)}%<div class="academy-progress-track" role="progressbar" aria-label="نسبة إكمال الدروس" aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="${academyLessons.length}"><span style="width:${100*count/academyLessons.length}%"></span></div>`}
 function ictAcademy(){
  const done=academyDone(),current=academyLessons.find(x=>x.id===academySelected)||academyLessons[0],study=academyStudy[current.id],ix=academyLessons.findIndex(x=>x.id===current.id);
@@ -851,7 +851,7 @@ function academyAnswer(id,index){
  feedback.textContent=(right?'✓ إجابة صحيحة. ':'الإجابة غير صحيحة؛ راجع الشرح وحاول مرة أخرى. ')+lesson.why;
  feedback.className=right?'answer-ok':'answer-wrong';
  document.querySelectorAll('[data-quiz]').forEach(b=>{b.classList.toggle('academy-correct',right&&Number(b.dataset.quiz)===index);b.classList.toggle('academy-incorrect',!right&&Number(b.dataset.quiz)===index)});
- if(right){const done=academyDone();if(!done.includes(id)){done.push(id);try{window.ICTMemberData?window.ICTMemberData.set('academy',done):localStorage.setItem('ict-academy-completed',JSON.stringify(done))}catch{feedback.textContent+=' تعذر حفظ التقدم على هذا الجهاز.'}}
+ if(right){const done=academyDone();if(!done.includes(id)){done.push(id);try{localStorage.setItem('ict-academy-completed',JSON.stringify(done))}catch{feedback.textContent+=' تعذر حفظ التقدم على هذا الجهاز.'}}
  const prog=$('academy-progress');if(prog)prog.innerHTML=academyProgressHTML(done);
  document.querySelectorAll(`[data-lesson="${id}"] span`).forEach(el=>{if(!el.textContent.startsWith('✓'))el.prepend('✓ ')});
  }
@@ -880,7 +880,6 @@ function scrollToRouteSection(id){
  });
 }
 
-document.addEventListener('ict:member-data',()=>{if(state.page==='academy')render(true)});
 function render(preserveScroll=false){const scrollTop=preserveScroll===true?window.scrollY:0;const [p,target]=(location.hash.slice(1)||'home').split('/');if(p==='more'){location.replace('tools.html');return;}state.page=Object.hasOwn(navTitle,p)?p:'home';$('app').innerHTML=({home,markets,news,recs:recommendations,agenda:calendar,ict:ictTools,links:social,intelligence:economicIntelligence,academy:ictAcademy,calculators:tradingCalculators})[state.page]();document.querySelectorAll('[data-page]').forEach(a=>{const active=a.dataset.page===state.page||(a.dataset.page==='more'&&['news','ict','links','more'].includes(state.page));a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=`${navTitle[state.page]} | ICT بالعربي`;loadRouteWidget(state.page);if(state.page==='markets')hydrateMarketChart();if(state.page==='calculators')updateCalculators();document.dispatchEvent(new Event('ict-view-rendered'));if(state.page==='home'){initPulseFallback();initHeroSlider()}else if(heroSlideTimer){clearInterval(heroSlideTimer);heroSlideTimer=null}window.scrollTo({top:scrollTop,behavior:'instant'});if(target&&(!preserveScroll||scrollTop===0))scrollToRouteSection(target)}
 
 

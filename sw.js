@@ -1,11 +1,7 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-member-email-pilot';
+const CACHE='ict-shell-2026-12-03-restore-local';
 const PREFIX='ict-shell-';
 const CORE=[
- "./member-account.css?v=1",
- "./member-config.js?v=3",
- "./member-data.js?v=1",
- "./member-account.js?v=3",
  "./site-content-width.css?v=1",
  "./site-unity.js?v=7.0.71-tools-nav",
  "./platform.js?v=7.0.71-tools-nav",
@@ -16,7 +12,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=7.0.84-members",
+ "./app.js?v=7.0.82-home-alignment",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -81,7 +77,7 @@ const CORE=[
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=7.0.83-content-width",
- "./ict-decision-console-708a.js?v=7.0.84-members",
+ "./ict-decision-console-708a.js?v=7.0.80-market-evidence",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=7.0.80-market-evidence",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",
@@ -223,7 +219,7 @@ const CORE=[
  "./unified-theme.css?v=7.0.53-audit",
  "./unified-theme.js?v=6.8.31",
  "./value-engine-6918.css?v=6.9.18",
- "./value-engine-6918.js?v=7.0.84-members",
+ "./value-engine-6918.js?v=7.0.81-home-overview",
  "./visitor-guide.css?v=6.8.73",
  "./workflow-glass-cta.css?v=6.9.17",
  "./workspace.html"
