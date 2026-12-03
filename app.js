@@ -245,13 +245,15 @@ const homeTools=[
 function home(){
  return `<section class="welcome welcome-news-layout home-overview">
   <div class="hero-news-column">${heroSlider()}</div>
-  <aside id="home-brief" class="home-brief" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</aside>
+  <aside class="home-market-rail" aria-label="حركة الأسواق ومواعيد التداول">
+   <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
+   <div id="home-brief" class="home-brief" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</div>
+  </aside>
  </section>
  <section class="home-tools-browser" aria-labelledby="home-tools-heading">
   <div class="section-title home-tools-title"><h2 id="home-tools-heading">مركز التداول</h2><a href="tools.html">كل الأدوات ←</a></div>
   <div class="tool-grid" id="home-tools-grid">${homeTools.map(tool=>`<a class="tool-card" href="${tool.href}"><strong>${tool.title}</strong><span>${tool.description}</span></a>`).join('')}</div>
  </section>
- <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
  ${homeReading()}${siteSearchSection()}${visitorGuideSection()}${notificationCenter('compact')}`;
 }
 // Market Pulse: Yahoo snapshot selects periodic movers only. TradingView supplies the displayed quotes.
@@ -352,15 +354,6 @@ function mountTvTicker(root,symbols,theme,transparent=true){
    isTransparent:transparent,displayMode:'adaptive',colorTheme:theme,locale:'en'});
  root.appendChild(script);
 }
-function pulseLeaders(){
- // A periodic, dated Yahoo snapshot only chooses which symbols to show.
- // Do not label the ranking live or mix its numerical quotes into the widget.
- if(S.moversStatus!=='fresh'||!Array.isArray(S.movers))return null;
- const good=S.movers.filter(x=>tvMarketSymbols[x.symbol]&&Number.isFinite(x.change));
- const rising=good.filter(x=>x.change>0).sort((a,b)=>b.change-a.change).slice(0,3);
- const falling=good.filter(x=>x.change<0).sort((a,b)=>a.change-b.change).slice(0,3);
- return rising.length&&falling.length?[...rising,...falling].map(x=>x.symbol):null;
-}
 function homeBrief(){
  const next=upcomingHighImpact(),zone=currentIctWindow();
  const stale=calendarView('current').status==='stale'||calendarView('next').status==='stale';
@@ -395,8 +388,7 @@ function homeBrief(){
 function marketPulse(){
  const board=moversBoard();
  const ticker=board||`<div class="tv-live-pulse fallback" data-tv-key="EURUSD|XAUUSD|NAS100|BTCUSD|GBPUSD|ETHUSD"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>`;
- return `<div class="section-title home-movers-title"><h2>حركة الأسواق</h2><a href="#markets">الأسواق وقائمة المتابعة ←</a></div>
- <div class="pulse-block pulse-market"><div class="pulse-heading"><b>الأكثر صعودًا وهبوطًا</b><span class="pulse-quiet-badge">${pulseLeaders()?'ترتيب دوري':'أسواق مختارة'}</span></div>${ticker}<div class="pulse-foot">${board?'لقطة دورية وقد تتأخر عن السوق.':'أسعار من TradingView؛ قد تتأخر بعض الأسواق.'}</div></div>`;
+ return `<div class="pulse-block pulse-market"><div class="home-movers-title"><h2>${board?'الأكثر صعودًا وهبوطًا':'حركة الأسواق'}</h2><a href="#markets">الأسواق وقائمة المتابعة ←</a></div>${ticker}<div class="pulse-foot">${board?'لقطة دورية وقد تتأخر عن السوق.':'أسعار من TradingView؛ قد تتأخر بعض الأسواق.'}</div></div>`;
 }
 function refreshPulse(){
  if(state.page!=='home')return;
