@@ -1,6 +1,11 @@
 /* Market workbench composition. Color and typography tokens come from the preview palette. */
 html.ict-chime-preview {
  --workbench-width:1360px;
+ --workbench-gutter:18px;
+ --workbench-layout-width:min(var(--workbench-width),calc(100% - max(var(--workbench-gutter),env(safe-area-inset-left,0px)) - max(var(--workbench-gutter),env(safe-area-inset-right,0px))));
+ --workbench-header-height:62px;
+ --workbench-theme-height:38px;
+ --workbench-theme-icon-height:22px;
  --workbench-gap:clamp(14px,2vw,26px);
  --workbench-action-surface:var(--palette-rose);
  --workbench-action-ink:var(--palette-black);
@@ -9,20 +14,63 @@ html.ict-chime-preview[data-theme="light"] {
  --workbench-action-surface:var(--palette-peach);
 }
 
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) {
+/* Use the homepage reading edges and header geometry on every editorial route. */
+html.ict-chime-preview.has-workbench-nav[data-theme] body {
+ margin:0!important;
+}
+html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) {
+ margin:0!important;
+ padding:0!important;
  background:var(--preview-canvas)!important;
+ border:0!important;
  border-block-end:1px solid var(--preview-line)!important;
  box-shadow:none!important;
 }
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-inner {
- width:min(100%,var(--workbench-width))!important;
+html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) > .header-inner {
+ box-sizing:border-box;
+ width:var(--workbench-layout-width)!important;
  max-width:none!important;
- height:auto!important;
- min-height:76px;
+ height:var(--workbench-header-height)!important;
+ min-height:var(--workbench-header-height)!important;
+ max-height:none!important;
+ margin-inline:auto!important;
+ padding:0!important;
  display:grid!important;
  grid-template-columns:auto minmax(0,1fr) auto;
  align-items:center;
- gap:clamp(12px,3vw,42px)!important;
+ gap:clamp(10px,2vw,30px)!important;
+}
+html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) .header-actions > #theme.theme-btn {
+ width:max-content!important;
+ min-width:0!important;
+ height:var(--workbench-theme-height)!important;
+ min-height:var(--workbench-theme-height)!important;
+ max-height:none!important;
+ padding:4px 8px!important;
+ margin:0!important;
+ gap:5px!important;
+}
+html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) #theme .uii-themebox {
+ flex:0 0 27px!important;
+ width:27px!important;
+ min-width:27px!important;
+ max-width:27px!important;
+ height:var(--workbench-theme-icon-height)!important;
+ min-height:var(--workbench-theme-icon-height)!important;
+ max-height:none!important;
+}
+html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) #theme .uii-themebox :is(.uii-svg,svg) {
+ flex:0 0 16px!important;
+ width:16px!important;
+ min-width:16px!important;
+ max-width:16px!important;
+ height:16px!important;
+ min-height:16px!important;
+ max-height:16px!important;
+}
+html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) #theme #theme-label {
+ font-size:11.5px!important;
+ line-height:1!important;
 }
 .workbench-nav {
  display:flex;
@@ -52,7 +100,7 @@ html.ict-chime-preview .workbench-nav a:focus-visible {
 }
 
 html.ict-chime-preview body main.ict-page-content {
- width:min(calc(100% - 36px),var(--workbench-width))!important;
+ width:var(--workbench-layout-width)!important;
  max-width:none!important;
  margin-inline:auto;
  padding-inline:0!important;
@@ -61,7 +109,12 @@ html.ict-chime-preview #ict-decision-8a .preview-scan-workbench {
  grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);
 }
 @media (max-width:860px) {
- html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-inner {grid-template-columns:minmax(0,1fr) auto;min-height:62px}
+ html.ict-chime-preview {
+  --workbench-header-height:55px;
+  --workbench-theme-height:36px;
+  --workbench-theme-icon-height:20px;
+ }
+ html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) > .header-inner {grid-template-columns:minmax(0,1fr) auto}
  .workbench-nav {display:none}
  html.ict-chime-preview #ict-decision-8a .preview-scan-workbench {grid-template-columns:minmax(0,1fr)}
 }
@@ -93,10 +146,12 @@ html.ict-chime-preview[data-theme] #app #hero-news-slider .hero-news-arrows butt
 html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand {
  display:inline-flex!important;
  align-items:center!important;
- gap:9px!important;
+ justify-self:start;
+ width:max-content!important;
+ gap:4px!important;
+ text-decoration:none!important;
  padding:0!important;
  border:0!important;
- outline:0!important;
  border-radius:0!important;
  background:none!important;
  box-shadow:none!important;
@@ -108,18 +163,33 @@ html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.
  display:none!important;
 }
 html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand > span.editorial-brand-mark {
- display:block!important;
- flex:0 0 42px!important;
- width:42px!important;
- height:42px!important;
- background:var(--preview-accent-ink)!important;
+ display:grid!important;
+ place-items:center;
+ flex:0 0 36px!important;
+ width:36px!important;
+ height:36px!important;
+ border-radius:10px;
+}
+html.ict-chime-preview .editorial-brand-mark::before {
+ content:"";
+ width:100%;
+ height:100%;
+ background:#fff;
  mask:url("logo-transparent.png") center / contain no-repeat;
+}
+html.ict-chime-preview[data-theme="light"] .editorial-brand-mark {
+ background:var(--palette-charcoal);
+}
+html.ict-chime-preview[data-theme="light"] .editorial-brand-mark::before {
+ width:78%;
+ height:78%;
 }
 html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand > span.editorial-brand-name {
  display:block!important;
  color:var(--preview-ink)!important;
  font-size:clamp(.95rem,1.4vw,1.22rem);
  font-weight:800;
+ line-height:1.25!important;
  white-space:nowrap;
 }
 html.ict-chime-preview.has-workbench-nav[data-theme] a.editorial-brand:focus-visible {
