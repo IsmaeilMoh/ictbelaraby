@@ -21,7 +21,21 @@ if(!Array.isArray(state.watch))state.watch=[...defaultState.watch];state.watch=s
  const {market,symbol}=watchEntry(key);
  return watchSymbol.test(symbol)&&(market?watchMarkets.includes(market)&&key===market+':'+symbol:key===symbol);
 }).slice(0,15);
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function save(){
+ try{
+  const stored=JSON.parse(localStorage.getItem(key)||'{}');
+  const {watch,...other}=state;
+  localStorage.setItem(key,JSON.stringify({...stored,...other}));
+ }catch{}
+}
+function saveWatch(){
+ if(window.ICTMemberData)return window.ICTMemberData.set('watchlist',state.watch);
+ localStorage.setItem(key,JSON.stringify(state));
+}
+function loadWatch(){
+ if(window.ICTMemberData)state.watch=window.ICTMemberData.get('watchlist')??[...defaultState.watch];
+}
+loadWatch();
 const cache={};const source=async f=>{if(cache[f]&&now()-cache[f].time<60000)return cache[f].value;try{const r=await fetch('./'+f,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const x=await r.json();cache[f]={time:now(),value:x};return x}catch{return null}};
 const items=x=>Array.isArray(x)?x:Array.isArray(x?.items)?x.items:[];
 const symMap={XAUUSD:['USD','ذهب','الذهب','gold','xau'],XAGUSD:['USD','فضة','silver'],EURUSD:['EUR','USD','يورو','euro'],GBPUSD:['GBP','USD','جنيه','sterling','britain'],USDJPY:['USD','JPY','ين','japan'],USDCHF:['USD','CHF','فرنك','swiss'],USDCAD:['USD','CAD','كندا','canada'],AUDUSD:['AUD','USD','استراليا','australia'],NZDUSD:['NZD','USD','نيوزيلندا'],NAS100:['USD','NASDAQ','ناسداك','technology','tech'],SP500:['USD','S&P','الأسهم الأمريكية','stocks'],DJ30:['USD','dow','داو','stocks'],BTCUSD:['USD','BTC','bitcoin','بيتكوين'],ETHUSD:['USD','ETH','ethereum','إيثريوم']};
@@ -86,6 +100,12 @@ function markets(box){
    if(box.isConnected&&id===request)status.textContent='تعذّر تحديث الدليل؛ تظهر القائمة الأساسية.';
   }
  }
+ function changeWatch(value){
+  const previous=state.watch;
+  state.watch=value;
+  try{saveWatch();fill();render();}
+  catch{state.watch=previous;status.textContent='تعذّر حفظ قائمة المتابعة. حاول مجددًا.';}
+ }
  function render(){
   get('.ve-chips').innerHTML=state.watch.map(key=>{
    const {symbol,market}=watchEntry(key);
@@ -98,12 +118,12 @@ function markets(box){
  market.addEventListener('change',()=>{find.value='';refresh()});
  add.addEventListener('click',()=>{
   const symbol=select.value,key=market.value+':'+symbol;
-  if(candidates.includes(symbol)&&!state.watch.includes(key)&&state.watch.length<15){state.watch.push(key);save();fill();render();}
+  if(candidates.includes(symbol)&&!state.watch.includes(key)&&state.watch.length<15){changeWatch([...state.watch,key]);}
  });
- get('[data-ve-clear]').addEventListener('click',()=>{state.watch=[...defaultState.watch];save();fill();render()});
+ get('[data-ve-clear]').addEventListener('click',()=>{changeWatch([...defaultState.watch])});
  get('.ve-chips').addEventListener('click',event=>{
   const button=event.target.closest('[data-ve-remove]');
-  if(button){state.watch=state.watch.filter(key=>key!==button.dataset.veRemove);save();fill();render();}
+  if(button){changeWatch(state.watch.filter(key=>key!==button.dataset.veRemove));}
  });
  render();
  source('market-movers.json').then(data=>{if(box.isConnected){snapshot=data;render();}});
@@ -135,8 +155,13 @@ box.querySelector('[data-ve-study-save]')?.addEventListener('click',()=>{pull();
 box.querySelector('[data-ve-study-export]')?.addEventListener('click',()=>{pull();const output=['ICT بالعربي — بطاقة تطبيق تعليمي',`الأصل: ${state.studyAsset}`,`قاعدة الدخول: ${state.studyRule}`,`شرط الإبطال: ${state.studyInvalidation}`,`الدليل المطلوب: ${state.studyEvidence}`,'بطاقة تدريب وليست توصية مالية.'].join('\n');const a=document.createElement('a');const url=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='ICT_Study_Card.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});}
 function mount(){const page=location.hash.slice(1)||'home';const type={markets:['markets',markets],news:['news',news],calculators:['risk',calculator],academy:['practice',training]}[page];if(!type||!root||document.getElementById('ve-'+type[0]))return;const box=insert(page,wrap(type[0],''));if(!box)return;const f=type[1];try{Promise.resolve(f(box)).catch(()=>{if(box.isConnected)box.innerHTML=warning('حدث خطأ في عرض الوحدة؛ ما زالت أدوات الصفحة الأصلية متاحة.')})}catch{box.innerHTML=warning('تعذر تحميل الوحدة؛ يمكنك استخدام القسم الأساسي كما كان.')}}
 document.addEventListener('ict-view-rendered',mount);
+document.addEventListener('ict:member-data',()=>{
+ loadWatch();
+ document.getElementById('ve-markets')?.remove();
+ if(location.hash==='#markets')mount();
+});
 window.addEventListener('storage',event=>{
- if(event.key!==key)return;
+ if(event.key!==key||window.ICTMemberData?.isMember())return;
  try{
   const next=JSON.parse(event.newValue||'null');
   if(Array.isArray(next?.watch))state.watch=next.watch.filter(value=>typeof value==='string').slice(0,15);
