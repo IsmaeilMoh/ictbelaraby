@@ -270,9 +270,26 @@ html.ict-chime-preview :is(.workbench-nav,.preview-scan-links,.home-brief-action
  height:17px!important;
 }
 html.ict-chime-preview #app a.preview-tool-row {
- grid-template-columns:24px minmax(0,1fr) minmax(0,1.35fr);
+ display:flex;
+ align-items:flex-start;
+ gap:12px;
+ min-width:0;
 }
-html.ict-chime-preview #app .preview-tool-row span:not(.uii-actionmark,.uii-svg) {grid-row:auto}
+html.ict-chime-preview #app .preview-tool-row > .uii-actionmark {
+ flex-shrink:0;
+ margin-block-start:.22em;
+}
+html.ict-chime-preview #app .preview-tool-copy {
+ display:grid;
+ flex:1;
+ min-width:0;
+ gap:4px;
+ text-align:start;
+ overflow-wrap:break-word;
+}
+html.ict-chime-preview[data-theme] #app .preview-tool-copy > span {
+ color:var(--preview-muted)!important;
+}
 
 /* Rank cards share a scale. Direction stays explicit in labels, signs, and icons. */
 html.ict-chime-preview #app .editorial-market-grid {
@@ -351,8 +368,6 @@ html.ict-chime-preview #app .editorial-market-grid + .preview-timing {
 @media (max-width:460px) {
  .editorial-mover-lane {padding:8px}
  .editorial-mover-lanes {gap:7px}
- html.ict-chime-preview #app a.preview-tool-row {grid-template-columns:21px minmax(0,1fr)}
- html.ict-chime-preview #app .preview-tool-row span:not(.uii-actionmark,.uii-svg) {grid-column:2}
 }
 
 /* Raised surfaces for cards and an inset surface for controls and result wells. */
@@ -475,7 +490,7 @@ html.ict-chime-preview[data-theme] body #app :is(#market-pulse .home-movers-titl
 html.ict-chime-preview[data-theme] body #app :is(.editorial-mover-identity strong,.editorial-mover-quote > bdi:first-child,.preview-tool-row strong,.visitor-guide-choices button:not([aria-pressed="true"])) {
  color:var(--preview-ink)!important;
 }
-html.ict-chime-preview[data-theme] body #app :is(.home-reading-link,.preview-tool-row) > span:not(.uii-actionmark) {
+html.ict-chime-preview[data-theme] body #app .home-reading-link > span:not(.uii-actionmark) {
  color:var(--preview-muted)!important;
 }
 html.ict-chime-preview[data-theme] body main .asset-meta-inline,
