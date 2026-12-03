@@ -243,18 +243,26 @@ const homeTools=[
  {href:'research.html',title:'مختبر الأبحاث التاريخية',description:'اختبر النماذج على شموع تاريخية وراجع الحالات.'}
 ];
 function home(){
- return `<section class="welcome welcome-news-layout home-overview">
+ return `<section class="editorial-home-heading" aria-labelledby="preview-home-title">
+  <div class="editorial-banner-copy">
+   <h1 id="preview-home-title">اقرأ السوق<br><em>وابحث عن فرصتك</em></h1>
+   <p>تابع حركة الأسواق، وافحص فرص الدخول وفق نماذج ICT.</p>
+   <div class="editorial-banner-actions">
+    <a class="editorial-primary" data-ict-icon="radar" href="decision-center.html">ابدأ فحص السوق</a>
+    <a class="editorial-secondary" data-ict-icon="markets" href="#markets">استكشف الأسواق</a>
+   </div>
+  </div>
+ </section>
+ <section class="preview-editorial editorial-market-grid" aria-label="الأخبار وحركة الأسواق">
   <div class="hero-news-column">${heroSlider()}</div>
-  <aside class="home-market-rail" aria-label="حركة الأسواق ومواعيد التداول">
-   <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
-   <div id="home-brief" class="home-brief" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</div>
-  </aside>
+  <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
  </section>
- <section class="home-tools-browser" aria-labelledby="home-tools-heading">
-  <div class="section-title home-tools-title"><h2 id="home-tools-heading">مركز التداول</h2><a href="tools.html">كل الأدوات ←</a></div>
-  <div class="tool-grid" id="home-tools-grid">${homeTools.map(tool=>`<a class="tool-card" href="${tool.href}"><strong>${tool.title}</strong><span>${tool.description}</span></a>`).join('')}</div>
+ <div id="home-brief" class="home-brief preview-timing" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</div>
+ <section class="preview-tools" aria-labelledby="home-tools-heading">
+  <div class="preview-section-heading"><h2 id="home-tools-heading">أدوات المتداول</h2><a data-ict-icon="dashboard" href="tools.html">دليل الأدوات</a></div>
+  <div id="home-tools-grid">${homeTools.map(tool=>`<a class="preview-tool-row" href="${tool.href}"><strong>${tool.title}</strong><span>${tool.description}</span></a>`).join('')}</div>
  </section>
- ${homeReading()}${siteSearchSection()}${visitorGuideSection()}${notificationCenter('compact')}`;
+ ${homeReading()}<div class="editorial-discovery">${siteSearchSection()}${visitorGuideSection()}</div>${notificationCenter('compact')}`;
 }
 // Market Pulse: Yahoo snapshot selects periodic movers only. TradingView supplies the displayed quotes.
 const moverFreshMs=6*60*60*1000; // Snapshot polling is not a live streaming quote service
@@ -312,27 +320,27 @@ function marketLogo(x){
  return `<span class="mover-icon" aria-hidden="true"><img src="market-icons/${icon}.svg" alt=""></span>`;
 }
 function tvChartUrl(symbol){return `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvMarketSymbols[symbol]||'FX:EURUSD')}`;}
-function moverRow(x,highlight){
- const trend=x.change>0?'up':x.change<0?'down':'flat';
- const arrow=trend==='up'?'↗':trend==='down'?'↘':'→';
+function moverRow(x,scale){
+ const trend=x.change>0?'up':'down';
  const pct=(x.change>0?'+':'')+x.change.toFixed(2)+'%';
- const date=new Date(x.quotedAt||S.moversUpdated);
- const stamp=Number.isFinite(date.getTime())?dateFormat(date.toISOString()):'';
- const delayed=S.moversStatus!=='fresh';
- const quote=delayed?'—':marketQuotePrice(x);
- const priceTitle=quote==='—'?'سعر غير متاح من لقطة حديثة':`السعر الدوري المرجعي ${quote}`;
- return `<a class="pulse-mover-row ${trend}${highlight?' mover-highlight':''}" href="${escapeHTML(tvChartUrl(x.symbol))}" target="_blank" rel="noopener noreferrer" aria-label="فتح شارت ${escapeHTML(x.label)} على TradingView" title="${escapeHTML(priceTitle)}${stamp?' • '+escapeHTML(stamp):''}"><span class="pulse-mover-main">${marketLogo(x)}<span class="pulse-mover-copy"><b class="en" dir="ltr">${escapeHTML(x.symbol)}</b><small class="pulse-mover-source">${escapeHTML(x.label)}</small></span></span><span class="pulse-mover-quote"><b class="en pulse-mover-price" dir="ltr">${quote}</b><span class="pulse-mover-change ${trend} en" dir="ltr"><span aria-hidden="true">${arrow}</span><strong>${pct}</strong></span></span></a>`;
+ const screenLabel=`${x.label}، التغير ${pct}، افتح الشارت على TradingView`;
+ const quote=S.moversStatus==='fresh'?marketQuotePrice(x):'—';
+ const size=(Math.abs(x.change)/scale*100).toFixed(2);
+ const timestamp=Date.parse(x.quotedAt);
+ const quoteLabel=quote==='—'?'السعر غير متاح من لقطة حديثة':`السعر الدوري المرجعي ${quote}`;
+ const details=`${quoteLabel}${x.proxy?' · عقد آجل مرجعي':''}${Number.isFinite(timestamp)?' · '+dateFormat(new Date(timestamp).toISOString()):''}`;
+ return `<li><a class="editorial-mover" title="${escapeHTML(details)}" href="${escapeHTML(tvChartUrl(x.symbol))}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(screenLabel)}"><span class="editorial-mover-identity">${marketLogo(x)}<strong dir="ltr">${escapeHTML(x.symbol)}</strong></span><span class="editorial-mover-quote"><bdi>${quote}</bdi><bdi class="editorial-mover-change">${pct}</bdi></span><span class="editorial-mover-track" aria-hidden="true"><i style="--mover-size:${size}%"></i></span></a></li>`;
 }
 function moversBoard(){
- if(!Array.isArray(S.movers)||!S.movers.length)return '';
- const good=S.movers.filter(x=>tvMarketSymbols[x.symbol]&&Number.isFinite(x.change)).slice();
- if(!good.length)return '';
+ const good=(S.movers||[]).filter(x=>tvMarketSymbols[x.symbol]&&Number.isFinite(x.change));
  const rising=good.filter(x=>x.change>0).sort((a,b)=>b.change-a.change).slice(0,3);
  const falling=good.filter(x=>x.change<0).sort((a,b)=>a.change-b.change).slice(0,3);
  if(!rising.length&&!falling.length)return '';
- const when=S.moversUpdated instanceof Date&&Number.isFinite(S.moversUpdated.getTime())?dateFormat(S.moversUpdated.toISOString()):'غير متاح';
+ const when=Number.isFinite(S.moversUpdated?.getTime())?dateFormat(S.moversUpdated.toISOString()):'غير متاح';
  const freshness=S.moversStatus==='fresh'?'لقطة دورية':'بيانات قديمة';
- return `<div class="pulse-movers-board"><div class="pulse-movers-meta"><span class="movers-time-icon" aria-hidden="true">◷</span><span>آخر تحديث: <b>${escapeHTML(when)}</b></span><span class="movers-fresh-state ${S.moversStatus==='fresh'?'':'is-stale'}">${freshness}</span></div><div class="pulse-movers-layout"><div class="pulse-movers-col is-up"><div class="pulse-movers-head"><div class="movers-heading-name"><span class="movers-trend-symbol">↗</span><b>الأكثر صعودًا</b></div><span class="movers-head-en">TOP GAINERS</span></div>${rising.length?rising.map((x,i)=>moverRow(x,i===0&&Math.abs(x.change)>=2)).join(''):`<p class="pulse-movers-empty">لا توجد أصول صاعدة</p>`}</div><div class="pulse-movers-col is-down"><div class="pulse-movers-head"><div class="movers-heading-name"><span class="movers-trend-symbol">↘</span><b>الأكثر هبوطًا</b></div><span class="movers-head-en">TOP LOSERS</span></div>${falling.length?falling.map((x,i)=>moverRow(x,i===0&&Math.abs(x.change)>=2)).join(''):`<p class="pulse-movers-empty">لا توجد أصول هابطة</p>`}</div></div></div>`;
+ const scale=Math.max(...[...rising,...falling].map(x=>Math.abs(x.change)));
+ const lane=(items,trend,title,empty)=>`<section class="editorial-mover-lane ${trend}"><h3 data-ict-icon="trend-${trend}">${title}</h3>${items.length?`<ol>${items.map(x=>moverRow(x,scale)).join('')}</ol>`:`<p>${empty}</p>`}</section>`;
+ return `<div class="editorial-movers-meta"><span data-ict-icon="clock">آخر تحديث <b>${escapeHTML(when)}</b></span><span>${freshness}</span></div><div class="editorial-mover-lanes">${lane(rising,'up','الأكثر صعودًا','لا توجد أصول صاعدة')}${lane(falling,'down','الأكثر هبوطًا','لا توجد أصول هابطة')}</div>`;
 }
 // TradingView displays the quotes; snapshot metadata is used ONLY to choose
 // the leaders/laggards, never as displayed market prices.
@@ -376,19 +384,19 @@ function homeBrief(){
   <p class="home-brief-title">${eventTitle}</p>
   <div class="home-brief-meta">${eventTime}${next&&!stale?pulseClock(next.dt.getTime(),'pulse-news-clock'):''}</div>
   ${next&&stale?'<small>قد يتغير الموعد · تحقق من الأجندة</small>':''}
-  <div class="home-brief-actions"><a href="#agenda">الأجندة ←</a>${eventDetails}</div>
+  <div class="home-brief-actions"><a data-ict-icon="agenda" href="#agenda">الأجندة</a>${eventDetails}</div>
  </section>
  <section class="home-brief-card home-brief-session">
   <header><h2>نافذة ICT</h2>${moment?`<span class="home-brief-tag">${zone.active?'نشطة الآن':'قادمة'}</span>`:''}</header>
   <p class="home-brief-title"><bdi>${escapeHTML(sessionName||zone.title)}</bdi></p>
   ${moment?`<div class="home-brief-meta"><span>${zone.active?'تنتهي':'تبدأ'} ${escapeHTML(showDate(moment,'date'))} · ${escapeHTML(showDate(moment))}</span>${pulseClock(moment.getTime(),'pulse-zone-clock')}</div>`:''}
-  <div class="home-brief-actions"><a href="#ict">الجلسات ←</a>${sessionDetails}</div>
+  <div class="home-brief-actions"><a data-ict-icon="clock" href="#ict">الجلسات</a>${sessionDetails}</div>
  </section>`;
 }
 function marketPulse(){
  const board=moversBoard();
  const ticker=board||`<div class="tv-live-pulse fallback" data-tv-key="EURUSD|XAUUSD|NAS100|BTCUSD|GBPUSD|ETHUSD"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>`;
- return `<div class="pulse-block pulse-market"><div class="home-movers-title"><h2>${board?'الأكثر صعودًا وهبوطًا':'حركة الأسواق'}</h2><a href="#markets">الأسواق وقائمة المتابعة ←</a></div>${ticker}<div class="pulse-foot">${board?'لقطة دورية وقد تتأخر عن السوق.':'أسعار من TradingView؛ قد تتأخر بعض الأسواق.'}</div></div>`;
+ return `<div class="pulse-block pulse-market"><div class="home-movers-title"><h2>${board?'الأكثر صعودًا وهبوطًا':'حركة الأسواق'}</h2><a data-ict-icon="markets" href="#markets">الأسواق</a></div>${ticker}<div class="pulse-foot">${board?'لقطة دورية وقد تتأخر عن السوق.':'أسعار من TradingView؛ قد تتأخر بعض الأسواق.'}</div></div>`;
 }
 function refreshPulse(){
  if(state.page!=='home')return;

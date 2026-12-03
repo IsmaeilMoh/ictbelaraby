@@ -1,7 +1,13 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-restore-local';
+const CACHE='ict-shell-2026-12-03-market-editorial';
 const PREFIX='ict-shell-';
 const CORE=[
+ "./chime-neumorphism-preview.css",
+ "./workbench-preview.css",
+ "./workbench-preview.js",
+ "./assets/fonts/Almarai-Regular.ttf",
+ "./assets/fonts/Almarai-Bold.ttf",
+ "./assets/fonts/Almarai-ExtraBold.ttf",
  "./site-content-width.css?v=1",
  "./site-unity.js?v=7.0.71-tools-nav",
  "./platform.js?v=7.0.71-tools-nav",

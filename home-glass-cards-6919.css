@@ -1,8 +1,8 @@
 /* ICT بالعربي — 6.9.19 card-only design patch. No changes to header, navigation or scripts. */
 html[data-ict-page="home"] :is(.site-search,.visitor-guide){
-  --g-accent:var(--ict-accent,#81c6ae);
+  --g-accent:var(--ict-accent,#ccb4a6);
   --g-text:var(--ict-text,#eef5f2);
-  --g-sub:var(--ict-muted,#9bb5b1);
+  --g-sub:var(--ict-muted,#b8aea7);
   --g-card:var(--ict-card,#15252e);
   --g-card2:var(--ict-card2,#1d3139);
   --g-border:var(--ict-border,#314850);
@@ -84,7 +84,7 @@ html[data-ict-page="home"] :is(.site-search-body,.visitor-guide-body)::before{
   background:linear-gradient(90deg,transparent,var(--g-border) 18%,var(--g-border) 82%,transparent);
 }
 html[data-theme="light"][data-ict-page="home"] :is(.site-search,.visitor-guide) > details{
-  box-shadow:0 9px 25px rgba(66,83,73,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  box-shadow:0 9px 25px rgba(86,78,73,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
 }
 html[data-theme="light"][data-ict-page="home"] :is(.site-search,.visitor-guide) > details::before{
   background:linear-gradient(175deg,rgba(255,255,255,.78),rgba(255,255,255,.06) 80%,transparent);

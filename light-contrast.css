@@ -3,11 +3,11 @@
  * No change to trading functions, content, ticker dimensions or themes.
  */
 html[data-theme="light"][data-ict-page]{
-  --ict-readable:#263b3d;
-  --ict-readable-strong:#1d3436;
-  --ict-readable-muted:#566b6a;
-  --ict-readable-link:#116b60;
-  --ict-readable-soft:#e8f2ea;
+  --ict-readable:#41352e;
+  --ict-readable-strong:#3b2e26;
+  --ict-readable-muted:#6f655f;
+  --ict-readable-link:#855336;
+  --ict-readable-soft:#f3efec;
 }
 /* Global page copy: fix legacy pale text on approved ivory backgrounds. */
 html[data-theme="light"][data-ict-page] body{
@@ -76,7 +76,7 @@ html[data-theme="light"][data-ict-page=home] #market-pulse :is(
   color:var(--ict-readable-muted)!important;-webkit-text-fill-color:currentColor;
 }
 html[data-theme="light"][data-ict-page=home] #market-pulse .movers-fresh-state{
-  background:var(--ict-readable-soft)!important;border-color:#b6d9c8!important;
+  background:var(--ict-readable-soft)!important;border-color:#dccfc7!important;
   color:var(--ict-readable-link)!important;
 }
 html[data-theme="light"][data-ict-page=home] #market-pulse .movers-fresh-state.is-stale{
@@ -91,7 +91,7 @@ html[data-theme="light"][data-ict-page=home] #market-pulse .pulse-mover-row{
 /* Price semantics: deeper green/red on cream, including text inside status badges. */
 html[data-theme="light"][data-ict-page=home] #market-pulse :is(
  .pulse-mover-change.up,.movers-trend-symbol.up,.pulse-mover-row.up .pulse-mover-change){
-  color:#126b52!important;background:#e0f3e9!important;border-color:#b0dec7!important;
+  color:#845236!important;background:#f4ede9!important;border-color:#e1d1c7!important;
   -webkit-text-fill-color:currentColor;
 }
 html[data-theme="light"][data-ict-page=home] #market-pulse :is(
@@ -103,7 +103,7 @@ html[data-theme="light"][data-ict-page=home] #market-pulse .pulse-mover-change.f
   color:var(--ict-readable-muted)!important;background:var(--ict-card3)!important;
 }
 html[data-theme="light"][data-ict-page=home] #market-pulse .is-up .movers-trend-symbol{
-  color:#126b52!important;background:#e0f3e9!important;
+  color:#845236!important;background:#f4ede9!important;
 }
 html[data-theme="light"][data-ict-page=home] #market-pulse .is-down .movers-trend-symbol{
   color:#a83b4a!important;background:#fbe6e9!important;
@@ -161,7 +161,7 @@ html[data-theme="light"][data-ict-page] :is(input,textarea)::placeholder{
 }
 /* Restore semantics with specificity above generic panels, retaining green/red status colors. */
 html[data-theme="light"][data-ict-page] :is(.up,.positive,.success,.ws-safe):not(.tape *){
- color:#126b52!important;
+ color:#845236!important;
 }
 html[data-theme="light"][data-ict-page] :is(.down,.negative,.error,.danger,.ws-danger):not(.tape *){
  color:#a83b4a!important;
@@ -171,5 +171,5 @@ html[data-theme="light"][data-ict-page] :is(.down,.negative,.error,.danger,.ws-d
 html[data-theme="light"][data-ict-page] .tape,
 html[data-theme="light"][data-ict-page] .tape :is(.bottom-ticker-label,.bottom-ticker-status,
   .market-ticker-symbol,.ticker-last,.market-ticker-item){
- color:#edf7f2!important;
+ color:#f8f4f2!important;
 }

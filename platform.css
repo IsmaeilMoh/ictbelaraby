@@ -1,23 +1,23 @@
 /* ICT بالعربي 5.4 — unified interface layer. Scoped so it won't replace page designs. */
-:root{--ict54-green:#80dfb3;--ict54-charcoal:#152126;--ict54-line:rgba(210,238,225,.15)}
-.ict54-hub{position:relative;z-index:8;color:#eaf5ef;background:linear-gradient(135deg,rgba(20,32,37,.96),rgba(27,45,45,.95));border-block:1px solid var(--ict54-line);box-shadow:0 9px 30px rgba(0,0,0,.09);font-family:Tahoma,Arial,sans-serif;direction:rtl;isolation:isolate}
+:root{--ict54-green:#e2c7b8;--ict54-charcoal:#152126;--ict54-line:rgba(239,230,224,.15)}
+.ict54-hub{position:relative;z-index:8;color:#f6f2ef;background:linear-gradient(135deg,rgba(20,32,37,.96),rgba(50,40,34,.95));border-block:1px solid var(--ict54-line);box-shadow:0 9px 30px rgba(0,0,0,.09);font-family:Tahoma,Arial,sans-serif;direction:rtl;isolation:isolate}
 .ict54-hub-inner{max-width:1280px;margin:auto;display:flex;align-items:center;gap:10px;padding:9px 20px;min-width:0}
-.ict54-hub-title{flex:none;font-weight:800;font-size:12px;color:#b8e8d0;letter-spacing:0;white-space:nowrap}
+.ict54-hub-title{flex:none;font-weight:800;font-size:12px;color:#eadad1;letter-spacing:0;white-space:nowrap}
 .ict54-hub-links{display:flex;gap:5px;align-items:center;overflow:auto;scrollbar-width:thin;min-width:0;flex:1;padding:3px 1px}
-.ict54-hub a{color:#d4e8de;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:8px 11px;border:1px solid transparent;border-radius:9px;font-size:12px;font-weight:700;line-height:1.3;transition:background .16s,border-color .16s}
+.ict54-hub a{color:#e9e2dd;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:8px 11px;border:1px solid transparent;border-radius:9px;font-size:12px;font-weight:700;line-height:1.3;transition:background .16s,border-color .16s}
 .ict54-hub a:hover{background:rgba(255,255,255,.08);border-color:var(--ict54-line)}
-.ict54-hub a[aria-current=page]{background:rgba(103,216,161,.17);border-color:rgba(117,223,173,.29);color:#a6ffcb}
-.ict54-hub .ict54-current{flex:none;color:#a6c5b5;border:1px solid rgba(255,255,255,.12);padding:5px 8px;border-radius:99px;font-size:10px;white-space:nowrap}
-.ict54-hub .ict54-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#72daac;margin-inline-end:5px}
+.ict54-hub a[aria-current=page]{background:rgba(221,189,171,.17);border-color:rgba(225,198,182,.29);color:#f4eae5}
+.ict54-hub .ict54-current{flex:none;color:#c8bcb4;border:1px solid rgba(255,255,255,.12);padding:5px 8px;border-radius:99px;font-size:10px;white-space:nowrap}
+.ict54-hub .ict54-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#dec1af;margin-inline-end:5px}
 .ict54-hub .ict54-dot.offline{background:#e8b96f}
-.ict54-hub :focus-visible{outline:2px solid #a3f5cd;outline-offset:2px}
+.ict54-hub :focus-visible{outline:2px solid #f0e1d9;outline-offset:2px}
 html{scroll-padding-top:22px}
 @media(max-width:750px){.ict54-hub-inner{padding:6px 10px;gap:6px}.ict54-hub-title{font-size:10px}.ict54-hub a{font-size:11px;padding:8px 9px}.ict54-hub .ict54-current{display:none}}
 @media(max-width:410px){.ict54-hub-title{display:none}}
 @media(prefers-reduced-motion:reduce){.ict54-hub a{transition:none}}
 @media print{.ict54-hub{display:none}}
 /* Common baseline for keyboard users, without changing component positioning. */
-:where(a,button,input,select,textarea):focus-visible{outline:2px solid #83ddb1!important;outline-offset:2px}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid #e1c6b6!important;outline-offset:2px}
 
 /* 6.8.78: hide shared upper toolbar on ALL mobile site pages. Laptop keeps existing bar. */
 @media(max-width:760px){.ict54-hub{display:none!important}}
@@ -80,7 +80,7 @@ body[data-ict-tools-navigation] .mobile-bottom {display:none}
     min-width:0;
     padding:4px 2px;
     border-radius:6px;
-    color:light-dark(var(--ict-muted),#a3b1a8)!important;
+    color:light-dark(var(--ict-muted),#b3aca9)!important;
     font-size:11px;
     line-height:1.82;
     text-align:center;
@@ -89,7 +89,7 @@ body[data-ict-tools-navigation] .mobile-bottom {display:none}
   }
   body[data-ict-tools-navigation] .mobile-bottom a:is([aria-current="page"],[aria-current="location"]) {
     color:light-dark(var(--ict-text),#f1f6f1)!important;
-    background:light-dark(var(--ict-hover),#27382e);
+    background:light-dark(var(--ict-hover),#3b332e);
     font-weight:700;
   }
 }
