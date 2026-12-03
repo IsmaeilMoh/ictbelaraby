@@ -1,0 +1,20 @@
+/* Shared reading edges for page content. Headers, footers and fixed bars size independently. */
+:root {
+  --ict-content-max: 1320px;
+  --ict-content-gutter: clamp(15px, 2vw, 24px);
+}
+body:has(> main.ict-page-content) {
+  margin-inline: 0;
+}
+html body main.ict-page-content {
+  box-sizing: border-box;
+  width: min(
+    var(--ict-content-max),
+    calc(100% - max(var(--ict-content-gutter), env(safe-area-inset-left, 0px))
+              - max(var(--ict-content-gutter), env(safe-area-inset-right, 0px)))
+  );
+  max-width: none;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 0;
+}
