@@ -42,7 +42,7 @@ for(let i=1;i<sections.length;i++) {
  assert.ok(html.indexOf('id="'+sections[i-1]+'"')<html.indexOf('id="'+sections[i]+'"'),'visitor sees scan, results, tracking and advanced settings in order');
 }
 assert.match(html,/href="#dc-lifecycle"/,'results link to opportunity tracking');
-assert.match(read('app.js'),/id="home-tools-grid"><a class="tool-card" href="decision-center.html"/,'homepage links to the scan directly');
+assert.match(read('app.js'),/homeTools=\[\s*\{href:'decision-center\.html'/,'homepage links to the scan directly');
 assert.match(read('asset-config.js'),/decision-center\.html\?['"]\+new URLSearchParams/,'asset link carries the selected instrument');
 assert.doesNotMatch(read('index.html'),/widgets\.tradingview-widget\.com\/w\/en\/tv-(forex-table|economic-calendar)\.js/,'route widgets stay off the initial page');
 assert.match(read('app.js'),/routeWidgets=\{agenda:'tv-economic-calendar',markets:'tv-forex-table'\}/,'the widgets remain available in their own sections');

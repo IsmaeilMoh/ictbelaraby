@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-market-evidence';
+const CACHE='ict-shell-2026-12-03-home-overview';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-unity.js?v=7.0.71-tools-nav",
@@ -11,7 +11,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=7.0.79-journey",
+ "./app.js?v=7.0.81-home-overview",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -47,7 +47,7 @@ const CORE=[
  "./editorial-forecasts.js?v=6.8.47",
  "./home-glass-cards-6919.css?v=7.0.51-shared-design",
  "./home-polish.css?v=6.7.0",
- "./home-polish.js?v=6.7.0",
+ "./home-overview.css?v=1",
  "./home-tools-compact.css?v=6.8.67",
  "./icon-192.png",
  "./icon-192.png?v=6.8.78",
@@ -208,7 +208,6 @@ const CORE=[
  "./tools.html",
  "./trade-flow-links-6886.css?v=6.8.86",
  "./trading-center-compact.css?v=6.8.10",
- "./trading-center-compact.js?v=6.8.10",
  "./trust.html",
  "./typography.css?v=5.5.0",
  "./typography.css?v=6.6.0",
@@ -220,7 +219,7 @@ const CORE=[
  "./unified-theme.css?v=7.0.53-audit",
  "./unified-theme.js?v=6.8.31",
  "./value-engine-6918.css?v=6.9.18",
- "./value-engine-6918.js?v=7.0.79-journey",
+ "./value-engine-6918.js?v=7.0.81-home-overview",
  "./visitor-guide.css?v=6.8.73",
  "./workflow-glass-cta.css?v=6.9.17",
  "./workspace.html"

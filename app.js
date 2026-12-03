@@ -138,23 +138,21 @@ function traderDashboard(){
  return `<section class="trader-desk" aria-label="لوحة المتداول اليومية"><div class="trader-desk-head"><div><span class="eyebrow">TRADER'S DESK</span><h2>لوحة المتداول اليومية</h2></div><span class="trader-desk-date">${escapeHTML(showDate(new Date(),'date'))}</span></div><div class="trader-desk-grid"><a class="desk-tile" href="#ict"><small>النافذة الحالية</small><strong dir="ltr">${escapeHTML(zone.active?zone.title:'خارج نوافذ ICT')}</strong><span>${zone.active?'نشطة الآن':'اطلع على النافذة التالية'} ←</span></a><a class="desk-tile" href="#agenda"><small>الخبر القوي القادم</small><strong>${coming?escapeHTML(coming.title):'لا يوجد حدث مؤكد حديثًا'}</strong><span>${coming?`الوقت ${escapeHTML(showDate(coming.dt))}`:'فتح الأجندة'} ←</span></a><a class="desk-tile" href="#recs"><small>التوصيات المعلّقة والنشطة</small><strong class="desk-number en">${active.length}</strong><span>متابعة الحالات والنتائج ←</span></a><a class="desk-tile" href="#recs"><small>أحدث تحليل فني</small><strong>${latest}</strong><span>قراءة التحليل ←</span></a></div><p class="desk-disclaimer">بيانات الجلسات إرشادية، وتُحدّث الأخبار والأسعار حسب المصدر. القرارات وإدارة المخاطر مسؤولية المتداول.</p></section>`;
 }
 
-function operationsRoom(){
- const posted=S.recs.filter(r=>!r.sample);
- const active=posted.filter(r=>['open','pending'].includes(r.status||'open'));
- const pending=posted.filter(r=>(r.status||'open')==='pending').length;
- const finished=posted.filter(r=>['tp','sl'].includes(r.status||''));
- const rate=finished.length?`${(100*finished.filter(r=>r.status==='tp').length/finished.length).toFixed(1)}%`:'—';
+function homeReading(){
  const latest=S.analyses.slice().sort((a,b)=>Date.parse(b.updated_at||b.published_at||0)-Date.parse(a.updated_at||a.published_at||0))[0];
- const headline=latest?escapeHTML(latest.title||latest.asset||'تحليل فني'):'لا يوجد تحليل منشور بعد';
- const analysisMeta=latest?`${escapeHTML(latest.asset||'الأسواق')} • ${escapeHTML(dateFormat(latest.updated_at||latest.published_at))}`:'يمكن متابعة التحليلات الجديدة من قسم التوصيات';
- return `<section class="ops-room ops-room-v66" aria-label="غرفة عمليات التداول">
- <div class="ops-room-head"><div><span class="eyebrow">TRADER ACTION DESK</span><h2>غرفة عمليات التداول</h2><p>هنا قرارات المتداول وأدواته؛ الجلسة والأخبار القادمة وحركة الأسواق موجودة مرة واحدة في Market Pulse بالأعلى.</p></div><a class="ops-v66-headlink" href="workflow.html">ابدأ خطة صفقة ←</a></div>
- <div class="ops-grid">
- <a class="ops-card" href="#recs"><div class="ops-card-top"><span class="ops-tag">TRADE TRACKER</span><span class="ops-kicker">التوصيات المنشورة</span></div><h3>حالات التوصيات</h3><div class="ops-stats-row"><span><small>نشطة ومعلقة</small><b class="en">${active.length}</b></span><span><small>قيد الانتظار</small><b class="en">${pending}</b></span><span><small>أهداف مسجلة*</small><b class="en">${rate}</b></span></div><p class="ops-copy">*حالات يسجلها ناشر التوصيات يدويًا؛ ليست نتائج تنفيذ مثبتة بسجل وسيط.</p></a>
- <a class="ops-card" href="#recs"><div class="ops-card-top"><span class="ops-tag">EDITOR'S VIEW</span><span class="ops-kicker">أحدث تحليل</span></div><h3>${headline}</h3><div class="ops-meta-list"><span>${analysisMeta}</span></div><p class="ops-copy">اعرض التحليل والمستويات الفنية المرتبطة به.</p></a>
- <a class="ops-card" href="workflow.html"><div class="ops-card-top"><span class="ops-tag">YOUR NEXT STEP</span><span class="ops-kicker">إدارة المخاطرة</span></div><h3>حضّر الصفقة قبل الدخول</h3><p class="ops-copy">اختر توصية، راجع شروط ICT، احسب مخاطرتك، ثم سجّل نتيجتك الفعلية.</p><span class="ops-v66-arrow">فتح رحلة الصفقة ←</span></a>
-
- </div></section>`;
+ const headline=latest?.title||latest?.asset;
+ return `<section class="home-reading" aria-labelledby="home-reading-title">
+  <h2 id="home-reading-title">اقرأ وتعلّم</h2>
+  <div class="home-reading-grid">
+   <a class="home-reading-link" data-ict-icon="recs" href="#recs">
+    <strong>التوصيات والتحليلات المنشورة</strong>
+    <span>${headline?escapeHTML(headline):'راجع الأفكار المنشورة ومستوياتها'}</span>
+   </a>
+   <a class="home-reading-link" data-ict-icon="ict" href="#academy">
+    <strong>أكاديمية ICT</strong><span>دروس وتطبيقات على السيولة والبنية ونماذج الدخول</span>
+   </a>
+  </div>
+ </section>`;
 }
 function sessionTimeline(){
  const now=Date.now(),today=nyToday();
@@ -238,13 +236,24 @@ function showVisitorGoal(goalId){
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-visitor-goal]');if(button)showVisitorGoal(button.dataset.visitorGoal)});
 
+const homeTools=[
+ {href:'decision-center.html',title:'مركز فرص ICT',description:'افحص الأسواق وراجع أدلة النماذج والفرص المحفوظة.'},
+ {href:'workflow.html',title:'رحلة الصفقة الذكية',description:'خطّط للصفقة واحسب المخاطرة وسجّل نتيجتها.'},
+ {href:'smart-desk.html',title:'غرفة المتداول اليومية',description:'راجع جاهزيتك وأداءك قبل بدء الجلسة.'},
+ {href:'research.html',title:'مختبر الأبحاث التاريخية',description:'اختبر النماذج على شموع تاريخية وراجع الحالات.'}
+];
 function home(){
- return `<section class="welcome welcome-news-layout"><div class="hero-news-column">${heroSlider()}</div><div class="welcome-aside pulse-desk" id="market-pulse" aria-label="ملخص الأسواق والأخبار والجلسات">${marketPulse()}</div></section>${operationsRoom()}${siteSearchSection()}${visitorGuideSection()}
- <div class="section-title home-tools-title"><div><span class="eyebrow">QUICK ACCESS</span><h2 id="home-tools-heading">مركز التداول</h2></div></div>
- <section class="home-tools-browser" aria-labelledby="home-tools-heading"><div class="tool-grid" id="home-tools-grid"><a class="tool-card" href="decision-center.html"><span class="tool-glyph" aria-hidden="true">◎</span><strong>مركز فرص ICT</strong><span>افحص أصلًا، راجع الأدلة، وتابع الفرص المرصودة</span><b>افتح مركز الفرص ←</b></a><a class="tool-card" href="workflow.html"><span class="tool-glyph">◈</span><strong>رحلة الصفقة الذكية</strong><span>من التوصية إلى المراجعة والحاسبة وسجل النتائج</span><b>افتح الأداة ←</b></a><a class="tool-card" href="smart-desk.html"><span class="tool-glyph">◈</span><strong>غرفة المتداول اليومية</strong><span>الجاهزية اليومية ومراجعة الأداء والبحث في الموقع</span><b>افتح الغرفة ←</b></a></div></section>
- ${notificationCenter('compact')}`;
+ return `<section class="welcome welcome-news-layout home-overview">
+  <div class="hero-news-column">${heroSlider()}</div>
+  <aside id="home-brief" class="home-brief" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</aside>
+ </section>
+ <section class="home-tools-browser" aria-labelledby="home-tools-heading">
+  <div class="section-title home-tools-title"><h2 id="home-tools-heading">مركز التداول</h2><a href="tools.html">كل الأدوات ←</a></div>
+  <div class="tool-grid" id="home-tools-grid">${homeTools.map(tool=>`<a class="tool-card" href="${tool.href}"><strong>${tool.title}</strong><span>${tool.description}</span></a>`).join('')}</div>
+ </section>
+ <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
+ ${homeReading()}${siteSearchSection()}${visitorGuideSection()}${notificationCenter('compact')}`;
 }
-
 // Market Pulse: Yahoo snapshot selects periodic movers only. TradingView supplies the displayed quotes.
 const moverFreshMs=6*60*60*1000; // Snapshot polling is not a live streaming quote service
 const allowedPulseSymbols=new Set(['EURUSD','GBPUSD','USDJPY','USDCHF','USDCAD','AUDUSD','NZDUSD','XAUUSD','XAGUSD','NAS100','SP500','DJ30','WTI','BTCUSD','ETHUSD']);
@@ -352,20 +361,49 @@ function pulseLeaders(){
  const falling=good.filter(x=>x.change<0).sort((a,b)=>a.change-b.change).slice(0,3);
  return rising.length&&falling.length?[...rising,...falling].map(x=>x.symbol):null;
 }
+function homeBrief(){
+ const next=upcomingHighImpact(),zone=currentIctWindow();
+ const stale=calendarView('current').status==='stale'||calendarView('next').status==='stale';
+ const moment=zone.active?zone.endDate:zone.next?.startDate;
+ const sessionName=zone.active?zone.title:zone.next?.name;
+ const eventTitle=next?escapeHTML(next.title):upcomingCalendarAvailable()?'لا يوجد خبر مرتفع التأثير قريبًا':'موعد الخبر غير متاح';
+ const eventTime=next
+  ?`<span>${escapeHTML(showDate(next.dt,'date'))} · ${escapeHTML(showDate(next.dt))}</span>`
+  :'<span>راجع حالة البيانات في الأجندة</span>';
+ const eventDetails=next?`<details class="home-brief-details">
+  <summary>التوقعات</summary>
+  <p>التوقيت: ${escapeHTML(zoneLabel())}<br>السابق <bdi>${escapeHTML(next.previous)}</bdi> · المتوقع <bdi>${escapeHTML(next.forecast)}</bdi></p>
+ </details>`:'';
+ const sessionDetails=moment?`<details class="home-brief-details">
+  <summary>توقيت نيويورك</summary>
+  <p><bdi>${zone.active?escapeHTML(zone.start)+' – '+escapeHTML(zone.end):escapeHTML(zone.next.start)}</bdi>${zone.active&&zone.others?' · نوافذ متزامنة '+zone.others:''}</p>
+ </details>`:'';
+ return `<section class="home-brief-card home-brief-event">
+  <header><h2>الخبر القادم</h2>${next?`<bdi class="home-brief-tag">${escapeHTML(next.currency)}</bdi>`:''}</header>
+  <p class="home-brief-title">${eventTitle}</p>
+  <div class="home-brief-meta">${eventTime}${next&&!stale?pulseClock(next.dt.getTime(),'pulse-news-clock'):''}</div>
+  ${next&&stale?'<small>قد يتغير الموعد · تحقق من الأجندة</small>':''}
+  <div class="home-brief-actions"><a href="#agenda">الأجندة ←</a>${eventDetails}</div>
+ </section>
+ <section class="home-brief-card home-brief-session">
+  <header><h2>نافذة ICT</h2>${moment?`<span class="home-brief-tag">${zone.active?'نشطة الآن':'قادمة'}</span>`:''}</header>
+  <p class="home-brief-title"><bdi>${escapeHTML(sessionName||zone.title)}</bdi></p>
+  ${moment?`<div class="home-brief-meta"><span>${zone.active?'تنتهي':'تبدأ'} ${escapeHTML(showDate(moment,'date'))} · ${escapeHTML(showDate(moment))}</span>${pulseClock(moment.getTime(),'pulse-zone-clock')}</div>`:''}
+  <div class="home-brief-actions"><a href="#ict">الجلسات ←</a>${sessionDetails}</div>
+ </section>`;
+}
 function marketPulse(){
- const now=Date.now(),leaders=pulseLeaders();
- const board=moversBoard()||`<div class="tv-live-pulse fallback" data-tv-key="EURUSD|XAUUSD|NAS100|BTCUSD|GBPUSD|ETHUSD"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>`;
- const ticker=board;
- const marketAlternative='';
- const next=upcomingHighImpact();
- const economic=next?`<div class="pulse-news-head"><span class="pulse-currency">${escapeHTML(next.currency)}</span><strong>${escapeHTML(next.title)}</strong><span class="pulse-impact-label">تأثير مرتفع${calendarView('current').status==='stale'||calendarView('next').status==='stale'?' • تحقق من الموعد':''}</span></div><div class="pulse-countdown">${pulseClock(next.dt.getTime(),'pulse-news-clock')}<span class="pulse-countdown-caption">حتى صدور الخبر</span></div><details class="pulse-extra"><summary>الموعد والتوقعات</summary><div class="pulse-news-info"><span>الموعد: <b>${escapeHTML(showDate(next.dt,'date'))} — ${escapeHTML(showDate(next.dt))}</b> (${escapeHTML(zoneLabel())})</span><span>السابق: <b class="en" dir="ltr">${escapeHTML(next.previous)}</b></span><span>المتوقع: <b class="en" dir="ltr">${escapeHTML(next.forecast)}</b></span></div></details>`:`<p class="pulse-unavailable">${upcomingCalendarAvailable()?'لا يوجد خبر مرتفع التأثير خلال الأيام الثمانية القادمة في بيانات الأسبوعين المتاحة':'لا تتوفر بيانات أجندة صالحة حاليًا؛ افتح قسم الأجندة للتحقق من حالة المصدر'}</p>`;
- const zone=currentIctWindow();
- const session=zone.active?`<div class="pulse-zone-name"><span class="pulse-indicator is-active"></span><strong dir="ltr">${escapeHTML(zone.title)}</strong><span class="pulse-state">نشطة الآن</span></div><div class="pulse-zone-timer">تنتهي بعد ${pulseClock(zone.endDate.getTime(),'pulse-zone-clock')}</div><details class="pulse-extra"><summary>مواعيد النافذة</summary><p class="pulse-zone-desc">${escapeHTML(zone.description)}</p><div class="pulse-zone-details"><span>بتوقيت نيويورك <strong class="en" dir="ltr">${zone.start} – ${zone.end}</strong></span><span>بتوقيتك <strong class="en" dir="ltr">${escapeHTML(showDate(zone.startDate))} – ${escapeHTML(showDate(zone.endDate))}</strong></span></div></details>${zone.others?`<small>هناك ${zone.others} نافذة أخرى متزامنة</small>`:''}`:`<div class="pulse-zone-name"><span class="pulse-indicator"></span><strong>${escapeHTML(zone.title)}</strong></div>${zone.next?`<div class="pulse-zone-next">القادمة: <strong dir="ltr">${escapeHTML(zone.next.name)}</strong> <span>بعد ${pulseClock(zone.next.startDate.getTime(),'pulse-zone-clock')}</span></div><details class="pulse-extra"><summary>مواعيد النافذة القادمة</summary><p class="pulse-zone-desc">${escapeHTML(zone.next.description)}</p><div class="pulse-zone-details"><span>نيويورك <strong class="en" dir="ltr">${zone.next.start} – ${zone.next.end}</strong></span><span>بداية النافذة بتوقيتك <strong class="en" dir="ltr">${escapeHTML(showDate(zone.next.startDate))}</strong></span></div></details>`:''}`;
- return `<div class="panel-top"><span>MARKET PULSE</span><span class="outline-pill">ملخص التداول</span></div><div class="pulse-block pulse-market"><div class="pulse-heading"><b>الأكثر صعودًا وهبوطًا</b><span class="pulse-quiet-badge">${leaders?'ترتيب دوري':'أسواق مختارة'}</span></div>${ticker}${marketAlternative}<div class="pulse-foot">${moversBoard()?'الترتيب والأسعار أعلاه دورية وليست أسعار TradingView المباشرة.':'أسعار من TradingView؛ قد تتأخر بعض الأسواق.'}</div></div><div class="pulse-brief-grid" aria-label="الخبر الاقتصادي القادم ونافذة ICT"><section class="pulse-block pulse-event" aria-label="الخبر الاقتصادي القوي القادم"><div class="pulse-heading"><b>الخبر الاقتصادي القوي القادم</b><span class="pulse-quiet-badge">HIGH IMPACT</span></div>${economic}<a href="#agenda">افتح الأجندة ←</a></section><section class="pulse-block pulse-session" aria-label="نافذة ICT الحالية"><div class="pulse-heading"><b>نافذة ICT الحالية</b><span class="pulse-quiet-badge">NEW YORK TIME</span></div>${session}</section></div>`;
+ const board=moversBoard();
+ const ticker=board||`<div class="tv-live-pulse fallback" data-tv-key="EURUSD|XAUUSD|NAS100|BTCUSD|GBPUSD|ETHUSD"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>`;
+ return `<div class="section-title home-movers-title"><h2>حركة الأسواق</h2><a href="#markets">الأسواق وقائمة المتابعة ←</a></div>
+ <div class="pulse-block pulse-market"><div class="pulse-heading"><b>الأكثر صعودًا وهبوطًا</b><span class="pulse-quiet-badge">${pulseLeaders()?'ترتيب دوري':'أسواق مختارة'}</span></div>${ticker}<div class="pulse-foot">${board?'لقطة دورية وقد تتأخر عن السوق.':'أسعار من TradingView؛ قد تتأخر بعض الأسواق.'}</div></div>`;
 }
 function refreshPulse(){
- const node=document.getElementById('market-pulse');if(!node||state.page!=='home')return;
- // Keep the TradingView iframe alive while refreshing the event/session clocks.
+ if(state.page!=='home')return;
+ const brief=document.getElementById('home-brief');
+ if(brief&&!brief.querySelector('details[open]')&&!brief.contains(document.activeElement))brief.innerHTML=homeBrief();
+ const node=document.getElementById('market-pulse');
+ if(!node)return;
  const oldWidget=node.querySelector('.tv-live-pulse');
  const oldKey=oldWidget?.dataset.tvKey;
  node.innerHTML=marketPulse();
@@ -377,7 +415,7 @@ function initPulseFallback(){
  const node=document.querySelector('.tv-live-pulse');if(!node)return;
  mountTvTicker(node.querySelector('.tradingview-widget-container'),node.dataset.tvKey.split('|'),'dark');
 }
-function updatePulseClocks(){document.querySelectorAll('#market-pulse [data-deadline]').forEach(el=>{const deadline=Number(el.dataset.deadline);if(Number.isFinite(deadline))el.textContent=compactCountdown(deadline-Date.now())})}
+function updatePulseClocks(){document.querySelectorAll('#home-brief [data-deadline]').forEach(el=>{const deadline=Number(el.dataset.deadline);if(Number.isFinite(deadline))el.textContent=compactCountdown(deadline-Date.now())})}
 function news(){const tags=['الكل',...new Set(S.news.map(n=>n.tag).filter(Boolean))],items=state.nf==='الكل'?S.news:S.news.filter(n=>n.tag===state.nf);return `${title('ECONOMIC NEWS','الأخبار الاقتصادية','عناوين اقتصادية عالمية تتجدد تلقائيًا من مصادرها مع روابط القراءة الأصلية.') }<div class="news-feed-top">${newsBadge()}<span>${newsStatusLine()}</span><button type="button" class="chip" id="refresh-news">تحديث الآن ↻</button></div><div class="filter-bar">${tags.map(x=>`<button class="chip ${state.nf===x?'active':''}" data-filter="nf" data-value="${escapeHTML(x)}">${escapeHTML(x)}</button>`).join('')}</div>${newsGrid(items)}`}
 function tradeStats(){
  const list=S.recs.filter(r=>!r.sample),won=list.filter(r=>r.status==='tp').length,lost=list.filter(r=>r.status==='sl').length,closed=won+lost;
