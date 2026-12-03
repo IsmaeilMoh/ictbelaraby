@@ -286,7 +286,21 @@ function inspect(input){
  return {symbol,market,frame,checkedAt:now,source:market==='crypto'?'Bybit V5 · عقد دائم · USDT':market==='kraken'?'Kraken Futures · USD perpetual':traditional.SOURCE,sourceBars:evaluation.analysis.sourceBars,lastCompleteAt:Number.isFinite(latest)?latest+ms:null,entryFreshUntil:Number.isFinite(latest)?latest+2*ms:null,context,scenarios,opportunities,warnings,blocks,nearbyNews:nearby,newsChecked,newsCovered,eventFeedsLoaded,priceAt:context?.priceAt,price:context?.price,disclaimer:'هذه فرص بحثية مشروطة مستخرجة من إغلاقات شموع، وليست أسعار Bid/Ask لحظية أو أوامر تنفيذ. لا تعتمد الربحية ولا الملاءمة المالية ولا تتضمن سبريدًا أو انزلاقًا أو حجم عقد. تتوقف المراقبة بإغلاق الصفحة.'};
 }
 const smtBenchmarks=['BTCUSDT','ETHUSDT'];
-function smtPeers(symbol){return smtBenchmarks.filter(peer=>peer!==symbol)}
+const traditionalBenchmarks={
+ metals:['XAUUSD','XAGUSD'],indices:['NAS100','US500','US30'],
+ stocks:['AAPL','MSFT','NVDA'],energy:['USOIL','UKOIL']
+};
+function smtPeers(symbol,market='crypto'){
+ if(market==='crypto')return smtBenchmarks.filter(peer=>peer!==symbol);
+ if(market==='forex'){
+  const base=symbol.slice(0,3),quote=symbol.slice(3);
+  return traditional.listed('forex').map(([peer])=>peer)
+   .filter(peer=>peer!==symbol&&(peer.slice(0,3)===base||peer.slice(3)===quote))
+   .sort((a,b)=>Number(b.endsWith('USD')||b.startsWith('USD'))-Number(a.endsWith('USD')||a.startsWith('USD')))
+   .slice(0,3);
+ }
+ return (traditionalBenchmarks[market]||[]).filter(peer=>peer!==symbol);
+}
 function returnCorrelation(a,b){
  const returns=rows=>rows.slice(1).map((bar,i)=>Math.log(bar.close/rows[i].close));
  const center=values=>{const mean=values.reduce((sum,x)=>sum+x,0)/values.length;return values.map(x=>x-mean)};
@@ -305,16 +319,20 @@ function smtEvidence(plan,bars,references,ms){
  const history=bars.filter(bar=>bar.start<=at).slice(-33);
  if(history.length!==33||history.at(-1).start!==at||history.some((bar,i)=>i&&bar.start-history[i-1].start!==ms))
   return {status:'unavailable',reason:'asset_history'};
- const pairs=smtPeers(plan.symbol).map(symbol=>{
+ const market=plan.market||'crypto';
+ const peers=smtPeers(plan.symbol,market);
+ if(!peers.length)return {status:'unavailable',reason:'no_peer'};
+ const pairs=peers.map(symbol=>{
   const byTime=new Map((references.get(symbol)||[]).map(bar=>[bar.start,bar]));
   const rows=history.map(bar=>byTime.get(bar.start));
   return {symbol,rows};
  });
- if(!pairs.length||pairs.some(peer=>peer.rows.some(bar=>!bar)))return {status:'unavailable',reason:'reference_history'};
- let [peer]=pairs;
- if(pairs.length>1){
-  for(const candidate of pairs)candidate.correlation=returnCorrelation(history.slice(0,-1),candidate.rows.slice(0,-1));
-  const eligible=pairs.filter(candidate=>candidate.correlation>=0.4).sort((a,b)=>b.correlation-a.correlation);
+ const complete=pairs.filter(peer=>peer.rows.every(Boolean));
+ if(!complete.length||(market==='crypto'&&complete.length!==pairs.length))return {status:'unavailable',reason:'reference_history'};
+ let [peer]=complete;
+ if(market!=='crypto'||complete.length>1){
+  for(const candidate of complete)candidate.correlation=returnCorrelation(history.slice(0,-1),candidate.rows.slice(0,-1));
+  const eligible=complete.filter(candidate=>candidate.correlation>=0.4).sort((a,b)=>b.correlation-a.correlation);
   if(!eligible.length)return {status:'none'};
   [peer]=eligible;
  }

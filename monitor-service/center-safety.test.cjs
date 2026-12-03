@@ -33,6 +33,13 @@ function testSmtEvidence() {
     status:'matched',symbol:'ETHUSDT',at:now,level:94,peerLevel:144,
     pivotAt:own[25].start,peerPivotAt:eth[26].start
   });
+  const gold={...plan,market:'metals',symbol:'XAUUSD'};
+  assert.deepEqual(decision.smtPeers('XAUUSD','metals'),['XAGUSD']);
+  assert.equal(decision.smtEvidence(gold,own,new Map([['XAGUSD',eth]]),interval).status,'matched');
+  assert.equal(decision.smtEvidence(gold,own,reference,interval).reason,'reference_history');
+  assert.ok(decision.smtPeers('EURUSD','forex').includes('GBPUSD'));
+  for(const [market,symbol] of [['indices','NAS100'],['stocks','TSLA'],['energy','USOIL']])
+    assert.ok(decision.smtPeers(symbol,market).length);
   const future=[...eth,{...eth[32],start:now,low:130}];
   assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',future]]),interval).status,'matched');
   assert.deepEqual(decision.smtEvidence({...plan,formedAt:now-1},own,reference,interval),{status:'unavailable',reason:'no_sweep'});
