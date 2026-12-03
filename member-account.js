@@ -109,7 +109,7 @@
   await store.importGuest();
   message.textContent='تم استيراد البيانات المتاحة من هذا الجهاز.';
  }));
- if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(settings?.url||'')||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(settings?.publishableKey||'')){
+ if(settings?.enabled!==true||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(settings?.url||'')||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(settings?.publishableKey||'')){
   message.textContent='الحسابات غير مفعّلة حاليًا. يمكنك متابعة استخدام الموقع وحفظ بياناتك على هذا الجهاز.';
   return;
  }
