@@ -20,6 +20,15 @@ assert.equal(parsed.at(-1).confirmed,false);
 assert.throws(()=>source.parse({...payload,symbol:'XAUUSD'},ins,'15min',now),/لا يطابق/);
 assert.throws(()=>source.parse({...payload,interval:'5m'},ins,'15min',now),/لا يطابق/);
 assert.throws(()=>source.parse({...payload,bars:[bars[0],bars[0]]},ins,'15min',now),/مكررة/);
+const dayBars=source.parse({
+ symbol:'EURUSD',interval:'1h',bars:Array.from({length:25},(_,i)=>({
+  ...bars[0],openTime:new Date(Date.UTC(2026,10,23,12+i)).toISOString(),
+  volume:0,tickVolume:10,isOpen:i===24
+ }))
+},ins,'1h',now);
+assert.deepEqual(source.hourlyActivity(dayBars,now),{tickVolume:240});
+assert.deepEqual(source.hourlyActivity(dayBars,now+4*3600000),{});
+assert.deepEqual(source.hourlyActivity(dayBars.map(bar=>({...bar,volume:100})),now),{volume:2400,tickVolume:240});
 const tick={symbol:'EURUSD',bid:1.08,ask:1.09,timestamp:new Date(now).toISOString(),marketState:'open',stale:false,quoteAgeSeconds:0};
 assert.deepEqual(source.parseQuote(tick,ins,now),{bid:1.08,ask:1.09,at:now});
 for(const change of [{stale:true},{quoteAgeSeconds:16},{marketState:'closed'},{bid:1.10},{symbol:'XAUUSD'}]){
@@ -52,7 +61,9 @@ assert.equal(b.length,2);assert.equal(b[0].confirmed,true);
  const catalog=await source.loadCatalog(asyncOptions());
  assert.deepEqual(catalog.forex,[['EURJPY','EURJPY'],['EURUSD','EURUSD']]);
  assert.deepEqual(catalog.indices,[['NAS100','USTEC']]);
- assert.deepEqual(catalog.metals,[['XCUUSD','XCUUSD']]);
+ assert.deepEqual(catalog.metals,[]);
+ assert.deepEqual(source.listed('metals').map(([symbol])=>symbol),['XAUUSD','XAGUSD']);
+ assert.throws(()=>source.resolve('metals','XCUUSD'));
  assert.deepEqual(catalog.stocks,[['THYAO','THYAO']]);
  assert.equal(source.resolve('forex','EURJPY').quote,'JPY');
  assert.equal(source.resolve('stocks','THYAO').quote,null);

@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-trader-journey';
+const CACHE='ict-shell-2026-12-03-market-evidence';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-unity.js?v=7.0.71-tools-nav",
@@ -77,9 +77,9 @@ const CORE=[
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=7.0.77-result-filters",
- "./ict-decision-console-708a.js?v=7.0.79-journey",
+ "./ict-decision-console-708a.js?v=7.0.80-market-evidence",
  "./ict-saved-opportunities.js?v=1",
- "./ict-decision-engine-708a.js?v=7.0.76-smt-center",
+ "./ict-decision-engine-708a.js?v=7.0.80-market-evidence",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",
  "./ict-economic-compare-console-706c.css?v=7.0.6c.1",
  "./ict-economic-compare-console-706c.js?v=7.0.53-audit",
@@ -119,8 +119,7 @@ const CORE=[
  "./ict-playbook-console-704a.css",
  "./ict-playbook-console-704a.js",
  "./ict-public-console-702c2.js",
- "./ict-public-markets-702c2.js?v=7.0.31-biquote",
- "./ict-public-markets-702c2.js?v=7.0.40-tradingview-links",
+ "./ict-public-markets-702c2.js?v=7.0.80-market-evidence",
  "./ict-market-catalog.js?v=7.0.67-shared-selects",
  "./ict-readiness-console-708c.css?v=7.0.8c",
  "./ict-readiness-console-708c.js",

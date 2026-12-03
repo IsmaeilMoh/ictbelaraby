@@ -3,16 +3,19 @@
 const $=id=>document.getElementById(id),marketSelect=$('dc-market'),symbol=$('dc-symbol'),frame=$('dc-frame'),modelType=$('dc-model-type'),modelPhase=$('dc-model-phase'),roll=$('dc-roll'),run=$('dc-run'),monitor=$('dc-monitor'),status=$('dc-status'),output=$('dc-output'),archive=$('dc-archive');
 const api=window.ICTDecisionEngine708A,live=window.ICTLiveFeed,structure=window.ICTStructureEngine,signal=window.ICTSignalEngine,context=window.ICTContextEngine,scenario=window.ICTScenarioEngine,econ=window.ICTEconomicLink706A;
 const catalog=window.ICTMarketCatalog;
-const traditional=window.ICTPublicMarkets, bybitCatalog=$('dc-bybit-catalog');
+const traditional=window.ICTPublicMarkets;
 const selectedMarket=()=>marketSelect.value;
 const entryFrames=['5','15','60','240'];
 const traditionalStatus=$('dc-traditional-status');
 function displayTraditionalCatalog(preselected){
  const market=selectedMarket();
  if(market==='crypto')return;
- const items=traditional.listed(market).map(([symbol])=>symbol);
- selectOptions(symbol,[...items,'all'],preselected??symbol.value);
- if(!items.includes(symbol.value)&&symbol.value!=='all')symbol.value=items[0]||'';
+ const term=bybitSearch.value.trim().toUpperCase();
+ const items=traditional.listed(market).filter(row=>row.some(value=>value.includes(term))).map(([symbol])=>symbol);
+ const selected=preselected??symbol.value;
+ selectOptions(symbol,[...items,'all'],selected);
+ if(!items.length&&selected!=='all')symbol.value='';
+
 }
 async function loadTraditionalCatalog(preselected){
  const requestedMarket=selectedMarket();
@@ -153,7 +156,9 @@ function setState(v,bad=false){status.textContent=v;status.dataset.bad=bad?'1':'
 function selectOptions(select,items,choose){clear(select);for(const item of items){const opt=document.createElement('option');opt.value=item;opt.textContent=item==='all'?(selectedMarket()==='crypto'?'جميع عقود Bybit USDT':'جميع أصول الفئة'):item;select.append(opt)}if(choose&&items.includes(choose))select.value=choose}
 function initCatalog(preselected){
  const market=selectedMarket();
- bybitCatalog.hidden=market!=='crypto';
+ bybitSearch.value='';
+ bybitSearch.placeholder=market==='crypto'?'مثال: BTC أو SOL':'ابحث برمز الأصل';
+ bybitStatus.hidden=market!=='crypto';
  traditionalStatus.hidden=market==='crypto';
  selectOptions(symbol,market==='crypto'?crypto:[...traditional.listed(market).map(row=>row[0]),'all'],preselected??(market==='crypto'?'BTCUSDT':undefined));
  roll.value='0';
@@ -188,7 +193,14 @@ async function loadBybitCatalog(preselected){
   displayBybitSymbols(symbol.value);
  }finally{catalogLoading=false}
 }
-bybitSearch.addEventListener('input',()=>displayBybitSymbols(symbol.value));
+bybitSearch.addEventListener('input',()=>{
+ const previous=symbol.value;
+ if(selectedMarket()==='crypto')displayBybitSymbols(previous);
+ else{
+  displayTraditionalCatalog(previous);
+  if(previous!==symbol.value)selectionChanged();
+ }
+});
 
 function strip(res){return {market:res.market,symbol:res.symbol,frame:res.frame,checkedAt:res.checkedAt,source:res.source,opportunities:res.opportunities.map(o=>({id:o.id,side:o.side,formedAt:o.formedAt,status:o.status,entry:o.entry,stop:o.stop,target:o.target,blocks:o.blocks})),warnings:res.warnings,blocks:res.blocks}}
 function archiveRows(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
@@ -520,7 +532,8 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
   const reasons={
    no_sweep:'هذا النموذج لا يتضمن شمعة سحب سيولة صالحة للمقارنة.',
    asset_history:'الشموع السابقة للأصل غير كافية أو غير متصلة.',
-   reference_history:'شموع المقارنة من Bybit غير متاحة أو غير متزامنة.'
+   reference_history:'شموع المقارنة من مزوّد الأصل غير متاحة أو غير متزامنة.',
+   no_peer:'لا يتوفر أصل مقارن لهذه الأداة في دليل الفئة.'
   };
   node('p','تعذّر تقييم SMT. '+reasons[o.smt.reason],c,'dc-muted');
  }
@@ -629,7 +642,7 @@ node('p','آخر إغلاق ساعة مرجعي: '+(res.price==null?'غير مت
  const safety=block('بوابات جودة البيانات والأخبار');const checks=[...res.blocks,...res.warnings];node('p',checks.length?'ملاحظات توقف اعتماد الخطة أو تحد من الوثوق:':'الفحوص العامة متاحة؛ كل نموذج يخضع أيضًا لشروطه الخاصة.',safety);if(checks.length){const ul=document.createElement('ul');safety.append(ul);checks.forEach(x=>node('li',x,ul))}if(res.nearbyNews.length){const ul=document.createElement('ul');safety.append(ul);res.nearbyNews.forEach(x=>node('li',x.title+' · '+dual(x.when),ul))}
  const quoteRows=[];
  if(visible.length){
-  const filterPanel=res.market==='crypto'?node('div','',output):null;
+  const filterPanel=node('div','',output);
   if(filterPanel){
    filterPanel.className='dc-card dc-wide dc-form dc-result-filters';
   }
@@ -709,19 +722,23 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
  return res;
 }
 async function addSmtEvidence(result,entryBars,requests,abortSignal){
- if(result.market!=='crypto'||!result.opportunities.length)return;
+ if(!result.opportunities.length)return;
  const ms=structure.FRAME_MS[result.frame];
  if(!result.opportunities.some(plan=>api.smtSweepAt(plan,ms)!==null)){
   for(const plan of result.opportunities)plan.smt=api.smtEvidence(plan,[],new Map(),ms);
   return;
  }
  const normalize=bars=>structure.normalize(bars,result.frame,result.checkedAt).rows;
- const peers=api.smtPeers(result.symbol);
+ const peers=api.smtPeers(result.symbol,result.market);
  const references=new Map(await Promise.all(peers.map(async peer=>{
   const key=peer+':'+result.frame;
   const cached=requests.get(key);
   if(!cached||cached.close!==result.lastCompleteAt){
-   const rows=live.fetchHistory({symbol:peer,interval:result.frame,limit:250,signal:abortSignal}).catch(()=>[]);
+   const rows=Promise.resolve().then(()=>{
+    if(result.market==='crypto')return live.fetchHistory({symbol:peer,interval:result.frame,limit:250,signal:abortSignal});
+    const instrument=traditional.resolve(result.market,peer);
+    return traditional.get(instrument,traditional.FRAME_BY_MINUTES[result.frame],{limit:250,signal:abortSignal});
+   }).catch(()=>[]);
    requests.set(key,{close:result.lastCompleteAt,rows});
   }
   return [peer,normalize(await requests.get(key).rows)];
@@ -761,21 +778,19 @@ async function scanBatch(){
   {value:'SELL',textContent:'بيع (SELL)'}
  ]);
  const smtFilter=makeSmtFilter(filters);
- if(!isCrypto){
-  smtFilter.options[0].textContent='غير متاح لهذه الفئة';
-  smtFilter.disabled=true;
- }
  const sortOptions=[{value:'newest',textContent:'أحدث نموذج أولًا'}];
  const activityLabels={
-  turnover:'قيمة التداول خلال 24 ساعة بالـ USDT',
-  volume:'حجم التداول خلال 24 ساعة بوحدات العملة الأساسية لكل عقد'
+  turnover:isCrypto?'قيمة التداول خلال 24 ساعة بالـ USDT':'قيمة التداول',
+  volume:isCrypto?'حجم التداول خلال 24 ساعة بوحدات العملة الأساسية لكل عقد':'حجم التداول الفعلي في شموع الساعة المتاحة خلال آخر 24 ساعة',
+  tickVolume:'عدد تحديثات السعر في شموع الساعة المتاحة خلال آخر 24 ساعة'
  };
- if(isCrypto)sortOptions.push(
+ sortOptions.push(
   {value:'turnover',textContent:'الأعلى تداولًا خلال 24 ساعة'},
   {value:'volume',textContent:'الأعلى فوليوم خلال 24 ساعة'}
  );
+ if(!isCrypto)sortOptions.push({value:'tickVolume',textContent:'الأكثر تحديثًا للسعر خلال 24 ساعة'});
  const sortFilter=addFilter('ترتيب النتائج','ترتيب الفحص',sortOptions);
- const sortStatus=isCrypto?node('p','',filterControls,'dc-muted'):null;
+ const sortStatus=node('p','',filterControls,'dc-muted');
  if(sortStatus)sortStatus.setAttribute('role','status');
  const filterStatus=node('p','',filterControls,'dc-muted');
  filterStatus.setAttribute('role','status');
@@ -796,7 +811,7 @@ async function scanBatch(){
  const updateFilterStatus=()=>{
   filterStatus.textContent=visibleAssets.size?'عرض '+visibleAssets.size+' من '+cardsByAsset.size+' أصل مطابق':'لا توجد نتائج تطابق الفلاتر المحددة.';
  };
- let activityRequest,activity=null;
+ let activityRequest,activity=isCrypto?null:{volume:new Map(),tickVolume:new Map()};
  const applySort=()=>{
   const metric=sortFilter.value,label=activityLabels[metric];
   const values=activity?.[metric];
@@ -807,18 +822,17 @@ async function scanBatch(){
    order.sort((a,b)=>formedAt(b)-formedAt(a));
   }
   for(const asset of order)for(const item of cardsByAsset.get(asset))results.append(item.element);
-  if(!sortStatus)return;
   if(!label){sortStatus.textContent='';return;}
   if(!activity){sortStatus.textContent='جارٍ جلب بيانات التداول من Bybit…';return;}
   const covered=[...visibleAssets.keys()].filter(asset=>values?.has(asset)).length;
   sortStatus.textContent=covered
-   ?label+' من Bybit'+(covered<visibleAssets.size?' · الأصول دون قراءة تظهر أخيرًا.':'.')
-   :label+' غير متاح للنتائج المعروضة.';
+   ?label+(isCrypto?' من Bybit':' من Biquote')+(covered<visibleAssets.size?' · الأصول دون قراءة تظهر أخيرًا.':'.')
+   :'لا تتوفر بيانات موثقة لهذا المقياس للنتائج المعروضة؛ تُعرض بترتيب الفحص.';
  };
  filters.addEventListener('change',()=>{
   for(const [asset,cards] of cardsByAsset)updateAssetCards(asset,cards);
   updateFilterStatus();
-  if(activityLabels[sortFilter.value]&&!activityRequest){
+  if(isCrypto&&activityLabels[sortFilter.value]&&!activityRequest){
    activityRequest=live.fetchTradingActivity24h().catch(()=>({})).then(values=>{
     activity=values;
     if(id===generation)applySort();
@@ -844,6 +858,10 @@ async function scanBatch(){
      if(signal.aborted)break;
      checked++;
      if(res.opportunities.length){
+      if(!isCrypto){
+       const totals=traditional.hourlyActivity(data.hourly,res.checkedAt);
+       for(const [metric,value] of Object.entries(totals))activity[metric].set(asset,value);
+      }
       const cards=cardsByAsset.get(asset)||[];
       cardsByAsset.set(asset,cards);
       for(const opportunity of res.opportunities){
