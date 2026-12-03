@@ -1,6 +1,6 @@
 /* ICT بالعربي 6.8.27 — common components and accessible adaptive palette */
-:root[data-theme="dark"]{--unity-bg:#0e171c;--unity-panel:#17262b;--unity-panel-alt:#20333a;--unity-border:#34504f;--unity-text:#f1f8f4;--unity-muted:#b9cbc5;--unity-accent:#86ddb4;--unity-field:#101f25;--unity-shadow:0 12px 28px rgba(0,0,0,.18)}
-:root[data-theme="light"]{color-scheme:light!important;--unity-bg:#f4eee2;--unity-panel:#fffbf4;--unity-panel-alt:#f5ecdf;--unity-border:#d9cbb8;--unity-text:#233b39;--unity-muted:#526c66;--unity-accent:#147767;--unity-field:#fffefa;--unity-shadow:0 12px 28px rgba(75,57,34,.07)}
+:root[data-theme="dark"]{--unity-bg:#0e171c;--unity-panel:#2c221c;--unity-panel-alt:#20333a;--unity-border:#574840;--unity-text:#f1f8f4;--unity-muted:#cdc6c1;--unity-accent:#e1c7b8;--unity-field:#101f25;--unity-shadow:0 12px 28px rgba(0,0,0,.18)}
+:root[data-theme="light"]{color-scheme:light!important;--unity-bg:#f4eee2;--unity-panel:#fffbf4;--unity-panel-alt:#f5ecdf;--unity-border:#d9cbb8;--unity-text:#41342d;--unity-muted:#71645d;--unity-accent:#945c3c;--unity-field:#fffefa;--unity-shadow:0 12px 28px rgba(75,57,34,.07)}
 /* Header: one brand, one link order, same switch and icon set for all public pages. */
 .ict-unity-header{position:relative!important;z-index:100!important;background:var(--unity-panel)!important;border-bottom:1px solid var(--unity-border)!important;color:var(--unity-text)!important;font-family:'Almarai',Tahoma,Arial,sans-serif!important}
 .ict-unity-header-inner{width:min(1180px,calc(100% - 32px));margin:auto;display:flex;align-items:center;gap:16px;min-height:78px}

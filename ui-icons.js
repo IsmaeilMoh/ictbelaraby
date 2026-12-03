@@ -28,6 +28,9 @@
     assistant:'<path d="M12 4.2 13.8 8l4.2.5-3.1 2.9.8 4.2L12 13.6 8.3 15.6l.8-4.2L6 8.5 10.2 8z"/>',
     back:'<path d="M14.5 6 8.5 12l6 6"/><path d="M9 12h10"/>',
     theme:'<path d="M20 14.2A7.7 7.7 0 0 1 9.8 4a8.7 8.7 0 1 0 10.2 10.2Z"/>',
+    'trend-up':'<path d="m4 17 6-6 4 3 6-7M15 7h5v5"/>',
+    'trend-down':'<path d="m4 7 6 6 4-3 6 7M15 17h5v-5"/>',
+    clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
     refresh:'<path d="M20 10a8 8 0 0 0-13.5-4.6L4 8m0-4v4h4M4 14a8 8 0 0 0 13.5 4.6L20 16m0 4v-4h-4"/>',
     install:'<path d="M12 4v10"/><path d="m8.5 10.5 3.5 3.5 3.5-3.5"/><path d="M5 18.5h14"/>'
   };
@@ -164,8 +167,9 @@
   const app=document.getElementById('app')||document.querySelector('html[data-ict-unified] main');
   function hydrateApp(){
     if(!app)return;
-    const shortcuts='.dc-nav a,.workflow-link-trail a,.hero-actions a,.hero-pills a,.r14-quick-actions a,.asset-actions a,.asset-crumbs a,.tools-actions a';
-    app.querySelectorAll('[data-ict-icon],'+shortcuts).forEach(element=>{
+    const shortcuts='.dc-nav a,.workflow-link-trail a,.hero-actions a,.hero-pills a,.r14-quick-actions a,.asset-actions a,.asset-crumbs a,.tools-actions a,.preview-tool-row,.preview-scan-links a';
+    const targets=[...app.querySelectorAll('[data-ict-icon],'+shortcuts),...document.querySelectorAll('.workbench-nav [data-ict-icon]')];
+    targets.forEach(element=>{
       const explicit=element.dataset.ictIcon;
       const name=explicit||hrefIcon(element.getAttribute('href'));
       if(!Object.hasOwn(ICONS,name))return;

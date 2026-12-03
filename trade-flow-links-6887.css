@@ -21,7 +21,7 @@
 
 /* 6.8.87: highlight the section explicitly requested by a shortcut. */
 #workflow-risk:target,#workflow-journal:target,#ict-scenario-review:target{
- outline:2px solid var(--green,#80dfb3);outline-offset:3px;
+ outline:2px solid var(--green,#e2c7b8);outline-offset:3px;
 }
 @media(prefers-reduced-motion:reduce){
  .workflow-link-trail a{transition:none!important}

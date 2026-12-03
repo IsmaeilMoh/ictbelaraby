@@ -1,11 +1,11 @@
 /* ICT بالعربي v6.7 — scope all changes to the homepage; preserve push behavior. */
 #app .ops-room-v66 .ops-card-dna {
-  border-color: rgba(55,145,105,.24);
-  background: linear-gradient(145deg, rgba(220,244,231,.75), rgba(255,255,255,.95));
+  border-color: rgba(170,118,88,.24);
+  background: linear-gradient(145deg, rgba(245,237,232,.75), rgba(255,255,255,.95));
 }
 html[data-theme="dark"] #app .ops-room-v66 .ops-card-dna {
-  background:linear-gradient(145deg,rgba(39,84,66,.26),rgba(255,255,255,.025));
-  border-color:rgba(136,227,186,.19);
+  background:linear-gradient(145deg,rgba(96,70,56,.26),rgba(255,255,255,.025));
+  border-color:rgba(229,204,190,.19);
 }
 #app .ops-room-v66 .ops-card-dna .ops-v66-arrow {margin-top:auto}
 
@@ -39,7 +39,7 @@ html[data-theme="dark"] #app .ops-room-v66 .ops-card-dna {
   padding:7px 14px;
   font-size:12px;
   border-radius:9px;
-  box-shadow:0 4px 12px rgba(17,49,37,.12);
+  box-shadow:0 4px 12px rgba(58,39,28,.12);
 }
 #app .notification-compact .public-notify-privacy {font-size:11px}
 #app .notification-compact .public-notify-options {margin-top:9px;padding-top:7px;font-size:12px}

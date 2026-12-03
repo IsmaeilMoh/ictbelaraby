@@ -1,7 +1,7 @@
 /* ICT بالعربي 6.9.19.11 — deterministic shared header + footer.
    Matches home identity / footer, isolated from legacy standalone page rules. */
-:root{--ims-surface:rgba(26,47,49,.82);--ims-edge:rgba(155,206,187,.30);--ims-ink:#f6fbf8;--ims-muted:#b9d0c7}
-:root[data-theme=light]{--ims-surface:rgba(255,252,245,.87);--ims-edge:rgba(75,121,107,.28);--ims-ink:#173831;--ims-muted:#59756b}
+:root{--ims-surface:rgba(53,41,34,.82);--ims-edge:rgba(210,192,181,.30);--ims-ink:#f6fbf8;--ims-muted:#d2c9c4}
+:root[data-theme=light]{--ims-surface:rgba(255,252,245,.87);--ims-edge:rgba(131,107,93,.28);--ims-ink:#412e23;--ims-muted:#7a6c64}
 html body > #ict-master-header{
  display:block!important;position:relative!important;inset:auto!important;z-index:100!important;
  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
@@ -64,14 +64,14 @@ html body > #ict-master-header .ict-master-theme{
 }
 html body > #ict-master-header .ict-master-theme-icon{display:inline-block!important;font-size:20px!important;line-height:1!important;color:var(--ims-ink)!important}
 html body > #ict-master-header .ict-master-theme-label{display:inline-block!important;white-space:nowrap!important;font-size:12px!important;color:var(--ims-ink)!important}
-html body > #ict-master-header :is(a,button):focus-visible{outline:2px solid #77d7b1!important;outline-offset:3px!important}
+html body > #ict-master-header :is(a,button):focus-visible{outline:2px solid #dcbfaf!important;outline-offset:3px!important}
 /* Full home-footer content, shared typography and vertical rhythm. */
 html body > #ict-master-footer{
  display:block!important;box-sizing:border-box!important;position:relative!important;inset:auto!important;
  width:100%!important;max-width:none!important;min-width:0!important;
  margin:0!important;padding:30px 0 82px!important;
- border:0!important;border-top:1px solid var(--line,var(--ict-border,rgba(127,155,145,.24)))!important;
- border-radius:0!important;background:var(--surface,var(--ict-card,#172420))!important;
+ border:0!important;border-top:1px solid var(--line,var(--ict-border,rgba(159,147,140,.24)))!important;
+ border-radius:0!important;background:var(--surface,var(--ict-card,#27201c))!important;
  color:var(--ink,var(--ict-text,#f0f6f1))!important;
  font:400 14px/1.82 'Almarai','Noto Kufi Arabic',Tahoma,Arial,sans-serif!important;
  text-align:start!important;direction:rtl!important;box-shadow:none!important;overflow:visible!important;
@@ -100,7 +100,7 @@ html body > #ict-master-footer .ict-master-footer-nav{
  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;
  gap:18px!important;position:static!important;width:auto!important;max-width:100%!important;
  margin:0!important;padding:0!important;border:0!important;background:transparent!important;
- color:var(--muted,var(--ict-muted,#b2c3bb))!important;
+ color:var(--muted,var(--ict-muted,#c5beba))!important;
 }
 html body > #ict-master-footer .ict-master-footer-nav a{
  display:inline-block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
@@ -109,14 +109,14 @@ html body > #ict-master-footer .ict-master-footer-nav a{
 }
 html body > #ict-master-footer .ict-master-footer-disclaimer{
  display:block!important;width:100%!important;margin:18px 0 0!important;padding:16px 0 0!important;
- border:0!important;border-top:1px solid var(--line,var(--ict-border,rgba(127,155,145,.24)))!important;
- background:transparent!important;color:var(--muted,var(--ict-muted,#b2c3bb))!important;
+ border:0!important;border-top:1px solid var(--line,var(--ict-border,rgba(159,147,140,.24)))!important;
+ background:transparent!important;color:var(--muted,var(--ict-muted,#c5beba))!important;
  font-size:13px!important;line-height:2!important;font-weight:400!important;overflow-wrap:anywhere!important;
 }
 html body > #ict-master-footer .ict-master-footer-end{
  display:flex!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:4px 18px!important;
  margin:0!important;padding:16px 0 0!important;background:transparent!important;
- color:var(--muted,var(--ict-muted,#b2c3bb))!important;font-size:10px!important;line-height:1.7!important;
+ color:var(--muted,var(--ict-muted,#c5beba))!important;font-size:10px!important;line-height:1.7!important;
 }
 html body > #ict-master-footer .ict-master-footer-end span{display:inline!important;margin:0!important;padding:0!important;color:inherit!important;font-size:10px!important}
 @media(max-width:760px){

@@ -8,10 +8,10 @@ html body > header#ict-one-header.header {
   display:block!important; width:100%!important; max-width:none!important;
   height:auto!important; min-height:0!important; max-height:none!important;
   margin:0!important; padding:0!important;
-  background:var(--ict-head-glass,linear-gradient(110deg,rgba(15,27,33,.94),rgba(24,42,44,.89)))!important;
-  border:0!important;border-bottom:1px solid var(--ict-head-rim,rgba(161,218,198,.18))!important;
+  background:var(--ict-head-glass,linear-gradient(110deg,rgba(15,27,33,.94),rgba(47,37,31,.89)))!important;
+  border:0!important;border-bottom:1px solid var(--ict-head-rim,rgba(222,203,191,.18))!important;
   border-radius:0!important;
-  box-shadow:0 8px 24px var(--ict-head-halo,rgba(127,209,179,.10)),inset 0 1px rgba(255,255,255,.055)!important;
+  box-shadow:0 8px 24px var(--ict-head-halo,rgba(214,188,173,.10)),inset 0 1px rgba(255,255,255,.055)!important;
   backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
   z-index:100!important;direction:rtl!important;overflow:visible!important;
 }

@@ -7,18 +7,18 @@
   --uii-shadow: 0 10px 22px rgba(0,0,0,.08);
 }
 :root[data-theme="dark"]{
-  --uii-ink: #dff5eb;
-  --uii-muted: #b8d5ca;
-  --uii-accent: #91e1b8;
-  --uii-bg: linear-gradient(135deg, rgba(92,176,145,.18), rgba(30,58,54,.12));
-  --uii-bg-strong: linear-gradient(135deg, rgba(93,178,146,.23), rgba(34,66,61,.15));
-  --uii-border: rgba(171,225,198,.18);
+  --uii-ink: #f6efea;
+  --uii-muted: #d8ccc6;
+  --uii-accent: #e4ccbe;
+  --uii-bg: linear-gradient(135deg, rgba(184,155,137,.18), rgba(65,50,41,.12));
+  --uii-bg-strong: linear-gradient(135deg, rgba(186,156,139,.23), rgba(74,57,47,.15));
+  --uii-border: rgba(228,210,199,.18);
   --uii-glow: 0 1px 0 rgba(255,255,255,.07) inset, 0 16px 30px rgba(0,0,0,.16);
 }
 :root[data-theme="light"]{
-  --uii-ink: #274244;
-  --uii-muted: #566b6b;
-  --uii-accent: #1b7d6f;
+  --uii-ink: #4a3a32;
+  --uii-muted: #6f655f;
+  --uii-accent: #9c6140;
   --uii-bg: linear-gradient(135deg, rgba(255,255,255,.72), rgba(246,237,220,.95));
   --uii-bg-strong: linear-gradient(135deg, rgba(255,255,255,.9), rgba(244,233,211,.98));
   --uii-border: rgba(164,146,123,.18);
@@ -148,7 +148,7 @@ html[data-ict-page=home] #app .ict-center-icon.uii-ready{font-size:0!important;l
 html[data-ict-page=home] #app .ict-center-icon.uii-ready .uii-svg{width:1.04rem;height:1.04rem;}
 html[data-ict-page=home] #app .uii-headingmark{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.2em;margin-inline-end:8px;color:var(--uii-accent);width:25px;height:25px;border-radius:8px;border:1px solid var(--uii-border);background:var(--uii-bg);}
 html[data-ict-page=home] #app .uii-headingmark .uii-svg{width:16px;height:16px;}
-html[data-theme=light] #app .uii-headingmark{color:#167466;}
+html[data-theme=light] #app .uii-headingmark{color:#905a3b;}
 
 /* Main theme switch always visible in the top bar on phones. */
 .header .header-actions{display:flex;align-items:center;gap:7px;min-width:0;}
@@ -188,8 +188,8 @@ html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:hover{backgro
 
 /* 6.8.17 - premium glass theme toggle across desktop and mobile */
 :root[data-theme="dark"]{
-  --uii-toggle-surface: linear-gradient(135deg, rgba(29,53,55,.78), rgba(73,112,103,.36));
-  --uii-toggle-border: rgba(176,232,205,.22);
+  --uii-toggle-surface: linear-gradient(135deg, rgba(60,46,38,.78), rgba(121,101,89,.36));
+  --uii-toggle-border: rgba(234,217,206,.22);
   --uii-toggle-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 10px 28px rgba(0,0,0,.24);
   --uii-toggle-highlight: rgba(255,255,255,.08);
 }
@@ -314,8 +314,8 @@ html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:before{
 
 
 /* 6.8.18: show a real, accessible icon + actual theme name on every viewport. */
-:root[data-theme="dark"]{--uii-switch-text:#e8f6ef;--uii-switch-focus:#9ce4bd}
-:root[data-theme="light"]{--uii-switch-text:#204b46;--uii-switch-focus:#287b6b}
+:root[data-theme="dark"]{--uii-switch-text:#f7f2ef;--uii-switch-focus:#e6d1c4}
+:root[data-theme="light"]{--uii-switch-text:#583f30;--uii-switch-focus:#956345}
 .header #theme.theme-btn{
   width:auto!important;min-width:108px!important;max-width:100%!important;
   height:44px!important;min-height:44px!important;
@@ -428,11 +428,11 @@ html[data-theme="light"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-c
 
 /* 6.8.19 — glass brand badge for logo + title + subtitle */
 :root[data-theme="dark"]{
-  --uii-brand-surface: linear-gradient(135deg, rgba(18,30,28,.80), rgba(36,64,58,.56));
-  --uii-brand-border: rgba(176,232,205,.24);
+  --uii-brand-surface: linear-gradient(135deg, rgba(33,26,23,.80), rgba(71,56,47,.56));
+  --uii-brand-border: rgba(234,217,206,.24);
   --uii-brand-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 16px 30px rgba(0,0,0,.18);
   --uii-brand-title: #f3faf7;
-  --uii-brand-sub: rgba(217,240,232,.84);
+  --uii-brand-sub: rgba(241,233,229,.84);
   --uii-brand-badge: rgba(255,255,255,.06);
 }
 :root[data-theme="light"]{
@@ -497,7 +497,7 @@ body > .topbar > .brand::after{
 .ws-brand:hover,
 body > .topbar > .brand:hover{
   transform:translateY(-1px);
-  box-shadow:var(--uii-brand-shadow), 0 0 0 1px rgba(255,255,255,.06) inset, 0 0 24px rgba(127,197,173,.12);
+  box-shadow:var(--uii-brand-shadow), 0 0 0 1px rgba(255,255,255,.06) inset, 0 0 24px rgba(203,179,164,.12);
 }
 .header .brand:hover::after,
 .topbar .brand:hover::after,
@@ -598,14 +598,14 @@ body > .topbar > .brand small{display:block;margin-top:2px;}
    Important: override the older mobile flex:1 which stretched the badge.
    Keep the existing logo image/wording intact. */
 :root[data-theme="dark"]{
-  --ict-brand-rim-a:rgba(207,255,233,.58);
-  --ict-brand-rim-b:rgba(113,218,179,.58);
-  --ict-brand-rim-soft:rgba(162,223,202,.23);
-  --ict-brand-gleam:rgba(236,255,248,.44);
+  --ict-brand-rim-a:rgba(249,243,240,.58);
+  --ict-brand-rim-b:rgba(223,193,176,.58);
+  --ict-brand-rim-soft:rgba(226,207,195,.23);
+  --ict-brand-gleam:rgba(252,250,249,.44);
 }
 :root[data-theme="light"]{
   --ict-brand-rim-a:rgba(255,255,255,.94);
-  --ict-brand-rim-b:rgba(40,142,124,.42);
+  --ict-brand-rim-b:rgba(176,112,75,.42);
   --ict-brand-rim-soft:rgba(177,156,122,.28);
   --ict-brand-gleam:rgba(255,255,255,.94);
 }
@@ -988,15 +988,15 @@ html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
 
 /* ICT 6.8.25 — quieter, balanced luxury header. No change to trading/navigation logic. */
 :root[data-theme="dark"]{
-  --ict-head-glass:linear-gradient(110deg,rgba(15,27,33,.94),rgba(24,42,44,.89));
-  --ict-head-rim:rgba(161,218,198,.18);
-  --ict-head-halo:rgba(127,209,179,.10);
-  --ict-nav-glass:linear-gradient(145deg,rgba(71,113,107,.085),rgba(32,61,62,.15));
+  --ict-head-glass:linear-gradient(110deg,rgba(15,27,33,.94),rgba(47,37,31,.89));
+  --ict-head-rim:rgba(222,203,191,.18);
+  --ict-head-halo:rgba(214,188,173,.10);
+  --ict-nav-glass:linear-gradient(145deg,rgba(123,101,88,.085),rgba(69,53,43,.15));
 }
 :root[data-theme="light"]{
   --ict-head-glass:linear-gradient(110deg,rgba(249,242,230,.95),rgba(255,251,244,.92));
   --ict-head-rim:rgba(141,121,97,.20);
-  --ict-head-halo:rgba(48,122,104,.065);
+  --ict-head-halo:rgba(144,100,75,.065);
   --ict-nav-glass:linear-gradient(145deg,rgba(255,255,255,.68),rgba(230,215,189,.31));
 }
 html[data-ict-page="home"] .header{
