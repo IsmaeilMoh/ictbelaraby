@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-content-width';
+const CACHE='ict-shell-2026-12-03-movers-fit';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-content-width.css?v=1",
@@ -47,7 +47,7 @@ const CORE=[
  "./editorial-forecasts.js?v=6.8.47",
  "./home-glass-cards-6919.css?v=7.0.51-shared-design",
  "./home-polish.css?v=6.7.0",
- "./home-overview.css?v=2",
+ "./home-overview.css?v=3",
  "./home-tools-compact.css?v=6.8.67",
  "./icon-192.png",
  "./icon-192.png?v=6.8.78",
