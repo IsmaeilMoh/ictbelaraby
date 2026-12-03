@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-03T08:59:06.100654Z",
+  "checkedAt": "2026-12-03T11:42:21.180587Z",
   "thisWeek": {
     "ok": true,
-    "count": 104,
+    "count": 103,
     "coverage": "full"
   },
   "nextWeek": {

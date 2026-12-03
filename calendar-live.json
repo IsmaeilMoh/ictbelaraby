@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:59:06.380370Z",
+  "updatedAt": "2026-12-03T11:42:21.243581Z",
   "weekStart": "2026-11-30",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -833,16 +833,6 @@
       "impact": "Low",
       "forecast": "1.5%",
       "previous": "2.5%",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-03T10:18:00+00:00-EUR-French 10-y Bond Auction",
-      "title": "French 10-y Bond Auction",
-      "date": "2026-12-03T10:18:00Z",
-      "country": "EUR",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "—",
       "actual": "—"
     },
     {
