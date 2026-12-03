@@ -488,9 +488,9 @@ function addBatchQuoteButton(actions,row){
 function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
  const status=phases[o.research?.phase]||'رصد بحثي';
  const c=block([o.symbol,o.frame+' د',o.side,status].join(' · '),parent);
- c.classList.add('dc-wide');
+ c.classList.add('dc-wide','dc-result-card');
  const source=[origin,types[o.marketType],o.source].filter(Boolean).join(' · ');
- node('p',source,c);
+ node('p',source,c,'dc-result-source');
  const match=o.modelMatches?.find(item=>item.type!=='composite')||o.modelMatches?.[0];
  const model=match?.label||modelLabels[o.modelType];
  if(model||o.waiting?.[0]){
@@ -502,7 +502,8 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
  const tradingView=traditional.tradingViewLink(o.market,o.symbol,o.frame);
  if(tradingView){
   const label=tradingView.ticker?'فتح الشارت على TradingView · '+tradingView.ticker:'صفحة الرمز على TradingView · '+o.symbol;
-  const row=node('p','',c),link=node('a',label,row);
+  const row=node('p','',c,'dc-result-chart'),link=node('a',label,row);
+  link.dataset.ictIcon='markets';
   link.href=tradingView.url;
   link.target='_blank';
   link.rel='noopener noreferrer';
@@ -556,15 +557,15 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
  const list=document.createElement('ul');
  c.append(list);
  for(const text of [...(o.blocks||[]),...(o.waiting||[])])node('li',text,list);
- const actions=node('div','',c,'dc-actions');
+ const footer=node('footer','',c,'dc-result-footer');
+ const actions=node('div','',footer,'dc-result-controls');
+ actions.setAttribute('role','group');
+ actions.setAttribute('aria-label','إجراءات الفرصة');
  if(quoteRow&&batchQuote)addBatchQuoteButton(actions,quoteRow);
- const [lessonId,researchId]=modelResources(o);
- node('a','شرح النموذج أو مفهومه',actions).href='./?lesson='+encodeURIComponent(lessonId)+'#academy';
- node('a','أمثلة واختبارات تاريخية',actions).href='research.html#'+researchId;
  if(outcomeEngine?.levelsValid(o)&&Number.isSafeInteger(o.detectedAt)&&o.id&&
     (o.market==='crypto'&&o.marketType==='PERPETUAL'||Object.hasOwn(traditional.MARKETS,o.market))){
   const pin=node('button','حفظ في سجل الفرص',actions,'secondary');
-  pin.type='button';
+  pin.type='button';pin.dataset.ictIcon='bookmark';
   const id=JSON.stringify([o.market,o.symbol,o.frame,o.id]);
   if(savedPlans().some(plan=>plan.id===id))pin.textContent='عرض في سجل الفرص';
   pin.addEventListener('click',()=>{
@@ -578,7 +579,16 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
   });
  }
  const save=node('button','حفظ البطاقة كصورة',actions,'secondary');save.type='button';save.dataset.ictIcon='install';
- const feedback=node('p','',actions,'dc-muted');feedback.setAttribute('role','status');
+ const resources=node('nav','',footer,'dc-result-resources');
+ resources.setAttribute('aria-label','مراجع النموذج');
+ const [lessonId,researchId]=modelResources(o);
+ const lesson=node('a','شرح النموذج أو مفهومه',resources);
+ lesson.href='./?lesson='+encodeURIComponent(lessonId)+'#academy';
+ lesson.dataset.ictIcon='ict';
+ const research=node('a','أمثلة واختبارات تاريخية',resources);
+ research.href='research.html#'+researchId;
+ research.dataset.ictIcon='research';
+ const feedback=node('p','',footer,'dc-result-feedback dc-muted');feedback.setAttribute('role','status');
  save.addEventListener('click',async()=>{
   save.disabled=true;feedback.textContent='';
   try{

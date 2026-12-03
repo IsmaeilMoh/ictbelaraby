@@ -32,6 +32,7 @@
     'trend-down':'<path d="m4 7 6 6 4-3 6 7M15 17h5v-5"/>',
     clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
     refresh:'<path d="M20 10a8 8 0 0 0-13.5-4.6L4 8m0-4v4h4M4 14a8 8 0 0 0 13.5 4.6L20 16m0 4v-4h-4"/>',
+    bookmark:'<path d="M6 5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20l-6-4-6 4z"/>',
     install:'<path d="M12 4v10"/><path d="m8.5 10.5 3.5 3.5 3.5-3.5"/><path d="M5 18.5h14"/>'
   };
   function makeIcon(name, cls='uii-svg'){
