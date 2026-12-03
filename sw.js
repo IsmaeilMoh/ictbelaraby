@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-home-overview';
+const CACHE='ict-shell-2026-12-03-home-alignment';
 const PREFIX='ict-shell-';
 const CORE=[
  "./site-unity.js?v=7.0.71-tools-nav",
@@ -11,7 +11,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=7.0.81-home-overview",
+ "./app.js?v=7.0.82-home-alignment",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -38,8 +38,7 @@ const CORE=[
  "./bottom-bars-order.css?v=7.0.75-shared-tape",
  "./daily-readiness-6885.css?v=6.8.85",
  "./decision-center.html",
- "./design-consistency.css?v=7.0.75-shared-tape",
- "./design-consistency.js?v=6.8.6",
+ "./design-consistency.css?v=7.0.82-home-alignment",
  "./economic-calendar-bridge.js?v=7.0.63-coverage",
  "./economic-impact-engine.js?v=6.8.54",
  "./economic-news-priority.css?v=6.8.51",
@@ -47,7 +46,7 @@ const CORE=[
  "./editorial-forecasts.js?v=6.8.47",
  "./home-glass-cards-6919.css?v=7.0.51-shared-design",
  "./home-polish.css?v=6.7.0",
- "./home-overview.css?v=1",
+ "./home-overview.css?v=2",
  "./home-tools-compact.css?v=6.8.67",
  "./icon-192.png",
  "./icon-192.png?v=6.8.78",

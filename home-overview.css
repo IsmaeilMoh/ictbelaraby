@@ -1,11 +1,18 @@
 /* The homepage keeps its colour tokens and news artwork while prioritising daily actions. */
 #app .home-overview {
- align-items:start;
- grid-template-columns:minmax(0, 1.65fr) minmax(0, 1fr);
+ align-items:stretch;
+ grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr);
  background:none!important;
+}
+#app .home-market-rail {
+ display:grid;
+ align-content:start;
+ gap:12px;
+ min-width:0;
 }
 #app .home-brief {
  display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:12px;
  min-width:0;
 }
@@ -85,7 +92,6 @@
 #app .home-brief-details p {margin:0;color:var(--ict-muted);font-size:.8rem}
 
 #app .home-tools-browser,
-#app .home-movers,
 #app .home-reading {margin-block:clamp(18px, 3vw, 35px)}
 #app .home-tools-title,
 #app .home-movers-title {
@@ -115,7 +121,19 @@
 }
 #app #home-tools-grid .tool-glyph {margin:0 0 3px}
 #app #home-tools-grid .tool-card span:not(.tool-glyph) {color:var(--ict-muted);font-size:.88rem}
-#app .home-movers .pulse-market {border:1px solid var(--ict-border);border-radius:16px}
+#app .home-movers {
+ border-radius:16px;
+}
+#app .home-movers .pulse-market {
+ border:1px solid var(--ict-border);
+ border-radius:16px;
+}
+#app .home-movers-title {
+ margin-bottom:6px;
+ gap:4px 8px;
+}
+#app .home-movers-title h2 {font-size:.95rem}
+#app .home-movers-title a {font-size:.75rem}
 #app .home-movers .pulse-movers-board {max-width:none}
 #app .home-reading-grid {
  display:grid;
@@ -142,11 +160,36 @@
 
 @media(max-width:900px) {
  #app .home-overview {grid-template-columns:minmax(0,1fr)}
- #app .home-brief {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px) {
  #app #home-tools-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 }
 @media(max-width:520px) {
  #app .home-brief,#app .home-reading-grid {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Preserve the two rankings at laptop widths while giving narrow rows room to wrap. */
+@media (min-width: 901px) {
+ #app .home-market-rail #market-pulse .pulse-movers-layout {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+ }
+ #app .home-market-rail #market-pulse .pulse-mover-row {
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:4px;
+  min-height:38px;
+ }
+ #app .home-market-rail #market-pulse .pulse-mover-quote {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+ }
+ #app .home-brief-card {padding:12px 14px;gap:6px}
+ #app .home-brief-actions :is(a,summary) {min-height:29px}
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+ #app .home-market-rail #market-pulse .pulse-mover-main > :is(.mover-currency-pair,.mover-icon) {
+  display:none;
+ }
+ #app .home-market-rail #market-pulse .pulse-mover-copy b {font-size:.72rem}
 }
