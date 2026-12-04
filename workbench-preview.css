@@ -607,57 +607,72 @@ html.ict-chime-preview[data-theme] #ict-decision-8a .dc-result-footer {
  padding-block-start:14px;
  border-block-start:1px solid var(--neo-edge);
 }
-html.ict-chime-preview[data-theme] #ict-decision-8a :is(.dc-result-controls,.dc-result-resources) {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));
- gap:8px;
-}
-html.ict-chime-preview[data-theme] body #ict-decision-8a .dc-result-card :is(.dc-result-footer,.dc-result-chart) :is(button,a) {
- display:flex;
- align-items:center;
- justify-content:flex-start;
- gap:8px;
- min-width:0;
- min-height:46px;
- padding:8px 10px;
- margin:0;
- text-align:start;
- text-decoration:none!important;
- line-height:1.45;
- color:var(--preview-ink)!important;
- border:1px solid var(--neo-edge)!important;
- border-radius:13px!important;
- background:var(--neo-face)!important;
- box-shadow:var(--neo-raised-small);
-}
-html.ict-chime-preview[data-theme] body #ict-decision-8a .dc-result-card :is(.dc-result-resources,.dc-result-chart) a {
- color:var(--preview-accent-ink)!important;
- background:var(--neo-well)!important;
- box-shadow:var(--neo-pressed);
-}
-html.ict-chime-preview[data-theme] #ict-decision-8a .dc-result-card :is(.dc-result-footer,.dc-result-chart) .uii-actionmark {
- display:grid;
- place-items:center;
- width:28px;
- height:28px;
- flex:0 0 28px;
- color:var(--preview-accent-ink)!important;
- background:var(--preview-tint)!important;
- border:0;
- border-radius:8px;
- box-shadow:none;
-}
 html.ict-chime-preview[data-theme] #ict-decision-8a .dc-result-feedback {
  margin:0;
 }
 html.ict-chime-preview #ict-decision-8a .dc-result-feedback:empty {display:none}
-@media (max-width:640px) {
- html.ict-chime-preview[data-theme] #ict-decision-8a :is(.dc-result-controls,.dc-result-resources) {
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
- html.ict-chime-preview[data-theme] #ict-decision-8a .dc-result-controls > :last-child:nth-child(odd) {
-  grid-column:1 / -1;
- }
+/* Pair action controls without reordering them. A lone last control spans both cells. */
+html.ict-chime-preview[data-theme] body main .uii-action-grid {
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+ gap:10px;
+}
+html.ict-chime-preview[data-theme] body main .uii-action-grid > :nth-child(odd of .uii-control:not([hidden])):nth-last-child(1 of .uii-control:not([hidden])) {
+ grid-column:1 / -1;
+}
+html.ict-chime-preview[data-theme] body main .uii-control {
+ display:flex!important;
+ align-items:center;
+ justify-content:flex-start;
+ min-inline-size:0;
+ min-block-size:44px;
+ gap:8px;
+ padding:8px 10px;
+ margin:0;
+ font-family:inherit;
+ font-size:.875rem!important;
+ font-weight:700!important;
+ line-height:1.45;
+ text-align:start;
+ text-decoration:none!important;
+ overflow-wrap:anywhere;
+ border:1px solid var(--preview-line)!important;
+ border-radius:12px!important;
+ background:var(--preview-tint)!important;
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] body main .uii-control[hidden] {
+ display:none!important;
+}
+html.ict-chime-preview[data-theme] body main .uii-control:is([aria-pressed="true"],.primary,.primary-btn),
+html.ict-chime-preview[data-theme] body #ict-decision-8a .uii-control#dc-run {
+ background:var(--preview-action)!important;
+ color:var(--preview-on-action)!important;
+}
+html.ict-chime-preview[data-theme] body main .uii-control :is(.uii-actionmark,.uii-svg,svg) {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ flex:0 0 18px;
+ inline-size:18px!important;
+ block-size:18px!important;
+ color:inherit!important;
+}
+html.ict-chime-preview[data-theme] body main .uii-control:focus-visible {
+ outline:2px solid var(--preview-accent-ink);
+ outline-offset:2px;
+}
+
+/* Keep comparable search fields in pairs on the standalone tool pages. */
+html.ict-chime-preview[data-theme] body main :is(.case-fields,.field-grid,.r14-replay-fields,.vc-fields,.ws-fields):has(> label) {
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+html.ict-chime-preview[data-theme] body main :is(.case-fields,.field-grid,.r14-replay-fields,.vc-fields,.ws-fields) > label:nth-child(odd of label:not([hidden])):nth-last-child(1 of label:not([hidden])) {
+ grid-column:1 / -1;
+}
+html.ict-chime-preview[data-theme] body main :is(.case-fields,.field-grid,.r14-replay-fields,.vc-fields,.ws-fields) > label {
+ min-inline-size:0;
 }
 
 /* Fill the web content up to the mobile system inset with the current canvas. */
@@ -683,16 +698,6 @@ html.ict-chime-preview #ict-playbooks-4a .pb-layout {
 html.ict-chime-preview[data-theme] body #ict-decision-8a .preview-scan-form input::placeholder {
  color:var(--preview-muted);
 }
-html.ict-chime-preview[data-theme] body #ict-decision-8a .preview-scan-form #dc-run {
- background:var(--preview-action)!important;
- color:var(--preview-on-action)!important;
- inline-size:fit-content;
- max-inline-size:100%;
-}
-html.ict-chime-preview[data-theme] body #ict-decision-8a .preview-scan-links a {
- color:var(--preview-ink)!important;
-}
-
 /* Keep the shared line icons light, with larger click targets on their host controls. */
 html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-iconbox,
 html.ict-chime-preview[data-theme] main :is(.uii-actionmark,.tools-card-icon,.tools-phase-mark,.uii-tabbox) {
