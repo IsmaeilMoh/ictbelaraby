@@ -184,7 +184,7 @@ html.ict-chime-preview[data-theme="light"] .editorial-brand-mark::before {
  width:78%;
  height:78%;
 }
-html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand > span.editorial-brand-name {
+html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand .editorial-brand-name {
  display:block!important;
  color:var(--preview-ink)!important;
  font-size:clamp(.95rem,1.4vw,1.22rem);
@@ -287,9 +287,18 @@ html.ict-chime-preview #app .editorial-home-heading {
  position:absolute;
  inset:0;
  background:
-  radial-gradient(ellipse at 9% 45%,color-mix(in srgb,var(--palette-metal) 31%,transparent),transparent 56%),
-  repeating-radial-gradient(ellipse at 8% 78%,transparent 0 27px,color-mix(in srgb,var(--palette-copper) 19%,transparent) 28px 29px,transparent 30px 50px);
- mask-image:linear-gradient(to right,#000,transparent 73%);
+  linear-gradient(to left,var(--preview-surface) 26%,color-mix(in srgb,var(--preview-surface) 76%,transparent) 50%,transparent 100%),
+  url("assets/trading-desk-banner.webp") left center / cover no-repeat;
+}
+html.ict-chime-preview[data-theme="light"] .editorial-home-heading::after {
+ opacity:.28;
+}
+@media (max-width:640px) {
+ .editorial-home-heading::after {
+  background:
+   linear-gradient(to left,color-mix(in srgb,var(--preview-surface) 95%,transparent),color-mix(in srgb,var(--preview-surface) 65%,transparent)),
+   url("assets/trading-desk-banner.webp") 25% center / cover no-repeat;
+ }
 }
 .editorial-banner-copy {max-inline-size:45rem}
 html.ict-chime-preview[data-theme] #app .editorial-home-heading h1 em {
@@ -718,4 +727,16 @@ html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) :is(.acti
 html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-svg svg {
  width:20px!important;
  height:20px!important;
+}
+
+html.ict-chime-preview .editorial-brand-copy {
+ display:grid;
+ gap:2px;
+ line-height:1.15;
+}
+html.ict-chime-preview .editorial-brand-subtitle {
+ font-size:10px;
+ font-weight:700;
+ color:var(--preview-muted);
+ white-space:nowrap;
 }

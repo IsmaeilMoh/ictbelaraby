@@ -25,7 +25,7 @@ const draftBase=()=>({instanceId:makeId(),selected:'',asset:'',direction:'buy',e
 let records=[],draft=draftBase();
 try{const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved)){const sample={...draft,...saved};if(Array.isArray(sample.checks)&&sample.checks.length===requiredChecks.length){draft=sample;draft.checks=sample.checks.map(x=>x===true);const sc=sample.scenario&&typeof sample.scenario==='object'&&!Array.isArray(sample.scenario)?sample.scenario:{};draft.scenario=cleanScenario();for(const k of scenarioFields){if(['unchecked','confirmed','missing','not_applicable'].includes(sc[k]))draft.scenario[k]=sc[k]};draft.scenario.invalidates=String(sc.invalidates||'').slice(0,260)} }}catch{}
 function save(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));return true}catch(e){message('تعذر حفظ مسودة الصفقة على هذا الجهاز. تأكد من السماح بالتخزين المحلي.',true);return false}}
-function message(t,error=false){$('page-status').textContent=t;$('page-status').style.borderColor=error?'#a46355':'var(--preview-line, #B57F69)'}
+function message(t,error=false){$('page-status').textContent=t;$('page-status').style.borderColor=error?'#a46355':'var(--preview-line, #606373)'}
 function fmt(n,d=2){return Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(n):'—'}
 function renderScenario(){
  const sc=draft.scenario&&typeof draft.scenario==='object'?draft.scenario:cleanScenario();

@@ -18,8 +18,8 @@ html.ict-chime-preview {
  --preview-accent-ink:#454923;
  --preview-action:var(--palette-rose);
  --preview-on-action:var(--palette-black);
- --preview-raised:7px 9px 22px #80584623,-5px -5px 15px #fff8efc4;
- --preview-inset:inset 2px 3px 6px #8058461f,inset -2px -2px 5px #fff8efb0;
+ --preview-raised:7px 9px 22px #60637323,-5px -5px 15px #ffffffc4;
+ --preview-inset:inset 2px 3px 6px #6063731f,inset -2px -2px 5px #ffffffb0;
  background:var(--preview-canvas)!important;
 }
 html.ict-chime-preview[data-theme="dark"] {
@@ -32,8 +32,8 @@ html.ict-chime-preview[data-theme="dark"] {
  --preview-line:color-mix(in srgb,var(--palette-metal) 56%,var(--palette-charcoal));
  --preview-accent-ink:var(--palette-rose);
  --preview-tint:color-mix(in srgb,var(--palette-graphite) 45%,var(--palette-charcoal));
- --preview-raised:7px 9px 20px #08090ba0,-4px -4px 14px #5e626328;
- --preview-inset:inset 2px 3px 7px #08090b80,inset -2px -2px 6px #5e626329;
+ --preview-raised:7px 9px 20px #08090ba0,-4px -4px 14px #60637328;
+ --preview-inset:inset 2px 3px 7px #08090b80,inset -2px -2px 6px #60637329;
 }
 /* Resolve the shared shell aliases and gradients at the same level as their palette. */
 html.ict-chime-preview[data-theme] {
@@ -45,6 +45,8 @@ html.ict-chime-preview[data-theme] {
  --ict-border:var(--preview-line);
  --ict-text:var(--preview-ink);
  --ict-muted:var(--preview-muted);
+ --ict-accent:var(--preview-accent-ink);
+ --ict-accent-contrast:var(--preview-surface);
  --ict-highlight:var(--preview-accent-ink);
  --ict-green:var(--preview-accent-ink);
  --accent:var(--preview-accent-ink);
