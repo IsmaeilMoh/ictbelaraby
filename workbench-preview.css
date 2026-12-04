@@ -670,3 +670,10 @@ html.ict-chime-preview #ict-decision-8a .dc-result-feedback:empty {display:none}
   grid-column:1 / -1;
  }
 }
+
+/* Fill the web content up to the mobile system inset with the current canvas. */
+@media (max-width:760px) {
+ html.ict-chime-preview[data-theme] body .ict-bottom-stack {
+  background:var(--preview-canvas)!important;
+ }
+}

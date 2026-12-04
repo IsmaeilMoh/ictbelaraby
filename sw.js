@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-03-shared-header';
+const CACHE='ict-shell-2026-12-03-system-bars';
 const PREFIX='ict-shell-';
 const CORE=[
  "./chime-neumorphism-preview.css",
@@ -159,7 +159,7 @@ const CORE=[
  "./light-contrast.css?v=6.8.11",
  "./logo-original.jpeg",
  "./logo-transparent.png",
- "./manifest.json?v=6.9.19.9",
+ "./manifest.json?v=editorial-system-bars",
  "./market-icons/aud.svg",
  "./market-icons/btc.svg",
  "./market-icons/cad.svg",
@@ -254,10 +254,11 @@ self.addEventListener('fetch',event=>{
   event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>new Response('{}',{status:503,headers:{'Content-Type':'application/json'}})));
   return;
  }
+ const isManifest=name==='manifest.json';
  const isJson=name.endsWith('.json');
  const isShell=/\.(?:html|css|js)$/.test(name)||request.mode==='navigate';
  // Market, news, calendar, and all JSON feeds remain network-first.
- const cacheKey=isJson?new Request(new URL(url.pathname,scope.origin).href):request;
+ const cacheKey=isJson&&!isManifest?new Request(new URL(url.pathname,scope.origin).href):request;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   if(isShell){
@@ -271,7 +272,7 @@ self.addEventListener('fetch',event=>{
    }
   }
   try{
-   const response=await fetch(request,{cache:isShell?'no-cache':'default'});
+   const response=await fetch(request,{cache:isShell||isManifest?'no-cache':'default'});
    if(response.ok&&response.type==='basic')event.waitUntil(cache.put(cacheKey,response.clone()));
    return response;
   }catch(error){
