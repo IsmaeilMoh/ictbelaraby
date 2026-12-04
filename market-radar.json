@@ -1,42 +1,8 @@
 {
-  "updatedAt": "2026-12-04T09:42:32.757180Z",
+  "updatedAt": "2026-12-04T10:41:50.251526Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
-  "items": [
-    {
-      "symbol": "EURUSD",
-      "label": "يورو / دولار",
-      "category": "forex",
-      "proxy": false,
-      "quotedAt": "2026-12-04T09:41:30Z",
-      "price": 1.08049703,
-      "5": -0.04322,
-      "15": -0.0108,
-      "60": -0.07564
-    },
-    {
-      "symbol": "AUDUSD",
-      "label": "أسترالي / دولار",
-      "category": "forex",
-      "proxy": false,
-      "quotedAt": "2026-12-04T09:41:30Z",
-      "price": 0.65603882,
-      "5": -0.05249,
-      "15": -0.15745,
-      "60": -0.39362
-    },
-    {
-      "symbol": "NZDUSD",
-      "label": "نيوزيلندي / دولار",
-      "category": "forex",
-      "proxy": false,
-      "quotedAt": "2026-12-04T09:41:30Z",
-      "price": 0.53648072,
-      "5": -0.02681,
-      "15": -0.04827,
-      "60": -0.30042
-    }
-  ]
+  "items": []
 }
