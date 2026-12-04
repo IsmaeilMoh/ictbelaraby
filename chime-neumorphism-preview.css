@@ -173,12 +173,11 @@ html.ict-chime-preview[data-theme="light"] #app .hero-news-slider:not(:has(.hero
  display:inline-flex;align-items:center;min-height:42px;padding:4px 14px;
  color:var(--preview-accent-ink)!important;font-weight:800;
 }
-.ict-chime-preview .preview-scan-workbench {display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.ict-chime-preview .preview-scan-workbench {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
 .ict-chime-preview .preview-scan-workbench > .dc-panel {margin-block-start:0;min-width:0}
-.ict-chime-preview .preview-scan-workbench .dc-form {grid-template-columns:repeat(2,minmax(0,1fr))}
 .ict-chime-preview #scan-workbench,.ict-chime-preview #saved-opportunities {scroll-margin-top:100px}
 @media(max-width:820px) {
- .ict-chime-preview .preview-scan-workbench,.ict-chime-preview .preview-editorial {grid-template-columns:1fr}
+ .ict-chime-preview .preview-editorial {grid-template-columns:1fr}
 }
 @media(max-width:560px) {
  .ict-chime-preview #app .preview-timing {margin-bottom:22px}
@@ -441,7 +440,6 @@ html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(.panel,.c
 }
 html.ict-chime-preview[data-theme] main .tools-cards {
  display:grid!important;
- grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
  gap:12px!important;
 }
 html.ict-chime-preview[data-theme] main .tools-card {
