@@ -4,7 +4,7 @@ html.ict-chime-preview {
  --workbench-gutter:18px;
  --workbench-layout-width:min(var(--workbench-width),calc(100% - max(var(--workbench-gutter),env(safe-area-inset-left,0px)) - max(var(--workbench-gutter),env(safe-area-inset-right,0px))));
  --workbench-header-height:62px;
- --workbench-brand-size:46px;
+ --workbench-brand-size:52px;
  --workbench-theme-height:38px;
  --workbench-theme-icon-height:22px;
  --workbench-gap:clamp(14px,2vw,26px);
@@ -109,7 +109,7 @@ html.ict-chime-preview body main.ict-page-content {
 @media (max-width:860px) {
  html.ict-chime-preview {
   --workbench-header-height:55px;
-  --workbench-brand-size:42px;
+  --workbench-brand-size:48px;
   --workbench-theme-height:36px;
   --workbench-theme-icon-height:20px;
  }
@@ -185,7 +185,7 @@ html.ict-chime-preview[data-theme="light"] .editorial-brand-mark::before {
 html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand .editorial-brand-name {
  display:block!important;
  color:var(--preview-ink)!important;
- font-size:clamp(.95rem,1.4vw,1.22rem);
+ font-size:clamp(.875rem,1.15vw,1.05rem);
  font-weight:800;
  line-height:1.25!important;
  white-space:nowrap;
@@ -252,7 +252,7 @@ html.ict-chime-preview #app .editorial-home-heading {
  inset:0;
  background:
   linear-gradient(to left,var(--preview-surface) 26%,color-mix(in srgb,var(--preview-surface) 76%,transparent) 50%,transparent 100%),
-  url("assets/trading-desk-banner.webp") left center / cover no-repeat;
+  url("assets/trading-floor-banner.webp") left center / cover no-repeat;
 }
 html.ict-chime-preview[data-theme="light"] .editorial-home-heading::after {
  opacity:.28;
@@ -261,7 +261,7 @@ html.ict-chime-preview[data-theme="light"] .editorial-home-heading::after {
  .editorial-home-heading::after {
   background:
    linear-gradient(to left,color-mix(in srgb,var(--preview-surface) 95%,transparent),color-mix(in srgb,var(--preview-surface) 65%,transparent)),
-   url("assets/trading-desk-banner.webp") 25% center / cover no-repeat;
+   url("assets/trading-floor-banner.webp") 12% center / cover no-repeat;
  }
 }
 .editorial-banner-copy {max-inline-size:45rem}
@@ -717,12 +717,16 @@ html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-svg 
 }
 
 html.ict-chime-preview .editorial-brand-copy {
- display:grid;
- gap:2px;
- line-height:1.15;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ box-sizing:border-box;
+ block-size:var(--workbench-brand-size);
+ padding-block:6px;
+ line-height:1.2;
 }
 html.ict-chime-preview .editorial-brand-subtitle {
- font-size:10px;
+ font-size:.59375rem;
  font-weight:700;
  color:var(--preview-muted);
  white-space:nowrap;
