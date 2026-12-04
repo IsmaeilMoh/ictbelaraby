@@ -1,10 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-04-shared-actions';
+const CACHE='ict-shell-2026-12-04-action-layout-v2';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-desk-banner.webp",
- "./chime-neumorphism-preview.css",
- "./workbench-preview.css",
+ "./chime-neumorphism-preview.css?v=action-layout-v2",
+ "./workbench-preview.css?v=action-layout-v2",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
@@ -83,7 +83,7 @@ const CORE=[
  "./ict-context-console-703a.js",
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
- "./ict-decision-center-708a.css?v=7.0.83-content-width",
+ "./ict-decision-center-708a.css?v=action-layout-v2",
  "./ict-decision-console-708a.js?v=7.0.80-market-evidence",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=7.0.80-market-evidence",
@@ -222,7 +222,7 @@ const CORE=[
  "./ui-icons.css?v=6.8.22",
  "./ui-icons.css?v=6.8.27",
  "./ui-icons.css?v=6.8.30",
- "./ui-icons.js?v=7.0.58-navigation",
+ "./ui-icons.js?v=action-layout-v2",
  "./unified-theme.css?v=7.0.53-audit",
  "./unified-theme.js?v=6.8.31",
  "./value-engine-6918.css?v=6.9.18",
@@ -262,10 +262,10 @@ self.addEventListener('fetch',event=>{
  const cacheKey=isJson&&!isManifest?new Request(new URL(url.pathname,scope.origin).href):request;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
-  if(isShell){
+  if(isShell&&request.mode!=='navigate'&&!name.endsWith('.html')){
    const saved=await cache.match(cacheKey);
    if(saved){
-    // Don't delay navigation on slow links; refresh the cache without blocking the visitor.
+    // Revalidate cached assets in the background. HTML uses the current asset URLs from the network.
     event.waitUntil(fetch(request,{cache:'no-cache'}).then(response=>{
       if(response.ok&&response.type==='basic')return cache.put(cacheKey,response.clone());
     }).catch(()=>{}));
