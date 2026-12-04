@@ -30,6 +30,7 @@
     'back':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
     'theme':'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    'close':'<path d="m18 6-12 12"/><path d="m6 6 12 12"/>',
     'clock':'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/>',
     'refresh':'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     'bookmark':'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
@@ -167,9 +168,40 @@
     if(h.includes('#calculators'))return 'guardian';
     return 'dashboard';
   };
+  const actionGroups=[
+    '.dc-actions','.dc-nav','.dc-result-controls','.dc-result-resources','.dc-result-chart','.preview-scan-links',
+    '.asset-actions','.tools-actions','.hero-actions','.home-brief-actions','.r14-quick-actions','.workflow-link-trail',
+    '.actions','.buttons','.ws-actions','.vault19-actions','.ict7a-actions','.case-actions','.pb-actions',
+    '.vc-buttons','.readiness-actions','.p7-actions','.w7-actions','.ict-3c-buttons',
+    '.ict-2e-actions','.ict-usd-actions','.ict-df-actions'
+  ].join(',');
+  const actionSelector=':is(button,a[href])';
+  function actionIcon(element){
+    const label=element.textContent.trim();
+    if(/حفظ|إضافة/.test(label))return 'bookmark';
+    if(/تصدير|تنزيل/.test(label))return 'install';
+    if(/مسح|حذف|إيقاف/.test(label))return 'close';
+    if(/تحديث|استعادة|إعادة/.test(label))return 'refresh';
+    if(/فحص|بحث|اختبر/.test(label))return 'scan-search';
+    return element.matches('a')?hrefIcon(element.getAttribute('href')):'checklist';
+  }
+  function hydrateActions(app){
+    app.querySelectorAll(actionGroups).forEach(group=>{
+      const controls=[...group.children].filter(child=>child.matches(actionSelector));
+      group.classList.toggle('uii-action-grid',controls.length>0&&controls.length===group.children.length);
+      controls.forEach(control=>{
+        control.classList.add('uii-control');
+        if(!control.querySelector('svg')){
+          cleanLabel(control);
+          prependOnce(control,'uii-actionmark',boxed(control.dataset.ictIcon||actionIcon(control),'uii-actionmark'));
+        }
+      });
+    });
+  }
   const app=document.getElementById('app')||document.querySelector('html[data-ict-unified] main');
   function hydrateApp(){
     if(!app)return;
+    hydrateActions(app);
     const shortcuts='.dc-nav a,.workflow-link-trail a,.hero-actions a,.hero-pills a,.r14-quick-actions a,.asset-actions a,.asset-crumbs a,.tools-actions a,.preview-tool-row,.preview-scan-links a';
     const targets=[...app.querySelectorAll('[data-ict-icon],'+shortcuts),...document.querySelectorAll('.workbench-nav [data-ict-icon]')];
     targets.forEach(element=>{
