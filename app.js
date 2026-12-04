@@ -898,7 +898,12 @@ function updateHeaderDate(){$('today').textContent=new Intl.DateTimeFormat('ar-u
 async function toggleAlerts(){if(localStorage.getItem('ict-alerts')==='enabled'){localStorage.setItem('ict-alerts','disabled');render();return}if(!('Notification' in window)){alert('هذا المتصفح لا يدعم إشعارات سطح المكتب.');return}if(!window.isSecureContext){alert('تحتاج الإشعارات إلى HTTPS.');return}const permission=await Notification.requestPermission();if(permission==='granted'){localStorage.setItem('ict-alerts','enabled');render();futureAlerts()}else alert('لم يتم منح الإذن للإشعارات. يمكن تغييره من إعدادات الموقع في المتصفح.')}
 const themeModes=['auto','light','dark'];
 function currentTheme(){const mode=localStorage.getItem('ict-theme-mode')||'auto';return mode==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode}
-function applyTheme(){const mode=localStorage.getItem('ict-theme-mode')||'auto';document.documentElement.dataset.theme=currentTheme();$('theme-label').textContent=({auto:'تلقائي',light:'فاتح',dark:'داكن'})[mode];$('theme').setAttribute('aria-label','المظهر: '+$('theme-label').textContent+'؛ انقر للتبديل');$('meta-theme').setAttribute('content',currentTheme()==='dark'?'#111715':'#14251f')}
+function applyTheme(){
+ const mode=window.ICTTheme.chosen();
+ window.ICTTheme.apply();
+ $('theme-label').textContent=({auto:'تلقائي',light:'فاتح',dark:'داكن'})[mode];
+ $('theme').setAttribute('aria-label','المظهر: '+$('theme-label').textContent+'؛ انقر للتبديل');
+}
 $('theme').addEventListener('click',()=>{const mode=localStorage.getItem('ict-theme-mode')||'auto';localStorage.setItem('ict-theme-mode',themeModes[(themeModes.indexOf(mode)+1)%3]);applyTheme();if(state.page==='markets')render()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if((localStorage.getItem('ict-theme-mode')||'auto')==='auto'){applyTheme();if(state.page==='markets')render()}});
 
