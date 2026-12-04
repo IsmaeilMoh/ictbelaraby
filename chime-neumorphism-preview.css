@@ -453,7 +453,7 @@ html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(button[ar
  color:var(--palette-black)!important;
  border-color:var(--preview-line)!important;
 }
-html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(.uii-iconbox,.uii-svg,.tools-phase-mark) {
+html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(.uii-iconbox,.uii-svg,.tools-phase-mark):where(:not(.uii-control *)) {
  color:var(--preview-accent-ink)!important;
 }
 
