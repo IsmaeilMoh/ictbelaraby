@@ -4,6 +4,7 @@ html.ict-chime-preview {
  --workbench-gutter:18px;
  --workbench-layout-width:min(var(--workbench-width),calc(100% - max(var(--workbench-gutter),env(safe-area-inset-left,0px)) - max(var(--workbench-gutter),env(safe-area-inset-right,0px))));
  --workbench-header-height:62px;
+ --workbench-brand-size:46px;
  --workbench-theme-height:38px;
  --workbench-theme-icon-height:22px;
  --workbench-gap:clamp(14px,2vw,26px);
@@ -108,6 +109,7 @@ html.ict-chime-preview body main.ict-page-content {
 @media (max-width:860px) {
  html.ict-chime-preview {
   --workbench-header-height:55px;
+  --workbench-brand-size:42px;
   --workbench-theme-height:36px;
   --workbench-theme-icon-height:20px;
  }
@@ -144,7 +146,7 @@ html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.
  align-items:center!important;
  justify-self:start;
  width:max-content!important;
- gap:4px!important;
+ gap:6px!important;
  text-decoration:none!important;
  padding:0!important;
  border:0!important;
@@ -161,9 +163,9 @@ html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.
 html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand > span.editorial-brand-mark {
  display:grid!important;
  place-items:center;
- flex:0 0 36px!important;
- width:36px!important;
- height:36px!important;
+ flex:0 0 var(--workbench-brand-size)!important;
+ inline-size:var(--workbench-brand-size)!important;
+ block-size:var(--workbench-brand-size)!important;
  border-radius:10px;
 }
 html.ict-chime-preview .editorial-brand-mark::before {
@@ -177,8 +179,8 @@ html.ict-chime-preview[data-theme="light"] .editorial-brand-mark {
  background:var(--palette-charcoal);
 }
 html.ict-chime-preview[data-theme="light"] .editorial-brand-mark::before {
- width:78%;
- height:78%;
+ width:88%;
+ height:88%;
 }
 html.ict-chime-preview.has-workbench-nav[data-theme] body > :is(#ict-one-header.header,.header) .header-inner > a.editorial-brand .editorial-brand-name {
  display:block!important;
