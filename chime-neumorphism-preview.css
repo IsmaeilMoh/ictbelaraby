@@ -189,17 +189,25 @@ html.ict-chime-preview body :is(#ict-one-header,.header,.ict54-hub,.mobile-botto
  border-color:var(--preview-line)!important;
  color:var(--preview-ink)!important;
 }
+/* The price tape uses its own dark surface in either site theme. */
 html.ict-chime-preview body #tape.tape {
- background:var(--palette-black)!important;
+ --tape-surface:var(--palette-charcoal);
+ background:var(--tape-surface)!important;
  border-color:var(--palette-metal)!important;
+ box-shadow:0 8px 24px #08090b66!important;
+ color:var(--palette-peach)!important;
 }
-html.ict-chime-preview body #tape :is(.glass-bottom-tv,.bottom-ticker-tv) {
- background:var(--palette-black)!important;
+html.ict-chime-preview body #tape :is(.glass-bottom-tv,.bottom-ticker-tv,.tv-compact-tape) {
+ background:var(--tape-surface)!important;
+ border-inline-color:var(--tape-surface)!important;
 }
 html.ict-chime-preview body #tape .bottom-ticker-label {
- background:var(--palette-charcoal)!important;
+ background:var(--tape-surface)!important;
  color:var(--palette-peach)!important;
  border-color:var(--palette-metal)!important;
+}
+html.ict-chime-preview[data-theme] body #tape .tv-ticker-fallback {
+ color:var(--palette-peach)!important;
 }
 
 /* Tint the shared header controls while keeping the original logo artwork. */
@@ -224,11 +232,6 @@ html.ict-chime-preview body .ict-master-theme-icon svg {
  color:var(--preview-on-action)!important;
 }
 
-html.ict-chime-preview[data-theme="light"] body :is(#tape.tape,#tape .glass-bottom-tv,#tape .bottom-ticker-tv) {
- background:var(--preview-header)!important;
- border-color:var(--preview-line)!important;
-}
-html.ict-chime-preview[data-theme="light"] body #tape .bottom-ticker-label,
 html.ict-chime-preview[data-theme="light"] #ict-decision-8a .preview-scan-intro .dc-nav a {
  background:var(--preview-tint)!important;
  color:var(--preview-accent-ink)!important;
@@ -272,7 +275,7 @@ html.ict-chime-preview[data-theme="dark"] body :is(#ict-one-header.header,.heade
  background:var(--palette-peach)!important;
 }
 
-html.ict-chime-preview body :is(#ict-one-header.header,.header,#tape) {
+html.ict-chime-preview body :is(#ict-one-header.header,.header) {
  box-shadow:var(--preview-raised)!important;
 }
 html.ict-chime-preview body :is(#theme .theme-label,.uii-iconbox,.movers-trend-symbol,.pulse-mover-change.up,.movers-fresh-state,.movers-time-icon) {
@@ -326,7 +329,7 @@ html.ict-chime-preview[data-theme] body #ict-decision-8a :is(.dc-status,.dc-trac
 html.ict-chime-preview[data-theme] body :is(#theme #theme-label,.ict-master-footer .ict-master-footer-brand) {
  color:var(--preview-ink)!important;
 }
-html.ict-chime-preview[data-theme] body :is(.ict-master-footer .ict-master-footer-nav,.ict-master-footer .ict-master-footer-nav a,.ict-master-footer .ict-master-footer-disclaimer,.ict-master-footer .ict-master-footer-end,#app .pulse-foot,#app .site-search-empty,#app .public-notify-local,#app .public-notify-options,#app .public-notify-intro,#tape .tv-ticker-fallback) {
+html.ict-chime-preview[data-theme] body :is(.ict-master-footer .ict-master-footer-nav,.ict-master-footer .ict-master-footer-nav a,.ict-master-footer .ict-master-footer-disclaimer,.ict-master-footer .ict-master-footer-end,#app .pulse-foot,#app .site-search-empty,#app .public-notify-local,#app .public-notify-options,#app .public-notify-intro) {
  color:var(--preview-muted)!important;
 }
 html.ict-chime-preview[data-theme] body #app :is(.site-search-details,.visitor-guide-details) {
