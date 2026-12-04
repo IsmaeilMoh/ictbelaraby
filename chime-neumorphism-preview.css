@@ -294,7 +294,7 @@ html.ict-chime-preview body :is(.site-search-details,.public-notify-card) {
 html.ict-chime-preview body :is(.ict-master-footer-nav a,.ict-master-footer-disclaimer,.ict-master-footer-end,.public-notify-intro,.public-notify-privacy,.site-search-help,.visitor-guide-intro) {
  color:var(--preview-muted)!important;
 }
-html.ict-chime-preview body :is(.public-notify-icon,#ict-decision-8a a) {
+html.ict-chime-preview body :is(.public-notify-icon,#ict-decision-8a a:where(:not(.uii-control))) {
  color:var(--preview-accent-ink)!important;
 }
 html.ict-chime-preview body #ict-push-subscribe {
