@@ -1,21 +1,22 @@
 /* Isolated visual study for the homepage and decision center. */
 html.ict-chime-preview {
- --palette-peach:#FDE4D0;
- --palette-rose:#DCAE99;
- --palette-copper:#B57F69;
- --palette-metal:#5E6263;
- --palette-charcoal:#22242B;
- --palette-black:#111418;
- --preview-canvas:#FBEEE2;
- --preview-surface:#FFF8EF;
- --preview-header:#EAD7CA;
- --preview-badge:#F3E4D8;
- --preview-tint:#F5E8DC;
+ --palette-peach:#F1F1E9;
+ --palette-rose:#DFDF54;
+ --palette-copper:#929446;
+ --palette-metal:#606373;
+ --palette-charcoal:#212226;
+ --palette-black:#15161A;
+ --palette-graphite:#3B3D35;
+ --preview-canvas:#EEEFE9;
+ --preview-surface:#FAFBF7;
+ --preview-header:#E4E6DA;
+ --preview-badge:#E8EADC;
+ --preview-tint:#E9EBDF;
  --preview-ink:var(--palette-black);
- --preview-muted:#64574F;
- --preview-line:#D7BFB0;
- --preview-accent-ink:#754735;
- --preview-action:var(--palette-copper);
+ --preview-muted:#505348;
+ --preview-line:#C7CABE;
+ --preview-accent-ink:#454923;
+ --preview-action:var(--palette-rose);
  --preview-on-action:var(--palette-black);
  --preview-raised:7px 9px 22px #80584623,-5px -5px 15px #fff8efc4;
  --preview-inset:inset 2px 3px 6px #8058461f,inset -2px -2px 5px #fff8efb0;
@@ -23,14 +24,14 @@ html.ict-chime-preview {
 }
 html.ict-chime-preview[data-theme="dark"] {
  --preview-canvas:var(--palette-black);
- --preview-header:color-mix(in srgb,var(--palette-copper) 18%,var(--palette-black));
- --preview-badge:color-mix(in srgb,var(--palette-copper) 30%,var(--palette-black));
+ --preview-header:var(--palette-black);
+ --preview-badge:var(--palette-graphite);
  --preview-surface:var(--palette-charcoal);
  --preview-ink:var(--palette-peach);
- --preview-muted:var(--palette-rose);
+ --preview-muted:#BFC1B6;
  --preview-line:color-mix(in srgb,var(--palette-metal) 56%,var(--palette-charcoal));
  --preview-accent-ink:var(--palette-rose);
- --preview-tint:color-mix(in srgb,var(--palette-copper) 14%,var(--palette-charcoal));
+ --preview-tint:color-mix(in srgb,var(--palette-graphite) 45%,var(--palette-charcoal));
  --preview-raised:7px 9px 20px #08090ba0,-4px -4px 14px #5e626328;
  --preview-inset:inset 2px 3px 7px #08090b80,inset -2px -2px 6px #5e626329;
 }
@@ -540,7 +541,7 @@ html.ict-chime-preview[data-theme] body main :is(#pb-detail strong,.bar-num,arti
  color:var(--preview-accent-ink)!important;
 }
 html.ict-chime-preview[data-theme="light"] body main :is(#dc-bg-status,#data-status,#radar-feed-status,#ict-vault-status,.ilab-down) {
- color:#754735!important;
+ color:#454923!important;
 }
 html.ict-chime-preview[data-theme] #trust-app :is(.hero > div:first-child,#health > div,.t19-highlights > div) {
  background:var(--preview-tint)!important;
