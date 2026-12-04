@@ -105,9 +105,6 @@ html.ict-chime-preview body main.ict-page-content {
  margin-inline:auto;
  padding-inline:0!important;
 }
-html.ict-chime-preview #ict-decision-8a .preview-scan-workbench {
- grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);
-}
 @media (max-width:860px) {
  html.ict-chime-preview {
   --workbench-header-height:55px;
@@ -116,7 +113,6 @@ html.ict-chime-preview #ict-decision-8a .preview-scan-workbench {
  }
  html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) > .header-inner {grid-template-columns:minmax(0,1fr) auto}
  .workbench-nav {display:none}
- html.ict-chime-preview #ict-decision-8a .preview-scan-workbench {grid-template-columns:minmax(0,1fr)}
 }
 
 @media (min-width:861px) {
@@ -245,24 +241,6 @@ html.ict-chime-preview #app .editorial-market-grid .hero-news-slider {
 }
 html.ict-chime-preview #app .editorial-market-grid .home-movers {
  box-shadow:none;
-}
-html.ict-chime-preview[data-theme] #ict-decision-8a .preview-scan-form {
- background:var(--preview-surface)!important;
- color:var(--preview-ink)!important;
-}
-html.ict-chime-preview[data-theme] #ict-decision-8a .preview-scan-form :is(h2,label) {
- color:var(--preview-ink)!important;
-}
-html.ict-chime-preview[data-theme] #ict-decision-8a .preview-scan-form p {
- color:var(--preview-muted)!important;
-}
-html.ict-chime-preview[data-theme] #ict-decision-8a .preview-scan-form #dc-run {
- background:var(--palette-rose)!important;
- color:var(--palette-black)!important;
-}
-html.ict-chime-preview[data-theme="light"] #ict-decision-8a .preview-scan-form #dc-run {
- background:var(--palette-black)!important;
- color:var(--palette-peach)!important;
 }
 @media (max-width:860px) {
  html.ict-chime-preview #app .editorial-market-grid {grid-template-columns:minmax(0,1fr)}
@@ -687,31 +665,30 @@ html.ict-chime-preview #ict-decision-8a .dc-result-feedback:empty {display:none}
  }
 }
 
-/* A single citron action panel, with graphite surfaces everywhere around it. */
-html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form.dc-panel {
- background:var(--palette-rose)!important;
- color:var(--palette-black)!important;
- border-color:var(--palette-copper)!important;
+/* Keep reading and input panels in the same vertical flow on every screen. */
+html.ict-chime-preview main.ict-page-content :is(
+ .asset-layout,.desk-grid,.ict-scenario-grid,.journal-layout,.lab-grid,.news-layout,
+ .radar-layout,.security,.sources,.twocol,.ws-modules,.ws-two-col,.xray-grid
+) {
+ grid-template-columns:minmax(0,1fr);
 }
-html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form :is(h2,p,label,small) {
- color:var(--palette-black)!important;
+html.ict-chime-preview[data-theme] #ict-tools-hub .tools-cards,
+html.ict-chime-preview #ict-playbooks-4a .pb-layout {
+ grid-template-columns:minmax(0,1fr);
 }
-html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form.dc-panel :is(select,input,button) {
- color:var(--palette-black)!important;
- background:#eff0a1!important;
- border-color:#737638!important;
- box-shadow:none!important;
+
+/* Use the accent for the scan action and focus, with neutral reading surfaces. */
+html.ict-chime-preview[data-theme] body #ict-decision-8a .preview-scan-form input::placeholder {
+ color:var(--preview-muted);
 }
-html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form.dc-panel input::placeholder {
- color:#454923!important;
+html.ict-chime-preview[data-theme] body #ict-decision-8a .preview-scan-form #dc-run {
+ background:var(--preview-action)!important;
+ color:var(--preview-on-action)!important;
+ inline-size:fit-content;
+ max-inline-size:100%;
 }
-html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form #dc-run {
- background:var(--palette-black)!important;
- color:var(--palette-rose)!important;
-}
-html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form #dc-status {
- background:#eff0a1!important;
- color:var(--palette-black)!important;
+html.ict-chime-preview[data-theme] body #ict-decision-8a .preview-scan-links a {
+ color:var(--preview-ink)!important;
 }
 
 /* Keep the shared line icons light, with larger click targets on their host controls. */
