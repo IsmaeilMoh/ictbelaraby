@@ -272,10 +272,11 @@ html.ict-chime-preview[data-theme] #app .editorial-home-heading h1 em {
 /* Equal glass buttons with the same citron surface in both themes. */
 #app .editorial-banner-actions {
  display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
+ grid-template-columns:minmax(0,1fr);
+ grid-auto-rows:1fr;
+ gap:8px;
  margin-block-start:22px;
- inline-size:min(100%,32rem);
+ inline-size:min(100%,13rem);
 }
 html.ict-chime-preview[data-theme] #app .editorial-banner-actions > a {
  display:flex;
@@ -284,24 +285,22 @@ html.ict-chime-preview[data-theme] #app .editorial-banner-actions > a {
  gap:9px;
  box-sizing:border-box;
  min-inline-size:0;
- min-block-size:52px;
- padding:10px 12px;
+ min-block-size:44px;
+ padding:7px 10px;
  border:1px solid color-mix(in srgb,var(--palette-rose),white 45%);
  border-radius:14px;
  background:linear-gradient(168deg,color-mix(in srgb,var(--palette-rose),white 25%),var(--palette-rose) 65%)!important;
  color:var(--palette-black)!important;
  box-shadow:inset 0 1px 0 #ffffffa0,0 6px 18px #0a0a1129;
+ font-size:.875rem;
  font-weight:800;
  text-align:center;
 }
 html.ict-chime-preview[data-theme] #app .editorial-banner-actions > a :is(.uii-actionmark,.uii-svg,svg) {
- flex:0 0 20px;
- inline-size:20px!important;
- block-size:20px!important;
+ flex:0 0 17px;
+ inline-size:17px!important;
+ block-size:17px!important;
  color:inherit!important;
-}
-@media(max-width:440px) {
- #app .editorial-banner-actions {grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
 }
 
 html.ict-chime-preview[data-theme] :is(.workbench-nav,.preview-scan-links,.dc-nav,.preview-section-heading,.home-brief-actions,.home-movers-title,.editorial-banner-actions,.related-asset-links,.workflow-link-trail,.r14-quick-actions,.asset-actions,.tools-actions) a,
@@ -786,4 +785,28 @@ html.ict-chime-preview[data-theme] #app .agenda-week button[aria-pressed="true"]
 @media(min-width:760px) {
  #app .agenda-overview .agenda-reading-actions {grid-template-columns:repeat(5,minmax(0,1fr))}
  #app .agenda-reading-actions > :last-child:nth-child(odd) {grid-column:auto}
+}
+
+/* Use the same tracks for headings and readings inside the scrollable RTL table. */
+#app .event-table {overflow-x:auto}
+#app .event-table:focus-visible {
+ outline:2px solid var(--preview-accent-ink);
+ outline-offset:2px;
+}
+#app .event-table-grid {
+ --agenda-columns:64px 62px minmax(180px,1fr) 72px repeat(3,minmax(66px,0.32fr));
+ min-inline-size:650px;
+}
+#app .event-table-grid > :is(.event-head,.event-row) {
+ box-sizing:border-box;
+ min-inline-size:0;
+ grid-template-columns:var(--agenda-columns);
+ gap:8px;
+ padding-inline:12px;
+}
+#app .event-table-grid > .event-head > :nth-child(n+4),
+#app .event-table-grid > .event-row > :nth-child(n+4) {
+ min-inline-size:0;
+ text-align:center;
+ overflow-wrap:anywhere;
 }
