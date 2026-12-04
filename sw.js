@@ -1,7 +1,8 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-04-citron-icons';
+const CACHE='ict-shell-2026-12-04-citron-polish';
 const PREFIX='ict-shell-';
 const CORE=[
+ "./assets/trading-desk-banner.webp",
  "./chime-neumorphism-preview.css",
  "./workbench-preview.css",
  "./workbench-preview.js",
@@ -159,7 +160,7 @@ const CORE=[
  "./light-contrast.css?v=6.8.11",
  "./logo-original.jpeg",
  "./logo-transparent.png",
- "./manifest.json?v=editorial-system-bars",
+ "./manifest.json?v=citron-polish",
  "./market-icons/aud.svg",
  "./market-icons/btc.svg",
  "./market-icons/cad.svg",

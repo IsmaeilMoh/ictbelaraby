@@ -7,7 +7,7 @@
 #app .notification-public.notification-compact .public-notify-card {
   --nl-ink: #38302b;
   --nl-soft: #736b66;
-  --nl-gold: #ab956c;
+  --nl-gold: var(--palette-copper,#929446);
   --nl-line: rgba(109,102,97, .19);
   display: flex;
   position: relative;
@@ -164,7 +164,7 @@
 :root[data-theme="dark"] #app .notification-public.notification-compact .public-notify-card {
   --nl-ink: #e7ece6;
   --nl-soft: #b8b1ad;
-  --nl-gold: #c2ae86;
+  --nl-gold: var(--palette-rose,#DFDF54);
   --nl-line: rgba(217,212,209, .13);
   background: linear-gradient(120deg, #2a2521 5%, #241f1d 73%, #222821 100%);
   box-shadow: 0 12px 28px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .045);

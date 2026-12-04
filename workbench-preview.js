@@ -24,7 +24,13 @@
       const name = document.createElement('span');
       name.className = 'editorial-brand-name';
       name.textContent = 'ICT بالعربي';
-      brand.replaceChildren(mark, name);
+      const subtitle = document.createElement('small');
+      subtitle.className = 'editorial-brand-subtitle';
+      subtitle.textContent = 'مساحة المتداول العربي';
+      const copy = document.createElement('span');
+      copy.className = 'editorial-brand-copy';
+      copy.append(name, subtitle);
+      brand.replaceChildren(mark, copy);
       brand.classList.replace('brand', 'editorial-brand');
     }
 

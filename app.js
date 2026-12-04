@@ -248,8 +248,8 @@ function home(){
    <h1 id="preview-home-title">اقرأ السوق<br><em>وابحث عن فرصتك</em></h1>
    <p>تابع حركة الأسواق، وافحص فرص الدخول وفق نماذج ICT.</p>
    <div class="editorial-banner-actions">
-    <a class="editorial-primary" data-ict-icon="radar" href="decision-center.html">ابدأ فحص السوق</a>
-    <a class="editorial-secondary" data-ict-icon="markets" href="#markets">استكشف الأسواق</a>
+    <a class="editorial-primary" data-ict-icon="scan-search" href="decision-center.html">ابدأ فحص السوق</a>
+    <a class="editorial-secondary" data-ict-icon="candles" href="#markets">استكشف الأسواق</a>
    </div>
   </div>
  </section>
