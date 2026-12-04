@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-04-vertical-tools';
+const CACHE='ict-shell-2026-12-04-header-brand';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-desk-banner.webp",
