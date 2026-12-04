@@ -704,3 +704,18 @@ html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-fo
  background:#eff0a1!important;
  color:var(--palette-black)!important;
 }
+
+/* Keep the shared line icons light, with larger click targets on their host controls. */
+html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-iconbox,
+html.ict-chime-preview[data-theme] main :is(.uii-actionmark,.tools-card-icon,.tools-phase-mark,.uii-tabbox) {
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) :is(.active,[aria-current="page"],[aria-current="true"]) .uii-svg {
+ color:var(--preview-accent-ink)!important;
+}
+html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-svg svg {
+ width:20px!important;
+ height:20px!important;
+}

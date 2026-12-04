@@ -2,38 +2,40 @@
 (()=>{
   'use strict';
   const NS='http://www.w3.org/2000/svg';
+  // Lucide 0.468.0 (ISC). See assets/lucide-LICENSE.txt.
   const ICONS={
-    home:'<path d="M3.5 9.2 12 2.8l8.5 6.4v8.3a1 1 0 0 1-1 1h-5.3v-5h-4.4v5H4.5a1 1 0 0 1-1-1z"/><path d="M8.5 18.5v-5h7v5"/>',
-    markets:'<path d="M4 17.5V6.5"/><path d="M10 17.5V3.5"/><path d="M16 17.5v-8"/><path d="M21 17.5V8.8"/><path d="M2.8 18.5h18.4"/>',
-    news:'<rect x="3.5" y="4.5" width="17" height="14" rx="2.5"/><path d="M7 8h3.7v6H7z"/><path d="M12.5 8h5.5M12.5 11h5.5M7 15h11"/>',
-    recs:'<path d="M4 17 10.2 10.8l3.3 3.3L20 7.6"/><path d="M15.7 7.6H20v4.3"/>',
-    agenda:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M4 9.5h16"/><path d="M8.3 13h3.4M8.3 16h6.7"/>',
-    ict:'<path d="M5 18.5 12 5.5l7 13"/><path d="M8.8 14.7h6.4"/>',
-    links:'<path d="M10 14a3.5 3.5 0 0 1 0-5l2-2a3.5 3.5 0 0 1 5 5l-1 1"/><path d="M14 10a3.5 3.5 0 0 1 0 5l-2 2a3.5 3.5 0 0 1-5-5l1-1"/>',
-    more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
-    workspace:'<path d="M4 5.2h16a1 1 0 0 1 1 1v10.6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.2a1 1 0 0 1 1-1Z"/><path d="M3 9.5h18"/><path d="M8 13h4M8 16h7"/>',
-    intelligence:'<path d="M12 4.5c4 0 7.2 3.2 7.2 7.2S16 18.9 12 18.9 4.8 15.7 4.8 11.7 8 4.5 12 4.5Z"/><path d="M12 2.7v2.1M12 19.2v2.1M21 11.9h-2.1M5.1 11.9H3"/><path d="m17.1 6.8-1.5 1.5M8.4 15.5l-1.5 1.5M17.1 17l-1.5-1.5M8.4 8.3 6.9 6.8"/><circle cx="12" cy="11.9" r="2.5"/>',
-    research:'<path d="M10 4.5h8a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5h1"/><path d="M8.2 4.5a1.8 1.8 0 1 1 3.6 0"/><path d="M8 10h8M8 13h8M8 16h5"/>',
-    smartdesk:'<rect x="3.8" y="4.5" width="16.4" height="14" rx="2.6"/><path d="M8 20.3h8"/><path d="M9 8.8h6M7.8 12h8.4M9.6 15.2h4.8"/>',
-    dashboard:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="4.5" rx="1.5"/><rect x="13" y="10.5" width="7" height="9.5" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/>',
-    guardian:'<path d="M12 3.5 19 6v5.1c0 4.2-2.8 7-7 9.4-4.2-2.4-7-5.2-7-9.4V6z"/><path d="m9.2 11.7 1.9 1.9 3.7-4"/>',
-    checklist:'<path d="M6 7.8 7.5 9.3 10 6.8"/><path d="M12.5 8h5.5"/><path d="M6 12.3l1.5 1.5 2.5-2.5"/><path d="M12.5 12.5h5.5"/><path d="M6 16.8l1.5 1.5 2.5-2.5"/><path d="M12.5 17h5.5"/>',
-    radar:'<circle cx="12" cy="12" r="7.5"/><path d="M12 12 17 9"/><path d="M12 4.5v15"/><path d="M4.5 12h15"/>',
-    xray:'<path d="M6 5.5 18 18.5M18 5.5 6 18.5"/><rect x="4" y="4" width="16" height="16" rx="3"/>',
-    strategy:'<path d="M4.5 17.5 10 12l3 3 6.5-7"/><path d="M14.7 8H19v4.3"/>',
-    replay:'<path d="M7.5 7.3 4.5 10l3 2.7"/><path d="M4.5 10h7.2a4.8 4.8 0 0 1 0 9.6H9.5"/>',
-    patterns:'<path d="M5 16.5h3.5v-6H5zM10.2 16.5h3.5v-10h-3.5zM15.4 16.5h3.5v-3.5h-3.5z"/>',
-    live:'<path d="M5 12h3l1.5-3 3 6 2.1-4H19"/><circle cx="4" cy="12" r="1"/><circle cx="20" cy="12" r="1"/>',
-    dna:'<path d="M8 4.5c4 2 4 13 8 15"/><path d="M16 4.5c-4 2-4 13-8 15"/><path d="M8.6 8h6.8M7.8 12h8.4M8.6 16h6.8"/>',
-    assistant:'<path d="M12 4.2 13.8 8l4.2.5-3.1 2.9.8 4.2L12 13.6 8.3 15.6l.8-4.2L6 8.5 10.2 8z"/>',
-    back:'<path d="M14.5 6 8.5 12l6 6"/><path d="M9 12h10"/>',
-    theme:'<path d="M20 14.2A7.7 7.7 0 0 1 9.8 4a8.7 8.7 0 1 0 10.2 10.2Z"/>',
-    'trend-up':'<path d="m4 17 6-6 4 3 6-7M15 7h5v5"/>',
-    'trend-down':'<path d="m4 7 6 6 4-3 6 7M15 17h5v-5"/>',
-    clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
-    refresh:'<path d="M20 10a8 8 0 0 0-13.5-4.6L4 8m0-4v4h4M4 14a8 8 0 0 0 13.5 4.6L20 16m0 4v-4h-4"/>',
-    bookmark:'<path d="M6 5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20l-6-4-6 4z"/>',
-    install:'<path d="M12 4v10"/><path d="m8.5 10.5 3.5 3.5 3.5-3.5"/><path d="M5 18.5h14"/>'
+    'home':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'markets':'<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
+    'news':'<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+    'recs':'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+    'agenda':'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+    'ict':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    'links':'<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>',
+    'more':'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    'workspace':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+    'intelligence':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+    'research':'<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
+    'smartdesk':'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+    'dashboard':'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+    'guardian':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    'checklist':'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+    'radar':'<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>',
+    'xray':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
+    'strategy':'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    'replay':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+    'patterns':'<path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/>',
+    'live':'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+    'dna':'<path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>',
+    'assistant':'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+    'back':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    'theme':'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    'clock':'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/>',
+    'refresh':'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    'bookmark':'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+    'install':'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    'trend-up':'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    'trend-down':'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
   };
   function makeIcon(name, cls='uii-svg'){
     const wrap=document.createElement('span');
@@ -42,7 +44,7 @@
     svg.setAttribute('viewBox','0 0 24 24');
     svg.setAttribute('fill','none');
     svg.setAttribute('stroke','currentColor');
-    svg.setAttribute('stroke-width','1.85');
+    svg.setAttribute('stroke-width','1.7');
     svg.setAttribute('stroke-linecap','round');
     svg.setAttribute('stroke-linejoin','round');
     svg.setAttribute('aria-hidden','true');
@@ -110,9 +112,7 @@
     if(box && box.dataset.iconMode!==mode){
       box.dataset.iconMode=mode;
       const svg=box.querySelector('svg');
-      if(svg)svg.innerHTML=mode==='light'
-        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>'
-        : ICONS.theme;
+      if(svg)svg.innerHTML=mode==='light'?ICONS.sun:ICONS.theme;
     }
     themeBtn.setAttribute('title','المظهر الحالي: '+display+' — اضغط للتغيير');
     themeBtn.setAttribute('aria-label','المظهر الحالي: '+display+'، اضغط للتغيير');
