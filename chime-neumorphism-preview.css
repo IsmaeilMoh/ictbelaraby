@@ -162,7 +162,6 @@ html.ict-chime-preview[data-theme="light"] #app .hero-news-slider:not(:has(.hero
 .ict-chime-preview #ict-decision-8a .preview-scan-intro :is(h1,p) {color:inherit!important}
 .ict-chime-preview #ict-decision-8a .preview-scan-intro h1 {margin:0}
 .ict-chime-preview #ict-decision-8a .preview-scan-intro p {max-width:76ch}
-.ict-chime-preview #ict-decision-8a .preview-scan-intro .dc-nav a {color:var(--palette-peach)!important;background:var(--palette-charcoal)!important}
 .ict-chime-preview .preview-scan-links {
  display:flex;flex-wrap:wrap;gap:6px 12px;
  margin-block:18px;padding:6px;border-radius:22px;
@@ -232,11 +231,6 @@ html.ict-chime-preview body .ict-master-theme-icon svg {
  color:var(--preview-on-action)!important;
 }
 
-html.ict-chime-preview[data-theme="light"] #ict-decision-8a .preview-scan-intro .dc-nav a {
- background:var(--preview-tint)!important;
- color:var(--preview-accent-ink)!important;
- border-color:var(--preview-line)!important;
-}
 html.ict-chime-preview[data-theme="light"] #ict-decision-8a .preview-scan-intro {
  background:var(--preview-header)!important;
  color:var(--preview-ink)!important;
@@ -300,7 +294,7 @@ html.ict-chime-preview body :is(.site-search-details,.public-notify-card) {
 html.ict-chime-preview body :is(.ict-master-footer-nav a,.ict-master-footer-disclaimer,.ict-master-footer-end,.public-notify-intro,.public-notify-privacy,.site-search-help,.visitor-guide-intro) {
  color:var(--preview-muted)!important;
 }
-html.ict-chime-preview body :is(.public-notify-icon,#ict-decision-8a a) {
+html.ict-chime-preview body :is(.public-notify-icon,#ict-decision-8a a:where(:not(.uii-control))) {
  color:var(--preview-accent-ink)!important;
 }
 html.ict-chime-preview body #ict-push-subscribe {
@@ -459,7 +453,7 @@ html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(button[ar
  color:var(--palette-black)!important;
  border-color:var(--preview-line)!important;
 }
-html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(.uii-iconbox,.uii-svg,.tools-phase-mark) {
+html.ict-chime-preview[data-theme] main.ict-page-content:not(#app) :is(.uii-iconbox,.uii-svg,.tools-phase-mark):where(:not(.uii-control *)) {
  color:var(--preview-accent-ink)!important;
 }
 
