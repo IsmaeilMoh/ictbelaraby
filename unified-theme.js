@@ -12,7 +12,7 @@
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta){
     const editorial=root.classList.contains('ict-chime-preview');
-    meta.content=current==='dark'?(editorial?'#111418':'#0c141b'):(editorial?'#FBEEE2':'#f4eee2');
+    meta.content=current==='dark'?(editorial?'#15161A':'#0c141b'):(editorial?'#EEEFE9':'#f4eee2');
   }
   const names={auto:'تلقائي',light:'فاتح',dark:'داكن'},label=names[chosen()];
   document.querySelectorAll('.ict-unity-theme-text').forEach(el=>{if(el.textContent!==label)el.textContent=label});

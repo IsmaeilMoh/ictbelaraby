@@ -287,7 +287,7 @@ html.ict-chime-preview #app .editorial-home-heading {
  position:absolute;
  inset:0;
  background:
-  radial-gradient(ellipse at 9% 45%,color-mix(in srgb,var(--palette-copper) 31%,transparent),transparent 56%),
+  radial-gradient(ellipse at 9% 45%,color-mix(in srgb,var(--palette-metal) 31%,transparent),transparent 56%),
   repeating-radial-gradient(ellipse at 8% 78%,transparent 0 27px,color-mix(in srgb,var(--palette-copper) 19%,transparent) 28px 29px,transparent 30px 50px);
  mask-image:linear-gradient(to right,#000,transparent 73%);
 }
@@ -392,8 +392,8 @@ html.ict-chime-preview #app .editorial-market-grid .home-movers {
  padding:12px;
 }
 .editorial-mover-lane.down {--lane-fill:var(--palette-copper)}
-html.ict-chime-preview[data-theme="light"] .editorial-mover-lane.up {--lane-fill:#90614d}
-html.ict-chime-preview[data-theme="light"] .editorial-mover-lane.down {--lane-fill:#754735}
+html.ict-chime-preview[data-theme="light"] .editorial-mover-lane.up {--lane-fill:#60652d}
+html.ict-chime-preview[data-theme="light"] .editorial-mover-lane.down {--lane-fill:#454923}
 html.ict-chime-preview #app .editorial-mover-lane h3 {
  display:flex;
  gap:6px;
@@ -442,12 +442,12 @@ html.ict-chime-preview #app .editorial-market-grid + .preview-timing {
 
 /* Raised surfaces for cards and an inset surface for controls and result wells. */
 html.ict-chime-preview {
- --neo-face-top:#fff8ef;
- --neo-face-bottom:#f3e8de;
- --neo-edge:#dcc5b6;
- --neo-highlight:#fffaf5;
- --neo-shadow:#9d776447;
- --neo-well:#f0e3d8;
+ --neo-face-top:#fafbf7;
+ --neo-face-bottom:#eeeFE9;
+ --neo-edge:#c7cabe;
+ --neo-highlight:#ffffff;
+ --neo-shadow:#676a5b38;
+ --neo-well:#e5e7df;
  --neo-radius:clamp(18px,2.2vw,30px);
  --neo-face:linear-gradient(145deg,var(--neo-face-top),var(--neo-face-bottom));
  --neo-raised:7px 9px 19px var(--neo-shadow),-5px -5px 13px var(--neo-highlight),inset 0 1px var(--neo-highlight);
@@ -455,12 +455,12 @@ html.ict-chime-preview {
  --neo-pressed:inset 3px 4px 7px var(--neo-shadow),inset -2px -2px 5px var(--neo-highlight);
 }
 html.ict-chime-preview[data-theme="dark"] {
- --neo-face-top:#292a30;
- --neo-face-bottom:#22242b;
- --neo-edge:#48434a;
- --neo-highlight:#64606b33;
- --neo-shadow:#09080ab0;
- --neo-well:#1c1d22;
+ --neo-face-top:#27292e;
+ --neo-face-bottom:#212226;
+ --neo-edge:#41434b;
+ --neo-highlight:#60637338;
+ --neo-shadow:#090a0cb0;
+ --neo-well:#191a1e;
 }
 html.ict-chime-preview[data-theme] body main :is(
  .card,.panel,.dc-panel,.dc-card,.ws-panel,.ws-card,.tab-panel,.tools-phase,.tools-card,.tools-social-card,
@@ -676,4 +676,46 @@ html.ict-chime-preview #ict-decision-8a .dc-result-feedback:empty {display:none}
  html.ict-chime-preview[data-theme] body .ict-bottom-stack {
   background:var(--preview-canvas)!important;
  }
+}
+
+/* A single citron action panel, with graphite surfaces everywhere around it. */
+html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form.dc-panel {
+ background:var(--palette-rose)!important;
+ color:var(--palette-black)!important;
+ border-color:var(--palette-copper)!important;
+}
+html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form :is(h2,p,label,small) {
+ color:var(--palette-black)!important;
+}
+html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form.dc-panel :is(select,input,button) {
+ color:var(--palette-black)!important;
+ background:#eff0a1!important;
+ border-color:#737638!important;
+ box-shadow:none!important;
+}
+html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form.dc-panel input::placeholder {
+ color:#454923!important;
+}
+html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form #dc-run {
+ background:var(--palette-black)!important;
+ color:var(--palette-rose)!important;
+}
+html.ict-chime-preview[data-theme="dark"] body #ict-decision-8a .preview-scan-form #dc-status {
+ background:#eff0a1!important;
+ color:var(--palette-black)!important;
+}
+
+/* Keep the shared line icons light, with larger click targets on their host controls. */
+html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-iconbox,
+html.ict-chime-preview[data-theme] main :is(.uii-actionmark,.tools-card-icon,.tools-phase-mark,.uii-tabbox) {
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) :is(.active,[aria-current="page"],[aria-current="true"]) .uii-svg {
+ color:var(--preview-accent-ink)!important;
+}
+html.ict-chime-preview[data-theme] :is(.mobile-bottom,.ict-unity-dock) .uii-svg svg {
+ width:20px!important;
+ height:20px!important;
 }
