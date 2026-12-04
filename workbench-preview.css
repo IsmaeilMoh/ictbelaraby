@@ -218,22 +218,6 @@ html.ict-chime-preview[data-theme] #app .editorial-home-heading p {
  margin:9px 0 0;
  color:var(--preview-muted)!important;
 }
-html.ict-chime-preview[data-theme] #app .editorial-primary {
- display:inline-flex;
- align-items:center;
- justify-content:space-between;
- gap:22px;
- padding:10px 18px;
- min-height:48px;
- border-radius:12px;
- background:var(--palette-rose)!important;
- color:var(--palette-black)!important;
- font-weight:800;
-}
-html.ict-chime-preview[data-theme="light"] #app .editorial-primary {
- background:var(--palette-black)!important;
- color:var(--palette-peach)!important;
-}
 html.ict-chime-preview #app .editorial-market-grid {
  grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);
  align-items:start;
@@ -285,24 +269,41 @@ html.ict-chime-preview[data-theme] #app .editorial-home-heading h1 em {
  font-style:normal;
  color:var(--preview-accent-ink)!important;
 }
-.editorial-banner-actions {
- display:flex;
- flex-wrap:wrap;
+/* Equal glass buttons with the same citron surface in both themes. */
+#app .editorial-banner-actions {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:10px;
  margin-block-start:22px;
+ inline-size:min(100%,32rem);
 }
-html.ict-chime-preview[data-theme] #app .editorial-secondary {
- display:inline-flex;
- gap:10px;
+html.ict-chime-preview[data-theme] #app .editorial-banner-actions > a {
+ display:flex;
  align-items:center;
- padding:8px 15px;
- min-height:48px;
- border:1px solid var(--preview-line);
- border-radius:12px;
- background:var(--preview-tint);
- color:var(--preview-ink)!important;
- font-weight:700;
+ justify-content:center;
+ gap:9px;
+ box-sizing:border-box;
+ min-inline-size:0;
+ min-block-size:52px;
+ padding:10px 12px;
+ border:1px solid color-mix(in srgb,var(--palette-rose),white 45%);
+ border-radius:14px;
+ background:linear-gradient(168deg,color-mix(in srgb,var(--palette-rose),white 25%),var(--palette-rose) 65%)!important;
+ color:var(--palette-black)!important;
+ box-shadow:inset 0 1px 0 #ffffffa0,0 6px 18px #0a0a1129;
+ font-weight:800;
+ text-align:center;
 }
+html.ict-chime-preview[data-theme] #app .editorial-banner-actions > a :is(.uii-actionmark,.uii-svg,svg) {
+ flex:0 0 20px;
+ inline-size:20px!important;
+ block-size:20px!important;
+ color:inherit!important;
+}
+@media(max-width:440px) {
+ #app .editorial-banner-actions {grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+}
+
 html.ict-chime-preview[data-theme] :is(.workbench-nav,.preview-scan-links,.dc-nav,.preview-section-heading,.home-brief-actions,.home-movers-title,.editorial-banner-actions,.related-asset-links,.workflow-link-trail,.r14-quick-actions,.asset-actions,.tools-actions) a,
 html.ict-chime-preview[data-theme] a:is(.preview-tool-row,.editorial-mover,.tools-card) {
  text-decoration:none!important;
@@ -312,7 +313,7 @@ html.ict-chime-preview[data-theme] :is(.workbench-nav,.preview-scan-links,.dc-na
  align-items:center;
  gap:7px;
 }
-html.ict-chime-preview :is(.workbench-nav,.preview-scan-links,.home-brief-actions,.home-movers-title,.editorial-banner-actions,.preview-section-heading,.preview-tool-row,.editorial-mover-lane,.editorial-movers-meta) :is(.uii-actionmark,.uii-svg) {
+html.ict-chime-preview :is(.workbench-nav,.preview-scan-links,.home-brief-actions,.home-movers-title,.preview-section-heading,.preview-tool-row,.editorial-mover-lane,.editorial-movers-meta) :is(.uii-actionmark,.uii-svg) {
  display:inline-grid!important;
  align-items:center;
  justify-items:center;
@@ -324,7 +325,7 @@ html.ict-chime-preview :is(.workbench-nav,.preview-scan-links,.home-brief-action
  box-shadow:none!important;
  color:inherit!important;
 }
-html.ict-chime-preview :is(.workbench-nav,.preview-scan-links,.home-brief-actions,.home-movers-title,.editorial-banner-actions,.preview-section-heading,.preview-tool-row,.editorial-mover-lane,.editorial-movers-meta) svg {
+html.ict-chime-preview :is(.workbench-nav,.preview-scan-links,.home-brief-actions,.home-movers-title,.preview-section-heading,.preview-tool-row,.editorial-mover-lane,.editorial-movers-meta) svg {
  width:17px!important;
  height:17px!important;
 }
@@ -726,4 +727,63 @@ html.ict-chime-preview .editorial-brand-subtitle {
  font-weight:700;
  color:var(--preview-muted);
  white-space:nowrap;
+}
+
+
+/* Compact calendar controls, with readable labels alongside the icons. */
+html.ict-chime-preview[data-theme] #app .agenda-overview {
+ display:grid;
+ gap:10px;
+ margin-block:12px 16px;
+ padding:clamp(12px,2.5vw,24px);
+ border:1px solid var(--preview-line);
+ border-radius:18px;
+ background:var(--preview-surface);
+}
+#app .agenda-overview .page-title {margin:0;font-size:clamp(1.4rem,3vw,2.1rem)}
+#app .agenda-overview :is(.agenda-week,.agenda-reading-actions) {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ margin:0;
+}
+#app .agenda-reading-actions > :last-child:nth-child(odd) {grid-column:1/-1}
+html.ict-chime-preview[data-theme] #app .agenda-overview :is(.agenda-week,.agenda-reading-actions) > :is(a,button) {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-inline-size:0;
+ min-block-size:44px;
+ padding:6px 8px;
+ border:1px solid var(--preview-line)!important;
+ border-radius:10px;
+ background:var(--preview-tint)!important;
+ color:var(--preview-ink)!important;
+ font:inherit;
+ font-size:.83rem;
+ font-weight:700;
+ text-decoration:none;
+ text-align:center;
+}
+html.ict-chime-preview[data-theme] #app .agenda-week button[aria-pressed="true"] {
+ color:var(--preview-accent-ink)!important;
+ border-color:var(--preview-accent-ink)!important;
+ background:var(--preview-badge)!important;
+}
+#app .agenda-overview :is(.agenda-overview-meta,.agenda-quick-stats,.agenda-readings-count) {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:6px 14px;
+ margin:0;
+ font-size:.78rem;
+ color:var(--preview-muted);
+}
+#app .agenda-quick-stats > span {display:inline-flex;align-items:center;gap:5px}
+#app .agenda-overview .uii-svg {inline-size:16px;block-size:16px;color:inherit!important}
+#app .agenda-settings .settings-grid {background:transparent!important}
+@media(min-width:760px) {
+ #app .agenda-overview .agenda-reading-actions {grid-template-columns:repeat(5,minmax(0,1fr))}
+ #app .agenda-reading-actions > :last-child:nth-child(odd) {grid-column:auto}
 }
