@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-04-action-layout-v2';
+const CACHE='ict-shell-2026-12-04-session-filters';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-desk-banner.webp",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=7.0.82-home-alignment",
+ "./app.js?v=session-filters",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -137,7 +137,7 @@ const CORE=[
  "./ict-scenario-console-703b.css",
  "./ict-scenario-console-703b.js",
  "./ict-scenario-engine-703b.js?v=7.0.53-audit",
- "./ict-sessions-playbook.css?v=6.8.82",
+ "./ict-sessions-playbook.css?v=session-filters",
  "./ict-signal-console-702e.css",
  "./ict-signal-console-702e.js",
  "./ict-signal-engine-702e.js?v=7.0.53-audit",

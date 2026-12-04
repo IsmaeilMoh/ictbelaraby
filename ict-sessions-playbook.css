@@ -20,3 +20,46 @@
 #app .ict-guide-links a:hover,#app .ict-guide-links a:focus-visible { border-color:var(--green); }
 @media(max-width:900px){#app .ict-guide-grid{grid-template-columns:1fr}}
 @media(max-width:600px){#app .ict-practical-guides-head{display:block}#app .ict-guide-card summary{padding:12px}#app .ict-guide-links a{flex:1 1 auto;text-align:center}}
+
+/* Let the time-zone fields and filter row sit directly on their cards. */
+#app .ict-session-settings .settings-grid,
+#app .ict-session-pro .session-tabs {
+  background:transparent!important;
+}
+#app .ict-session-settings .settings-grid {
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+}
+#app .ict-session-pro .session-tabs {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+#app .ict-session-pro .session-tabs button {
+  min-inline-size:0;
+  min-block-size:44px;
+  margin:0;
+  padding:8px 10px;
+  border:1px solid var(--preview-line);
+  border-radius:10px;
+  background:transparent!important;
+  color:var(--preview-ink)!important;
+  font-family:inherit;
+  font-size:.875rem;
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  box-shadow:none;
+}
+#app .ict-session-pro .session-tabs button[aria-pressed="true"] {
+  background:var(--preview-badge)!important;
+  border-color:var(--preview-accent-ink)!important;
+  color:var(--preview-accent-ink)!important;
+}
+#app .ict-session-pro .session-tabs button:focus-visible {
+  outline:2px solid var(--preview-accent-ink);
+  outline-offset:2px;
+}
+@media(max-width:600px) {
+  #app .ict-session-settings .settings-grid {grid-template-columns:minmax(0,1fr)}
+  #app .ict-session-pro .session-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
