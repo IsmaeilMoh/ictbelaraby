@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-original-white-launch';
+const CACHE='ict-shell-2026-12-05-mobile-launch-animation';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -161,6 +161,7 @@ const CORE=[
  "./logo-original.jpeg",
  "./logo-transparent.png",
  "./manifest.json?v=original-white-launch",
+ "./startup-icon-512-transparent.png?v=691919",
  "./market-icons/aud.svg",
  "./market-icons/btc.svg",
  "./market-icons/cad.svg",
