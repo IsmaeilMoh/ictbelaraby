@@ -328,14 +328,14 @@ function smtEvidence(plan,bars,references,ms){
   return {symbol,rows:inverse?rows.map(bar=>bar&&{...bar,close:1/bar.close,low:1/bar.high,high:1/bar.low}):rows,inverse};
  });
  const complete=pairs.filter(peer=>peer.rows.every(Boolean));
- if(!complete.length||(market==='crypto'&&complete.length!==pairs.length))return {status:'unavailable',reason:'reference_history'};
+ if(!complete.length)return {status:'unavailable',reason:'reference_history'};
  let eligible=complete;
- if(market!=='crypto'||complete.length>1){
+ if(market!=='crypto'||pairs.length>1){
   for(const candidate of complete)candidate.correlation=returnCorrelation(history.slice(0,-1),candidate.rows.slice(0,-1));
   eligible=complete.filter(candidate=>candidate.correlation>=0.4).sort((a,b)=>b.correlation-a.correlation);
  }
- if(market==='forex'){
-  const matches=eligible.map(peer=>matchSmtPeer(plan,history,peer,at,ms)).filter(match=>match.status==='matched');
+ if(market==='forex'||market==='crypto'){
+  const matches=eligible.map(peer=>matchSmtPeer(plan,history,peer,at,ms,market==='crypto')).filter(match=>match.status==='matched');
   if(matches.length)return {...matches[0],matches,partial:complete.length<pairs.length};
   if(complete.length<pairs.length)return {status:'unavailable',reason:'reference_history'};
   if(!eligible.length)return {status:'unavailable',reason:'weak_correlation'};
@@ -343,7 +343,7 @@ function smtEvidence(plan,bars,references,ms){
  }
  return eligible.length?matchSmtPeer(plan,history,eligible[0],at,ms):{status:'none'};
 }
-function matchSmtPeer(plan,history,peer,at,ms){
+function matchSmtPeer(plan,history,peer,at,ms,allowPeerBreak=false){
  const bullish=plan.side==='BUY';
  const extreme=bar=>bullish?bar.low:bar.high;
  const breaks=(a,b)=>bullish?a<b:a>b;
@@ -357,11 +357,13 @@ function matchSmtPeer(plan,history,peer,at,ms){
  }
  if(ownPivot<0)return {status:'none'};
  const level=extreme(history[ownPivot]),peerLevel=extreme(peer.rows[peerPivot]);
- if(!breaks(extreme(history[index]),level)||
+ const brokeOwn=breaks(extreme(history[index]),level);
+ const brokePeer=breaks(extreme(peer.rows[index]),peerLevel);
+ if(brokeOwn===brokePeer||(!brokeOwn&&!allowPeerBreak)||
   history.slice(ownPivot+1,index).some(bar=>breaks(extreme(bar),level))||
-  peer.rows.slice(peerPivot+1).some(bar=>breaks(extreme(bar),peerLevel)))return {status:'none'};
+  peer.rows.slice(peerPivot+1,index).some(bar=>breaks(extreme(bar),peerLevel)))return {status:'none'};
  return {status:'matched',symbol:peer.symbol,at:at+ms,level,peerLevel:peer.inverse?1/peerLevel:peerLevel,
-  ...(peer.inverse?{inverse:true}:{}),pivotAt:history[ownPivot].start,peerPivotAt:peer.rows[peerPivot].start};
+  ...(peer.inverse?{inverse:true}:{}),...(!brokeOwn?{peerBroke:true}:{}),pivotAt:history[ownPivot].start,peerPivotAt:peer.rows[peerPivot].start};
 }
 // Keep the newest matching opportunity within each market and instrument.
 function latestByAsset(plans){

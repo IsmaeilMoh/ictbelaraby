@@ -586,7 +586,11 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
   for(const match of o.smt.matches||[o.smt]){
    const peerExtreme=(bullish!==Boolean(match.inverse))?'القاع':'القمة';
    node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+match.symbol+' · '+o.frame+' د · '+dual(match.at),details);
-   node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(match.level)+'، وحافظ '+match.symbol+' على '+peerExtreme+' عند '+money(match.peerLevel)+(match.inverse?' · مقارنة عكسية.':'.'),details,'dc-muted');
+   const ownExtreme=bullish?'القاع':'القمة';
+   const comparison=match.peerBroke
+    ?match.symbol+' تجاوز '+peerExtreme+' عند '+money(match.peerLevel)+'، وحافظ '+o.symbol+' على '+ownExtreme+' عند '+money(match.level)
+    :o.symbol+' تجاوز '+ownExtreme+' عند '+money(match.level)+'، وحافظ '+match.symbol+' على '+peerExtreme+' عند '+money(match.peerLevel);
+   node('p',comparison+(match.inverse?' · مقارنة عكسية.':'.'),details,'dc-muted');
   }
   if(o.smt.partial)node('p','تعذّر تقييم بعض أزواج المقارنة بسبب نقص الشموع المتزامنة.',details,'dc-muted');
  }else if(o.smt?.status==='none')node('p','لم تُرصد مطابقة SMT وفق شروط المقارنة.',details,'dc-muted');
