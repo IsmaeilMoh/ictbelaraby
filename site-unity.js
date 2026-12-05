@@ -39,7 +39,7 @@ function makeDock(){
  const [key,label,path]=toolsRoute;
  const more=link(key,label,base+path);
  const oldIcon=more.firstChild;if(oldIcon)oldIcon.remove();more.prepend(icon('more',true));
- if(toolsNavigation)more.setAttribute('aria-current',page==='tools.html'?'page':'location');
+ if(window.ICTNavigation?.currentSection()==='more')more.setAttribute('aria-current',page==='tools.html'?'page':'location');
  more.setAttribute('aria-label','الأدوات — دليل أقسام الموقع');dock.append(more);
  document.body.append(dock);document.body.dataset.ictNavOwner='unity';
 }
