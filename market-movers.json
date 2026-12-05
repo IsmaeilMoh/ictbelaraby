@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T03:44:59.916657Z",
+  "updatedAt": "2026-12-05T04:45:07.040308Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -77,8 +77,8 @@
       "symbol": "XAUUSD",
       "label": "الذهب — عقود COMEX الآجلة",
       "category": "metals",
-      "change": 4.2092,
-      "price": 3820.1,
+      "change": 3.2053,
+      "price": 3783.3,
       "quotedAt": "2026-12-04T21:59:58Z",
       "proxy": true,
       "url": "https://www.tradingview.com/symbols/XAUUSD/"
@@ -87,8 +87,8 @@
       "symbol": "XAGUSD",
       "label": "الفضة — عقود COMEX الآجلة",
       "category": "metals",
-      "change": 8.3461,
-      "price": 46.5,
+      "change": 7.4677,
+      "price": 46.123,
       "quotedAt": "2026-12-04T21:59:58Z",
       "proxy": true,
       "url": "https://www.tradingview.com/symbols/XAGUSD/"
@@ -117,9 +117,9 @@
       "symbol": "DJ30",
       "label": "Dow Jones",
       "category": "index",
-      "change": -0.0279,
-      "price": 50760.79,
-      "quotedAt": "2026-12-04T21:48:34Z",
+      "change": -0.0278,
+      "price": 50760.8,
+      "quotedAt": "2026-12-04T21:00:00Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/DJI/"
     },
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": -26.1207,
-      "price": 44047.99,
-      "quotedAt": "2026-12-05T03:44:47Z",
+      "change": -25.2737,
+      "price": 44552.98,
+      "quotedAt": "2026-12-05T04:45:02Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": -16.2099,
-      "price": 1392.3,
-      "quotedAt": "2026-12-05T03:44:54Z",
+      "change": -15.415,
+      "price": 1405.51,
+      "quotedAt": "2026-12-05T04:45:02Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
