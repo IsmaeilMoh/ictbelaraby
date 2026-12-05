@@ -1,10 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-dropdown-theme';
+const CACHE='ict-shell-2026-12-05-surface-palette';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-floor-banner.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=dropdown-theme",
+ "./workbench-preview.css?v=surface-palette",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",

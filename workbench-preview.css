@@ -936,3 +936,43 @@ html.ict-chime-preview[data-theme] main select option:disabled:not(:checked) {
   outline-offset:-1px;
  }
 }
+
+/* Apply the current palette to nested surfaces in the standalone tools. */
+html.ict-chime-preview[data-theme] main :is(
+ #risk-results > div,#page-status,#rr,#workflow-journal .note,
+ .asset-status > span,.asset-tags a,.asset-empty,#traffic-status,.stats article,
+ #trust-app .security article,#trust-app .health > div
+) {
+ background:var(--preview-tint)!important;
+ border-color:var(--preview-line)!important;
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] main :is(#risk-results > div,.stats article) small {
+ color:var(--preview-muted)!important;
+}
+html.ict-chime-preview[data-theme] main .asset-status .stale,
+html.ict-chime-preview[data-theme] #app .open-zone {
+ background:var(--preview-badge)!important;
+ color:var(--preview-accent-ink)!important;
+}
+html.ict-chime-preview[data-theme] main :is(.track:has(> #check-fill),#ict-rp-chart) {
+ background:var(--neo-well)!important;
+ border-color:var(--neo-edge)!important;
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] #app .news-photo {
+ background:var(--neo-face)!important;
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] body #trust-operations-6919.t19-section {
+ --ict-card:var(--preview-surface);
+ --ict-card2:var(--preview-tint);
+ --ict-text:var(--preview-ink);
+ --ict-muted:var(--preview-muted);
+ --ict-border:var(--preview-line);
+ --ict-accent:var(--preview-accent-ink);
+ --ict-accent-contrast:var(--preview-surface);
+}
+html.ict-chime-preview[data-theme] body[data-ict-tools-navigation] .mobile-bottom a:is([aria-current="page"],[aria-current="location"]) {
+ background:var(--preview-badge);
+}
