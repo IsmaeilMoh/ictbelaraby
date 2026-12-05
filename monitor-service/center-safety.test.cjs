@@ -37,7 +37,20 @@ function testSmtEvidence() {
   assert.deepEqual(decision.smtPeers('XAUUSD','metals'),['XAGUSD']);
   assert.equal(decision.smtEvidence(gold,own,new Map([['XAGUSD',eth]]),interval).status,'matched');
   assert.equal(decision.smtEvidence(gold,own,reference,interval).reason,'reference_history');
-  assert.ok(decision.smtPeers('EURUSD','forex').includes('GBPUSD'));
+  const majors=['EURUSD','GBPUSD','USDJPY','AUDUSD','NZDUSD','USDCHF','USDCAD'];
+  for(const symbol of majors)
+    assert.deepEqual(decision.smtPeers(symbol,'forex'),majors.filter(peer=>peer!==symbol));
+  const forex={...plan,market:'forex',symbol:'EURUSD'};
+  const inverse=eth.map(bar=>({...bar,open:1/bar.open,close:1/bar.close,low:1/bar.high,high:1/bar.low}));
+  const forexRefs=new Map([['GBPUSD',eth],['USDJPY',inverse]]);
+  const forexMatches=decision.smtEvidence(forex,own,forexRefs,interval);
+  assert.equal(forexMatches.partial,true);
+  assert.deepEqual(forexMatches.matches.map(match=>match.symbol).sort(),['GBPUSD','USDJPY']);
+  const yen=forexMatches.matches.find(match=>match.symbol==='USDJPY');
+  assert.equal(yen.inverse,true);
+  assert.equal(yen.peerLevel,inverse[26].high);
+  assert.equal(decision.smtEvidence(forex,own,new Map([['GBPUSD',own]]),interval).reason,'reference_history');
+
   for(const [market,symbol] of [['indices','NAS100'],['stocks','TSLA'],['energy','USOIL']])
     assert.ok(decision.smtPeers(symbol,market).length);
   const future=[...eth,{...eth[32],start:now,low:130}];

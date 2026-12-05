@@ -293,11 +293,9 @@ const traditionalBenchmarks={
 function smtPeers(symbol,market='crypto'){
  if(market==='crypto')return smtBenchmarks.filter(peer=>peer!==symbol);
  if(market==='forex'){
-  const base=symbol.slice(0,3),quote=symbol.slice(3);
+  const currencies=[symbol.slice(0,3),symbol.slice(3)];
   return traditional.listed('forex').map(([peer])=>peer)
-   .filter(peer=>peer!==symbol&&(peer.slice(0,3)===base||peer.slice(3)===quote))
-   .sort((a,b)=>Number(b.endsWith('USD')||b.startsWith('USD'))-Number(a.endsWith('USD')||a.startsWith('USD')))
-   .slice(0,3);
+   .filter(peer=>peer!==symbol&&currencies.some(code=>peer.slice(0,3)===code||peer.slice(3)===code));
  }
  return (traditionalBenchmarks[market]||[]).filter(peer=>peer!==symbol);
 }
@@ -325,17 +323,27 @@ function smtEvidence(plan,bars,references,ms){
  const pairs=peers.map(symbol=>{
   const byTime=new Map((references.get(symbol)||[]).map(bar=>[bar.start,bar]));
   const rows=history.map(bar=>byTime.get(bar.start));
-  return {symbol,rows};
+  // Opposite sides of a shared currency require opposite price extremes.
+  const inverse=market==='forex'&&(plan.symbol.slice(0,3)===symbol.slice(3)||plan.symbol.slice(3)===symbol.slice(0,3));
+  return {symbol,rows:inverse?rows.map(bar=>bar&&{...bar,close:1/bar.close,low:1/bar.high,high:1/bar.low}):rows,inverse};
  });
  const complete=pairs.filter(peer=>peer.rows.every(Boolean));
  if(!complete.length||(market==='crypto'&&complete.length!==pairs.length))return {status:'unavailable',reason:'reference_history'};
- let [peer]=complete;
+ let eligible=complete;
  if(market!=='crypto'||complete.length>1){
   for(const candidate of complete)candidate.correlation=returnCorrelation(history.slice(0,-1),candidate.rows.slice(0,-1));
-  const eligible=complete.filter(candidate=>candidate.correlation>=0.4).sort((a,b)=>b.correlation-a.correlation);
-  if(!eligible.length)return {status:'none'};
-  [peer]=eligible;
+  eligible=complete.filter(candidate=>candidate.correlation>=0.4).sort((a,b)=>b.correlation-a.correlation);
  }
+ if(market==='forex'){
+  const matches=eligible.map(peer=>matchSmtPeer(plan,history,peer,at,ms)).filter(match=>match.status==='matched');
+  if(matches.length)return {...matches[0],matches,partial:complete.length<pairs.length};
+  if(complete.length<pairs.length)return {status:'unavailable',reason:'reference_history'};
+  if(!eligible.length)return {status:'unavailable',reason:'weak_correlation'};
+  return {status:'none'};
+ }
+ return eligible.length?matchSmtPeer(plan,history,eligible[0],at,ms):{status:'none'};
+}
+function matchSmtPeer(plan,history,peer,at,ms){
  const bullish=plan.side==='BUY';
  const extreme=bar=>bullish?bar.low:bar.high;
  const breaks=(a,b)=>bullish?a<b:a>b;
@@ -352,8 +360,8 @@ function smtEvidence(plan,bars,references,ms){
  if(!breaks(extreme(history[index]),level)||
   history.slice(ownPivot+1,index).some(bar=>breaks(extreme(bar),level))||
   peer.rows.slice(peerPivot+1).some(bar=>breaks(extreme(bar),peerLevel)))return {status:'none'};
- return {status:'matched',symbol:peer.symbol,at:at+ms,level,peerLevel,
-  pivotAt:history[ownPivot].start,peerPivotAt:peer.rows[peerPivot].start};
+ return {status:'matched',symbol:peer.symbol,at:at+ms,level,peerLevel:peer.inverse?1/peerLevel:peerLevel,
+  ...(peer.inverse?{inverse:true}:{}),pivotAt:history[ownPivot].start,peerPivotAt:peer.rows[peerPivot].start};
 }
 // Keep the newest matching opportunity within each market and instrument.
 function latestByAsset(plans){

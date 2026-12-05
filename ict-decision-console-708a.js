@@ -534,6 +534,10 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  }else{
   freshness.textContent=Number.isFinite(freshUntil)?'شموع الدخول قديمة؛ هذه النتيجة تخص وقت الفحص.':'حداثة شموع الدخول غير متاحة.';
  }
+ if(o.smt?.status==='matched'){
+  const peers=(o.smt.matches||[o.smt]).map(match=>match.symbol).join('، ');
+  node('p','SMT '+(o.side==='BUY'?'صعودي':'هبوطي')+' مع '+peers,c,'dc-result-source');
+ }
  const details=node('details','',c,'dc-result-details');
  node('summary','الأدلة والتوقيت والمصدر',details);
  node('p',source,details,'dc-result-source');
@@ -579,14 +583,19 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  node('p',zoneRow.join(' · '),details,'dc-muted');
  if(o.smt?.status==='matched'){
   const bullish=o.side==='BUY';
-  node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+o.smt.symbol+' · '+o.frame+' د · '+dual(o.smt.at),details);
-  node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(o.smt.level)+'، وحافظ '+o.smt.symbol+' على المستوى المقابل '+money(o.smt.peerLevel)+'.',details,'dc-muted');
+  for(const match of o.smt.matches||[o.smt]){
+   const peerExtreme=(bullish!==Boolean(match.inverse))?'القاع':'القمة';
+   node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+match.symbol+' · '+o.frame+' د · '+dual(match.at),details);
+   node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(match.level)+'، وحافظ '+match.symbol+' على '+peerExtreme+' عند '+money(match.peerLevel)+(match.inverse?' · مقارنة عكسية.':'.'),details,'dc-muted');
+  }
+  if(o.smt.partial)node('p','تعذّر تقييم بعض أزواج المقارنة بسبب نقص الشموع المتزامنة.',details,'dc-muted');
  }else if(o.smt?.status==='none')node('p','لم تُرصد مطابقة SMT وفق شروط المقارنة.',details,'dc-muted');
  else if(o.smt?.status==='unavailable'){
   const reasons={
    no_sweep:'هذا النموذج لا يتضمن شمعة سحب سيولة صالحة للمقارنة.',
    asset_history:'الشموع السابقة للأصل غير كافية أو غير متصلة.',
    reference_history:'شموع المقارنة من مزوّد الأصل غير متاحة أو غير متزامنة.',
+   weak_correlation:'الأزواج المتاحة لم تحقق حد الارتباط المطلوب خلال نافذة الفحص.',
    no_peer:'لا يتوفر أصل مقارن لهذه الأداة في دليل الفئة.'
   };
   node('p','تعذّر تقييم SMT. '+reasons[o.smt.reason],details,'dc-muted');
@@ -686,7 +695,9 @@ function resultFilter(parent,label,all,options){
 }
 function makeSmtFilter(parent){
  return resultFilter(parent,'دليل SMT','جميع الفرص',[
-  {value:'matched',textContent:'الفرص المدعومة بـ SMT فقط'}
+  {value:'matched',textContent:'رُصد SMT'},
+  {value:'none',textContent:'لم يُرصد SMT'},
+  {value:'unavailable',textContent:'تعذّر تقييم SMT'}
  ]);
 }
 function matchesSmt(plan,filter){return !filter?.value||plan.smt?.status===filter.value}
@@ -823,7 +834,7 @@ async function addSmtEvidence(result,entryBars,requests,abortSignal){
  const normalize=bars=>structure.normalize(bars,result.frame,result.checkedAt).rows;
  const peers=api.smtPeers(result.symbol,result.market);
  const references=new Map(await Promise.all(peers.map(async peer=>{
-  const key=peer+':'+result.frame;
+  const key=result.market+':'+peer+':'+result.frame;
   const cached=requests.get(key);
   if(!cached||cached.close!==result.lastCompleteAt){
    const rows=Promise.resolve().then(()=>{
