@@ -1,11 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-agenda-impact';
+const CACHE='ict-shell-2026-12-05-dropdown-theme';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-floor-banner.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=header-banner",
- "./workbench-preview.css?v=agenda-impact",
+ "./workbench-preview.css?v=dropdown-theme",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",

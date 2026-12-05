@@ -884,3 +884,55 @@ html.ict-chime-preview[data-theme] #app .agenda-week button[aria-pressed="true"]
 html[data-theme="dark"] #app .event-table-grid .impact.low {--impact-ink:var(--palette-rose)}
 html[data-theme="dark"] #app .event-table-grid .impact.medium {--impact-ink:#ffab65}
 html[data-theme="dark"] #app .event-table-grid .impact.high {--impact-ink:#ff8799}
+
+/* Theme the dropdown as well as the closed field. Native menus keep their platform fallback. */
+html.ict-chime-preview[data-theme] main select {
+ color-scheme:inherit;
+ accent-color:var(--preview-action);
+}
+html.ict-chime-preview[data-theme] main select :is(option,optgroup) {
+ background:var(--preview-surface)!important;
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] main select option:checked {
+ background:var(--preview-action)!important;
+ color:var(--preview-on-action)!important;
+}
+html.ict-chime-preview[data-theme] main select option:disabled:not(:checked) {
+ color:var(--preview-muted)!important;
+}
+@supports (appearance:base-select) and selector(::picker(select)) {
+ html.ict-chime-preview[data-theme] main select:not([multiple],[size]),
+ html.ict-chime-preview[data-theme] main select:not([multiple],[size])::picker(select) {
+  appearance:base-select;
+ }
+ html.ict-chime-preview[data-theme] main select:not([multiple],[size]) {
+  min-inline-size:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+ }
+ html.ict-chime-preview[data-theme] main select:not([multiple],[size])::picker(select) {
+  max-inline-size:calc(100vw - 24px);
+  max-block-size:min(20rem,55dvh);
+  overflow:auto;
+  padding:4px;
+  border:1px solid var(--preview-line);
+  border-radius:12px;
+  background:var(--preview-surface);
+  color:var(--preview-ink);
+  box-shadow:var(--preview-raised);
+ }
+ html.ict-chime-preview[data-theme] main select:not([multiple],[size]) option {
+  min-block-size:40px;
+  padding:8px 10px;
+  border-radius:7px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+ }
+ html.ict-chime-preview[data-theme] main select:not([multiple],[size]) option:is(:focus-visible,:hover):not(:checked,:disabled) {
+  background:var(--preview-tint)!important;
+  outline:1px solid var(--preview-accent-ink);
+  outline-offset:-1px;
+ }
+}
