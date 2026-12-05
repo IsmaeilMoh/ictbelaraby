@@ -91,7 +91,7 @@ html.ict-chime-preview .workbench-nav a {
  white-space:nowrap;
 }
 html.ict-chime-preview .workbench-nav a:hover {background:var(--preview-tint)}
-html.ict-chime-preview .workbench-nav a[aria-current="page"] {
+html.ict-chime-preview .workbench-nav a:is([aria-current="page"],[aria-current="location"]) {
  background:var(--workbench-action-surface);
  color:var(--workbench-action-ink)!important;
 }
@@ -125,7 +125,7 @@ html.ict-chime-preview body main.ict-page-content {
 html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .workbench-nav a {
  color:var(--preview-ink)!important;
 }
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .workbench-nav a[aria-current="page"] {
+html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .workbench-nav a:is([aria-current="page"],[aria-current="location"]) {
  background:var(--workbench-action-surface)!important;
  color:var(--workbench-action-ink)!important;
 }
@@ -194,7 +194,7 @@ html.ict-chime-preview.has-workbench-nav[data-theme] a.editorial-brand:focus-vis
  outline:2px solid var(--preview-accent-ink)!important;
  outline-offset:5px;
 }
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .workbench-nav a[aria-current="page"] {
+html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .workbench-nav a:is([aria-current="page"],[aria-current="location"]) {
  background:var(--preview-tint)!important;
  color:var(--preview-ink)!important;
  box-shadow:inset 0 -2px var(--palette-copper);
@@ -968,4 +968,34 @@ html.ict-chime-preview[data-theme] body #trust-operations-6919.t19-section {
 }
 html.ict-chime-preview[data-theme] body[data-ict-tools-navigation] .mobile-bottom a:is([aria-current="page"],[aria-current="location"]) {
  background:var(--preview-badge);
+}
+
+/* Use the editorial palette for text on solid cards and selected controls. */
+html.ict-chime-preview[data-theme] #app .calendar-day :is(.related-asset-links a, .related-asset-links bdi, .agenda-release a),
+html.ict-chime-preview[data-theme] #panel-strategy .r14-expert-body button.ghost,
+html.ict-chime-preview[data-theme] #trust-app .security article > b {
+ color:var(--preview-ink)!important;
+}
+html.ict-chime-preview[data-theme] :is(
+ #main .stats article > span,
+ #trust-app .security article > p,
+ .asset-loading
+) {
+ color:var(--preview-muted)!important;
+}
+html.ict-chime-preview[data-theme] #app .filter-bar button.chip.active[data-filter="rf"],
+html.ict-chime-preview[data-theme] #app :is(.session-pro-state, .ict-learning5c-head > span) {
+ color:var(--preview-accent-ink)!important;
+}
+
+#ict-tradfi-2c .ict-live-tablebox {
+ max-inline-size:100%;
+ overflow-x:auto;
+}
+#ict-tradfi-2c .ict-live-tablebox table {
+ inline-size:100%;
+}
+#ict-tradfi-2c .ict-live-tablebox:focus-visible {
+ outline:2px solid var(--preview-accent-ink);
+ outline-offset:2px;
 }

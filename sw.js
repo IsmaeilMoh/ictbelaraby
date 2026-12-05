@@ -1,11 +1,11 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-crypto-smt-both-references';
+const CACHE='ict-shell-2026-12-05-site-audit-fixes';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=soft-banner",
- "./workbench-preview.js",
+ "./workbench-preview.css?v=site-audit-fixes",
+ "./workbench-preview.js?v=site-audit-fixes",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
  "./assets/fonts/Almarai-ExtraBold.ttf",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=hero-clean-text",
+ "./app.js?v=site-audit-fixes",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -210,7 +210,7 @@ const CORE=[
  "./site-unity.js?v=7.0.68-tools-navigation",
  "./site-visual-system.css?v=7.0.51-shared-design",
  "./smart-desk.html",
- "./smart-desk.js",
+ "./smart-desk.js?v=site-audit-fixes",
  "./smart-weekly-agenda.css?v=6833",
  "./style.css?v=7.0.61-agenda",
  "./theme-surfaces.css?v=6.8.14",
