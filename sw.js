@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-forex-smt-coverage';
+const CACHE='ict-shell-2026-12-05-graphite-system-bar';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -160,7 +160,7 @@ const CORE=[
  "./light-contrast.css?v=6.8.11",
  "./logo-original.jpeg",
  "./logo-transparent.png",
- "./manifest.json?v=opaque-app-icon",
+ "./manifest.json?v=graphite-system-bar",
  "./icon-192.png?v=opaque-app-icon",
  "./icon-512.png?v=opaque-app-icon",
  "./market-icons/aud.svg",
