@@ -7,12 +7,12 @@
   const route = location.pathname.split('/').pop() || 'index.html';
   const header = document.querySelector('header .header-inner');
   const sections = [
-    ['index.html#home', 'الرئيسية', ['home', '']],
-    ['index.html#markets', 'الأسواق', ['markets']],
-    ['index.html#agenda', 'الأجندة', ['agenda']],
-    ['decision-center.html', 'مركز الفرص', []],
-    ['index.html#recs', 'التوصيات', ['recs']],
-    ['tools.html', 'الأدوات', ['ict', 'links', 'news', 'intelligence', 'academy', 'calculators']]
+    ['home', 'index.html#home', 'الرئيسية'],
+    ['markets', 'index.html#markets', 'الأسواق'],
+    ['agenda', 'index.html#agenda', 'الأجندة'],
+    ['decision', 'decision-center.html', 'مركز الفرص'],
+    ['recs', 'index.html#recs', 'التوصيات'],
+    ['more', 'tools.html', 'الأدوات']
   ];
 
   if (header) {
@@ -37,7 +37,7 @@
     const nav = document.createElement('nav');
     nav.className = 'workbench-nav';
     nav.setAttribute('aria-label', 'التنقل الرئيسي');
-    for (const [i, [href, label]] of sections.entries()) {
+    for (const [i, [, href, label]] of sections.entries()) {
       const link = document.createElement('a');
       link.href = new URL(href, base);
       link.textContent = label;
@@ -49,16 +49,16 @@
     header.insertBefore(nav, header.querySelector('.header-actions'));
     root.classList.add('has-workbench-nav');
     const updateNav = () => {
-      const hash = location.hash.slice(1).split('/')[0];
-      const toolsSection = document.body.hasAttribute('data-ict-tools-navigation') && route !== 'decision-center.html';
+      const section = window.ICTNavigation?.currentSection(true);
       [...nav.children].forEach((link, i) => {
-        const [href, , hashes] = sections[i];
-        const active = route === 'index.html' ? hashes.includes(hash) : route === href || (toolsSection && href === 'tools.html');
-        if (active) link.setAttribute('aria-current', href === 'tools.html' && route !== href ? 'location' : 'page');
+        const [key, href] = sections[i];
+        if (key === section) link.setAttribute('aria-current', key === 'more' && route !== href ? 'location' : 'page');
         else link.removeAttribute('aria-current');
       });
     };
-    updateNav();
+    // Some pages load the shared platform script after this file.
+    if (!window.ICTNavigation && document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', updateNav, {once:true});
+    else updateNav();
     window.addEventListener('hashchange', updateNav);
   }
 

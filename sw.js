@@ -1,17 +1,17 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-site-audit-fixes';
+const CACHE='ict-shell-2026-12-05-shared-nav-state';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
  "./workbench-preview.css?v=site-audit-fixes",
- "./workbench-preview.js?v=site-audit-fixes",
+ "./workbench-preview.js?v=shared-nav-state",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
  "./assets/fonts/Almarai-ExtraBold.ttf",
  "./site-content-width.css?v=1",
- "./site-unity.js?v=7.0.71-tools-nav",
- "./platform.js?v=7.0.71-tools-nav",
+ "./site-unity.js?v=shared-nav-state",
+ "./platform.js?v=shared-nav-state",
  "./platform.css?v=7.0.71-tools-nav",
  "./ict-market-tape.js?v=7.0.70-market-tape",
  "./",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=site-audit-fixes",
+ "./app.js?v=shared-nav-state",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -191,7 +191,6 @@ const CORE=[
  "./ops-room-fix.css?v=6.8.5",
  "./platform.css?v=5.4.0",
  "./platform.css?v=7.0.70-market-tape",
- "./platform.js?v=5.4.1-navigation",
  "./push-config.js",
  "./push.js",
  "./recs-command-6916.css?v=6.9.17",
@@ -206,8 +205,6 @@ const CORE=[
  "./site-typography-nav-fix.css?v=6.8.31",
  "./site-unity.css?v=6.8.34",
  "./site-unity.css?v=6.9.19.4",
- "./site-unity.js?v=7.0.58-navigation",
- "./site-unity.js?v=7.0.68-tools-navigation",
  "./site-visual-system.css?v=7.0.51-shared-design",
  "./smart-desk.html",
  "./smart-desk.js?v=site-audit-fixes",
