@@ -437,6 +437,17 @@ html.ict-chime-preview #app .editorial-market-side .preview-timing {margin:0}
   grid-template-rows:subgrid;
  }
 }
+/* Keep the brief at the foot of the news column when the carousel is taller. */
+@media (width > 970px) {
+ .editorial-market-side {
+  grid-template-rows:auto minmax(min-content,1fr);
+ }
+ @supports (grid-template-rows:subgrid) {
+  #app .editorial-market-side .home-brief {
+   grid-template-rows:auto auto minmax(min-content,1fr) auto;
+  }
+ }
+}
 @media (max-width:970px) {
  html.ict-chime-preview #app .editorial-market-grid {grid-template-columns:minmax(0,1fr)}
 }
