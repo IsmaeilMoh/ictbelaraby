@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-mobile-launch-animation';
+const CACHE='ict-shell-2026-12-05-mobile-launch-duration';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",

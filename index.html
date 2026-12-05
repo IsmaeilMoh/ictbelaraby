@@ -41,12 +41,13 @@
     if (installed && mobile) {
       const launch = document.getElementById('mobile-launch');
       const hide = () => { launch.hidden = true; };
+      const earliestHide = performance.now() + 1450;
       launch.hidden = false;
       // Release the screen even if a startup script stalls.
       const timeout = setTimeout(hide, 3000);
       document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(timeout);
-        hide();
+        setTimeout(hide, Math.max(0, earliestHide - performance.now()));
       }, {once:true});
     }
   }
