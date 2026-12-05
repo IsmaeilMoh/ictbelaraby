@@ -12,7 +12,7 @@
     ['index.html#agenda', 'الأجندة', ['agenda']],
     ['decision-center.html', 'مركز الفرص', []],
     ['index.html#recs', 'التوصيات', ['recs']],
-    ['tools.html', 'الأدوات', ['ict']]
+    ['tools.html', 'الأدوات', ['ict', 'links', 'news', 'intelligence', 'academy', 'calculators']]
   ];
 
   if (header) {
@@ -49,11 +49,12 @@
     header.insertBefore(nav, header.querySelector('.header-actions'));
     root.classList.add('has-workbench-nav');
     const updateNav = () => {
-      const hash = location.hash.slice(1);
+      const hash = location.hash.slice(1).split('/')[0];
+      const toolsSection = document.body.hasAttribute('data-ict-tools-navigation') && route !== 'decision-center.html';
       [...nav.children].forEach((link, i) => {
         const [href, , hashes] = sections[i];
-        const active = route === 'index.html' ? hashes.includes(hash) : route === href;
-        if (active) link.setAttribute('aria-current', 'page');
+        const active = route === 'index.html' ? hashes.includes(hash) : route === href || (toolsSection && href === 'tools.html');
+        if (active) link.setAttribute('aria-current', href === 'tools.html' && route !== href ? 'location' : 'page');
         else link.removeAttribute('aria-current');
       });
     };

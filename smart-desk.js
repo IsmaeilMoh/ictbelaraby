@@ -169,8 +169,35 @@ $('desk-status').innerHTML=`<div class="desk-source-heading">${failed.length?'ت
 }
 const synonyms=[[/الذهب|gold/i,'XAUUSD'],[/الفضة|silver/i,'XAGUSD'],[/ناسداك|nasdaq/i,'NAS100'],[/البيتكوين|بيتكوين|bitcoin/i,'BTC'],[/اليورو/i,'EURUSD'],[/التضخم/i,'CPI'],[/الوظائف/i,'NFP']];
 function search(q){let query=q.trim();for(const [re,target] of synonyms)if(re.test(query)){query+=' '+target;}const tokens=[...new Set(query.toLowerCase().split(/\s+/).filter(s=>s.length>1&&!['آخر','احدث','أحدث','عن','على','من','في','ما','هو','هي','التوصيات','التحليلات','اخبار','الأخبار'].includes(s)))];const entries=[...(data.analyses||[]).map(x=>({type:'تحليل',text:[x.title,x.asset,x.summary,x.body].join(' '),title:x.title||x.asset||'تحليل',date:x.published_at||x.date,link:'./#recs'})),...(data.recs||[]).filter(x=>!x.sample).map(x=>({type:'توصية',text:[x.title,x.pair,x.note,x.dir].join(' '),title:x.title||x.pair||'توصية',date:x.published_at||x.date,link:'./#recs'})),...(data.news||[]).map(x=>({type:'خبر',text:[x.title,x.src,x.tag].join(' '),title:x.title||'خبر',date:x.date,link:/^https:\/\/[^\s<>"']+$/.test(x.url||'')?x.url:'./#news'})),...(data.calendar||[]).map(x=>({type:'أجندة',text:[x.title,x.country,x.currency].join(' '),title:x.title||'حدث',date:x.date,link:'./#agenda'}))];const typeHint=/توصي/.test(q)?'توصية':/تحليل/.test(q)?'تحليل':/خبر|اخبار|أخبار/.test(q)?'خبر':null;const matches=entries.map(x=>{const text=x.text.toLowerCase();const score=tokens.reduce((v,t)=>v+(text.includes(t)?1:0),0)+(typeHint===x.type?1:0);return {...x,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,18);$('search-status').textContent=matches.length?`عُثر على ${matches.length} نتيجة مرتبطة بالسؤال من البيانات المنشورة. افتح المصدر للتحقق من التفاصيل.`:'لم أجد نتيجة مطابقة في البيانات المتاحة حاليًا. جرّب رمز الأصل أو اسم الحدث بالإنجليزية.';$('search-results').innerHTML=matches.map(x=>`<div class="search-result"><span>${escape(x.type)} · ${escape(fmt(x.date))}</span><b>${escape(x.title)}</b><p>${escape(x.text.slice(0,170))}</p><a href="${escape(x.link)}" ${x.link.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':''}>فتح المصدر ↗</a></div>`).join('')}
-function openTab(tab){const btn=document.querySelector('[data-tab="'+tab+'"]');if(!btn)return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});document.querySelectorAll('.tab-panel').forEach(panel=>panel.hidden=panel.id!=='tab-'+tab);refreshDeskIfDue()}
-function bind(){document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>openTab(btn.dataset.tab)));if(['dna','live','assistant'].includes(location.hash.slice(1)))openTab(location.hash.slice(1));window.addEventListener('hashchange',()=>{const tab=location.hash.slice(1);if(['dna','live','assistant'].includes(tab))openTab(tab)});$('refresh-desk').onclick=loadData;document.querySelector('#tab-live')?.addEventListener('click',e=>{if(e.target.closest('[data-desk-retry]'))loadData()});$('search-form').addEventListener('submit',e=>{e.preventDefault();search($('search-query').value)});document.querySelectorAll('[data-query]').forEach(b=>b.onclick=()=>{$('search-query').value=b.dataset.query;search(b.dataset.query)});bindJournal();refreshDeskIfDue();
+function openTab(tab){
+ const tabs=[...document.querySelectorAll('[role="tab"][data-tab]')];
+ const selected=tabs.find(btn=>btn.dataset.tab===tab);
+ if(!selected)return;
+ for(const button of tabs){
+  const active=button===selected;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-selected',String(active));
+  button.tabIndex=active?0:-1;
+  $(button.getAttribute('aria-controls')).hidden=!active;
+ }
+ refreshDeskIfDue();
+}
+function bind(){
+ const tabs=[...document.querySelectorAll('[role="tab"][data-tab]')];
+ tabs.forEach((button,index)=>{
+  button.addEventListener('click',()=>openTab(button.dataset.tab));
+  button.addEventListener('keydown',event=>{
+   const rtl=getComputedStyle(button).direction==='rtl';
+   const offset={ArrowLeft:rtl?1:-1,ArrowRight:rtl?-1:1}[event.key];
+   const target=event.key==='Home'?tabs[0]:event.key==='End'?tabs.at(-1):
+    offset===undefined?null:tabs[(index+offset+tabs.length)%tabs.length];
+   if(!target)return;
+   event.preventDefault();
+   openTab(target.dataset.tab);
+   target.focus();
+  });
+ });
+ if(['dna','live','assistant'].includes(location.hash.slice(1)))openTab(location.hash.slice(1));window.addEventListener('hashchange',()=>{const tab=location.hash.slice(1);if(['dna','live','assistant'].includes(tab))openTab(tab)});$('refresh-desk').onclick=loadData;document.querySelector('#tab-live')?.addEventListener('click',e=>{if(e.target.closest('[data-desk-retry]'))loadData()});$('search-form').addEventListener('submit',e=>{e.preventDefault();search($('search-query').value)});document.querySelectorAll('[data-query]').forEach(b=>b.onclick=()=>{$('search-query').value=b.dataset.query;search(b.dataset.query)});bindJournal();refreshDeskIfDue();
  // One inexpensive timer checks eligibility; requests run only while the public-data tab is active.
  setInterval(refreshDeskIfDue,DESK_REFRESH_MS);
  document.addEventListener('visibilitychange',refreshDeskIfDue);
