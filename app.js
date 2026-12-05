@@ -253,7 +253,7 @@ function home(){
    </div>
   </div>
   <div class="editorial-banner-image">
-   <img src="assets/trading-desk-banner.webp" alt="" width="1440" height="960" fetchpriority="high">
+   <img src="assets/candlestick-hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
   </div>
  </section>
  <section class="preview-editorial editorial-market-grid" aria-label="الأخبار وحركة الأسواق">
