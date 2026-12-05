@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "ICT بالعربي — مساحة المتداول",
+  "short_name": "ICT بالعربي",
+  "description": "الأخبار والأسواق والتوصيات والأجندة وأدوات ICT",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "icons": [
+    {
+      "src": "startup-icon-192-desktop-white.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "startup-icon-512-desktop-white.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "categories": [
+    "finance",
+    "news"
+  ],
+  "shortcuts": [
+    {
+      "name": "الأجندة الاقتصادية",
+      "url": "./index.html#agenda"
+    },
+    {
+      "name": "الأسواق",
+      "url": "./index.html#markets"
+    },
+    {
+      "name": "أدوات ICT",
+      "url": "./index.html#ict"
+    }
+  ]
+}
