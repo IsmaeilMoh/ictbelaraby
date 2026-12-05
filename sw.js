@@ -1,10 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-hero-clean-text';
+const CACHE='ict-shell-2026-12-05-white-splash-soft-banner';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=hero-clean-text",
+ "./workbench-preview.css?v=soft-banner",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
@@ -160,7 +160,7 @@ const CORE=[
  "./light-contrast.css?v=6.8.11",
  "./logo-original.jpeg",
  "./logo-transparent.png",
- "./manifest.json?v=citron-polish",
+ "./manifest.json?v=white-splash",
  "./market-icons/aud.svg",
  "./market-icons/btc.svg",
  "./market-icons/cad.svg",
