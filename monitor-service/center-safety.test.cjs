@@ -29,7 +29,7 @@ function testSmtEvidence() {
   own[32]={...own[32],low:93};
   const plan={symbol:'BTCUSDT',side:'BUY',modelEvidence:[own[32].start],formedAt:now};
   const reference=new Map([['ETHUSDT',eth]]);
-  assert.deepEqual(decision.smtEvidence(plan,own,reference,interval),{
+  assert.deepEqual(decision.smtEvidence(plan,own,reference,interval).matches[0],{
     status:'matched',symbol:'ETHUSDT',at:now,level:94,peerLevel:144,
     pivotAt:own[25].start,peerPivotAt:eth[26].start
   });
@@ -63,12 +63,24 @@ function testSmtEvidence() {
   assert.equal(decision.smtEvidence(plan,own,new Map([['ETHUSDT',swept]]),interval).status,'none');
   const mirror=rows=>rows.map(bar=>({...bar,open:300-bar.open,close:300-bar.close,low:300-bar.high,high:300-bar.low}));
   assert.equal(decision.smtEvidence({...plan,side:'SELL'},mirror(own),new Map([['ETHUSDT',mirror(eth)]]),interval).status,'matched');
-  // BTC tracks the alt more closely before the sweep. ETH's divergence cannot replace it.
+  // A match against ETH counts even when BTC tracks the alt more closely.
   const btc=own.map(bar=>({...bar}));
-  btc[25]={...btc[25],low:94};
   const alt={...plan,symbol:'SOLUSDT'};
-  assert.equal(decision.smtEvidence(alt,own,new Map([['BTCUSDT',btc],['ETHUSDT',eth]]),interval).status,'none');
-  assert.equal(decision.smtEvidence(alt,own,reference,interval).status,'unavailable');
+  const bothRefs=new Map([['BTCUSDT',btc],['ETHUSDT',eth]]);
+  assert.deepEqual(decision.smtEvidence(alt,own,bothRefs,interval).matches.map(match=>match.symbol),['ETHUSDT']);
+  const onlyEth=decision.smtEvidence(alt,own,reference,interval);
+  assert.equal(onlyEth.symbol,'ETHUSDT');
+  assert.equal(onlyEth.partial,true);
+  assert.deepEqual(decision.smtEvidence(alt,own,new Map([['BTCUSDT',btc]]),interval),{status:'unavailable',reason:'reference_history'});
+  const unswept=[...own.slice(0,32),{...own[32],low:95}];
+  const reversed=decision.smtEvidence(alt,unswept,new Map([['BTCUSDT',btc],['ETHUSDT',swept]]),interval);
+  assert.deepEqual(reversed.matches.map(match=>match.symbol).sort(),['BTCUSDT','ETHUSDT']);
+  assert.ok(reversed.matches.every(match=>match.peerBroke));
+  const bearishReverse=decision.smtEvidence({...alt,side:'SELL'},mirror(unswept),new Map([['BTCUSDT',mirror(btc)]]),interval);
+  assert.equal(bearishReverse.matches[0].peerBroke,true);
+  const olderSweep=[...btc];
+  olderSweep[31]={...btc[31],low:93};
+  assert.equal(decision.smtEvidence(alt,unswept,new Map([['BTCUSDT',olderSweep],['ETHUSDT',eth]]),interval).status,'none');
 }
 
 function syntheticBars() {
