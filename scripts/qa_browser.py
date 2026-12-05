@@ -19,6 +19,13 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            # Closing a page cancels any pending asset transfers.
+            pass
+
 
 async def isolate(page, base):
     async def route(request):
