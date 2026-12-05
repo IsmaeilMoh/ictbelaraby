@@ -1,11 +1,11 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-home-balance';
+const CACHE='ict-shell-2026-12-05-home-card-accents';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-floor-banner.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
  "./workbench-preview.css?v=header-banner",
- "./workbench-preview.css?v=home-balance",
+ "./workbench-preview.css?v=home-card-accents",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
@@ -20,7 +20,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=home-balance",
+ "./app.js?v=home-card-accents",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",

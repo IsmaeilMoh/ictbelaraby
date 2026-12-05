@@ -237,10 +237,10 @@ function showVisitorGoal(goalId){
 document.addEventListener('click',event=>{const button=event.target.closest('[data-visitor-goal]');if(button)showVisitorGoal(button.dataset.visitorGoal)});
 
 const homeTools=[
- {href:'decision-center.html',title:'مركز فرص ICT',description:'افحص الأسواق وراجع أدلة النماذج والفرص المحفوظة.'},
- {href:'workflow.html',title:'رحلة الصفقة الذكية',description:'خطّط للصفقة واحسب المخاطرة وسجّل نتيجتها.'},
- {href:'smart-desk.html',title:'غرفة المتداول اليومية',description:'راجع جاهزيتك وأداءك قبل بدء الجلسة.'},
- {href:'research.html',title:'مختبر الأبحاث التاريخية',description:'اختبر النماذج على شموع تاريخية وراجع الحالات.'}
+ {href:'decision-center.html',icon:'scan-search',title:'مركز فرص ICT',description:'افحص الأسواق وراجع أدلة النماذج والفرص المحفوظة.'},
+ {href:'workflow.html',icon:'strategy',title:'رحلة الصفقة الذكية',description:'خطّط للصفقة واحسب المخاطرة وسجّل نتيجتها.'},
+ {href:'smart-desk.html',icon:'smartdesk',title:'غرفة المتداول اليومية',description:'راجع جاهزيتك وأداءك قبل بدء الجلسة.'},
+ {href:'research.html',icon:'research',title:'مختبر الأبحاث التاريخية',description:'اختبر النماذج على شموع تاريخية وراجع الحالات.'}
 ];
 function home(){
  return `<section class="editorial-home-heading" aria-labelledby="preview-home-title">
@@ -262,7 +262,7 @@ function home(){
  </section>
  <section class="preview-tools" aria-labelledby="home-tools-heading">
   <div class="preview-section-heading"><h2 id="home-tools-heading">أدوات المتداول</h2></div>
-  <div id="home-tools-grid">${homeTools.map(tool=>`<a class="preview-tool-row" href="${tool.href}"><span class="preview-tool-copy"><strong>${tool.title}</strong><span>${tool.description}</span></span></a>`).join('')}</div>
+  <div id="home-tools-grid">${homeTools.map(tool=>`<a class="preview-tool-row" data-ict-icon="${tool.icon}" href="${tool.href}"><span class="preview-tool-copy"><strong>${tool.title}</strong><span>${tool.description}</span></span></a>`).join('')}</div>
  </section>
  ${homeReading()}<div class="editorial-discovery">${siteSearchSection()}${visitorGuideSection()}</div>${notificationCenter('compact')}`;
 }
