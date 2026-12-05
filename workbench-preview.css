@@ -853,3 +853,34 @@ html.ict-chime-preview[data-theme] #app .agenda-week button[aria-pressed="true"]
  text-align:center;
  overflow-wrap:anywhere;
 }
+
+/* Let agenda rows share one surface, with color reserved for impact. */
+#app .event-table-grid > :is(.event-head,.event-row),
+#app .event-table-grid > :is(.event-head,.event-row) > * {
+ background:transparent!important;
+}
+#app .event-table-grid > .event-row {
+ border-block-start:1px solid var(--preview-line);
+}
+#app .event-table-grid .impact {
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ padding:0;
+ background:transparent!important;
+ color:var(--impact-ink,var(--preview-muted))!important;
+}
+#app .event-table-grid .impact::before {
+ content:"";
+ inline-size:6px;
+ block-size:6px;
+ flex:none;
+ border-radius:50%;
+ background:currentColor;
+}
+#app .event-table-grid .impact.low {--impact-ink:#5d660c}
+#app .event-table-grid .impact.medium {--impact-ink:#a04508}
+#app .event-table-grid .impact.high {--impact-ink:#b4233b}
+html[data-theme="dark"] #app .event-table-grid .impact.low {--impact-ink:var(--palette-rose)}
+html[data-theme="dark"] #app .event-table-grid .impact.medium {--impact-ink:#ffab65}
+html[data-theme="dark"] #app .event-table-grid .impact.high {--impact-ink:#ff8799}
