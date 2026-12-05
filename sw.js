@@ -1,8 +1,8 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-hero-trading-photo';
+const CACHE='ict-shell-2026-12-05-hero-user-chart';
 const PREFIX='ict-shell-';
 const CORE=[
- "./assets/trading-desk-banner.webp",
+ "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
  "./workbench-preview.css?v=hero-background",
  "./workbench-preview.js",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=hero-trading-photo",
+ "./app.js?v=hero-user-chart",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
