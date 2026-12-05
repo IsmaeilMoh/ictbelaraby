@@ -252,6 +252,9 @@ function home(){
     <a class="editorial-secondary" data-ict-icon="markets" href="#markets">استكشف الأسواق</a>
    </div>
   </div>
+  <div class="editorial-banner-image">
+   <img src="assets/market-floor-hero.webp" alt="" width="1500" height="1000" fetchpriority="high">
+  </div>
  </section>
  <section class="preview-editorial editorial-market-grid" aria-label="الأخبار وحركة الأسواق">
   <div class="hero-news-column">${heroSlider()}</div>
