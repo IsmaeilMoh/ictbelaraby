@@ -1,11 +1,11 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-home-card-accents';
+const CACHE='ict-shell-2026-12-05-agenda-impact';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-floor-banner.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
  "./workbench-preview.css?v=header-banner",
- "./workbench-preview.css?v=home-card-accents",
+ "./workbench-preview.css?v=agenda-impact",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
