@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-opportunity-ux';
+const CACHE='ict-shell-2026-12-05-card-export-palette';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-floor-banner.webp",
@@ -84,7 +84,7 @@ const CORE=[
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=opportunity-ux",
- "./ict-decision-console-708a.js?v=opportunity-ux",
+ "./ict-decision-console-708a.js?v=card-export-palette",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=7.0.80-market-evidence",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",

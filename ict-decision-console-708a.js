@@ -387,8 +387,17 @@ function loadCardLogo(){
   logo.src=cardLogoData;
  });
 }
-async function saveCardImage(o,source,levelRows,status,evidence){
+async function saveCardImage(o,source,levelRows,status,evidence,zoneRow,reason){
+ const styles=getComputedStyle(document.documentElement);
+ const token=name=>styles.getPropertyValue(name).trim();
+ const colors={
+  canvas:token('--preview-canvas'),surface:token('--preview-surface'),
+  field:token('--preview-tint'),edge:token('--preview-line'),
+  ink:token('--preview-ink'),muted:token('--preview-muted'),
+  accent:token('--preview-accent-ink'),action:token('--preview-action')
+ };
  const logo=await loadCardLogo();
+ await document.fonts?.ready;
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
  if(!ctx)throw Error('Canvas unavailable');
@@ -407,8 +416,8 @@ async function saveCardImage(o,source,levelRows,status,evidence){
  const groups=[
   ['المصدر والأوقات',[source,'تكوّن النموذج · '+dual(o.formedAt),'وقت الرصد · '+dual(o.detectedAt),
    o.lastCompleteAt?'آخر إغلاق · '+dual(o.lastCompleteAt):null,confirmationDistanceLabel(o)]],
-  ['أدلة النموذج',[...(o.modelMatches||[]).map(m=>[m.label,m.evidence].filter(Boolean).join(' · ')),...evidence,...(o.evidence||[])]],
-  ['حالة التحقق',o.blocks||[]]
+  ['أدلة النموذج',[zoneRow.join(' · '),...(o.modelMatches||[]).map(m=>[m.label,m.evidence].filter(Boolean).join(' · ')),...evidence,...(o.evidence||[])]],
+  ['حالة التحقق',[...new Set([reason,...(o.blocks||[]),...(o.waiting||[])])]]
  ];
  ctx.font='25px '+family;
  const details=groups.map(([title,texts])=>[title,texts.filter(Boolean).flatMap(text=>wrap(text,contentWidth-12))])
@@ -416,9 +425,9 @@ async function saveCardImage(o,source,levelRows,status,evidence){
  canvas.width=width;
  canvas.height=545+details.reduce((sum,[,lines])=>sum+57+lines.length*38,0);
  const bg=ctx.createLinearGradient(0,0,width,canvas.height);
- bg.addColorStop(0,'#213d42');bg.addColorStop(1,'#0c1b24');
+ bg.addColorStop(0,colors.surface);bg.addColorStop(1,colors.canvas);
  ctx.fillStyle=bg;ctx.fillRect(0,0,width,canvas.height);
- ctx.fillStyle='#86d8b8';ctx.fillRect(width-margin-80,48,80,5);
+ ctx.fillStyle=colors.action;ctx.fillRect(width-margin-80,48,80,5);
  const print=(str,x,y,size,color,{bold=false,dir='rtl',max=contentWidth}={})=>{
   ctx.font=(bold?'700 ':'')+size+'px '+family;ctx.fillStyle=color;
   ctx.direction=dir;ctx.textAlign='right';ctx.fillText(str,x,y,max);
@@ -426,26 +435,27 @@ async function saveCardImage(o,source,levelRows,status,evidence){
  const logoScale=136/Math.max(logo.naturalWidth,logo.naturalHeight);
  ctx.drawImage(logo,margin,56,logo.naturalWidth*logoScale,logo.naturalHeight*logoScale);
  const right=width-margin;
- print('ICT بالعربي  ·  مركز فرص التداول الذكي',right,99,30,'#a4dfcd',{bold:true});
- print(o.symbol,right,178,64,'#f2fcfa',{bold:true,dir:'ltr'});
+ print('ICT بالعربي  ·  مركز فرص التداول الذكي',right,99,30,colors.accent,{bold:true});
+ print(o.symbol,right,178,64,colors.ink,{bold:true,dir:'ltr'});
  const side=o.side==='BUY'?'شراء':o.side==='SELL'?'بيع':o.side;
- print([side,o.frame+' دقيقة',status].join('  ·  '),right,230,32,'#d6e9e9',{bold:true});
+ print([side,o.frame+' دقيقة',status].join('  ·  '),right,230,32,colors.muted,{bold:true});
  const col=(contentWidth-22)/2;
  levelRows.forEach(([label,value],i)=>{
   const x=i%2===0?right-col:margin,y=264+Math.floor(i/2)*100;
   ctx.beginPath();ctx.roundRect(x,y,col,84,14);
-  ctx.fillStyle='#29484e';ctx.fill();
-  print(label,x+col-22,y+30,22,'#bde3d6',{max:col-44});
-  print(value,x+col-22,y+65,31,'#f2fcfa',{bold:true,dir:value==='غير متاح'?'rtl':'ltr',max:col-44});
+  ctx.fillStyle=colors.field;ctx.fill();
+  ctx.strokeStyle=colors.edge;ctx.lineWidth=1.5;ctx.stroke();
+  print(label,x+col-22,y+30,22,colors.muted,{max:col-44});
+  print(value,x+col-22,y+65,31,colors.ink,{bold:true,dir:value==='غير متاح'?'rtl':'ltr',max:col-44});
  });
  let y=495;
  for(const [title,lines] of details){
-  print(title,right,y,26,'#9adfc1',{bold:true});
+  print(title,right,y,26,colors.accent,{bold:true});
   y+=37;
-  for(const line of lines){print(line,right,y,25,'#e4f1ef');y+=38;}
+  for(const line of lines){print(line,right,y,25,colors.ink);y+=38;}
   y+=20;
  }
- print('قراءة بحثية من الشموع · الأسعار مرجعية · لا تصدر المنصة أوامر تداول',right,y,23,'#bde3d6');
+ print('قراءة بحثية من الشموع · الأسعار مرجعية · لا تصدر المنصة أوامر تداول',right,y,23,colors.muted);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
  if(!blob)throw Error('PNG unavailable');
  const url=URL.createObjectURL(blob);
@@ -554,14 +564,19 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  const confirmationDistance=confirmationDistanceLabel(o);
  if(confirmationDistance)node('p',confirmationDistance,details,'dc-muted');
  const levels=node('div','',c,'dc-levels');
- const levelRows=[[o.modelType==='turtle-soup'?'المستوى المسترد':o.modelType==='ifvg'?'منطقة IFVG':o.modelType==='ote'?'منطقة OTE':o.modelType==='breaker'?'منطقة Breaker':o.modelType==='amd'?'حد التراكم':'منطقة FVG',o.modelType==='turtle-soup'?money(o.entry):o.zone?money(o.zone.low)+' — '+money(o.zone.high):'غير متاحة'],['دخول مرجعي',money(o.entry)],['وقف هيكلي مرجعي',money(o.stop)],[o.liquidity?'هدف السيولة · '+o.rr.toFixed(2)+'R':'هدف مرجعي',money(o.target)]];
+ const zoneRow=[o.modelType==='turtle-soup'?'المستوى المسترد':o.modelType==='ifvg'?'منطقة IFVG':o.modelType==='ote'?'منطقة OTE':o.modelType==='breaker'?'منطقة Breaker':o.modelType==='amd'?'حد التراكم':'منطقة FVG',o.modelType==='turtle-soup'?money(o.entry):o.zone?money(o.zone.low)+' — '+money(o.zone.high):'غير متاحة'];
+ const levelRows=[
+  ['دخول مرجعي',money(o.entry)],['وقف هيكلي مرجعي',money(o.stop)],
+  [o.liquidity?'هدف السيولة':'هدف مرجعي',money(o.target)],
+  ['العائد إلى المخاطرة',Number.isFinite(o.rr)?o.rr.toFixed(2)+'R':'غير متاح']
+ ];
  c.insertBefore(levels,details);
  if(quoteRow)c.insertBefore(quoteRow.element,details);
- for(const [name,value] of [...levelRows.slice(1),['العائد إلى المخاطرة',Number.isFinite(o.rr)?o.rr.toFixed(2)+'R':'غير متاح']]){
+ for(const [name,value] of levelRows){
   const el=node('div','',levels);node('small',name,el);node('strong',value,el);
  }
 
- node('p',levelRows[0].join(' · '),details,'dc-muted');
+ node('p',zoneRow.join(' · '),details,'dc-muted');
  if(o.smt?.status==='matched'){
   const bullish=o.side==='BUY';
   node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+o.smt.symbol+' · '+o.frame+' د · '+dual(o.smt.at),details);
@@ -629,7 +644,7 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  save.addEventListener('click',async()=>{
   save.disabled=true;feedback.textContent='';
   try{
-   await saveCardImage(o,source,levelRows,status,evidence);
+   await saveCardImage(o,source,levelRows,status,evidence,zoneRow,reason);
    feedback.textContent='تم تجهيز صورة البطاقة للتنزيل.';
   }catch{feedback.textContent='تعذر حفظ الصورة. جرّب مرة أخرى.';}
   finally{save.disabled=false;}
