@@ -152,7 +152,8 @@ async def run(base):
                     failures.append(f'{route} at {width}px: {error}')
 
         await asyncio.gather(*(worker() for _ in range(6)))
-        assert not failures, '\n'.join(failures)
+        if failures:
+            raise AssertionError('\n'.join(failures))
         await check_navigation(browser, base)
         print(f'Passed {len(cases) * 2} page/theme checks, navigation, agenda and RTL tabs.')
 
@@ -164,6 +165,11 @@ if __name__ == '__main__':
         worker.start()
         try:
             asyncio.run(run(f'http://127.0.0.1:{server.server_port}/'))
+        except Exception as error:
+            if os.getenv('GITHUB_ACTIONS') == 'true':
+                message = str(error).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                print(f'::error title=Browser regression::{message[:8000]}')
+            raise
         finally:
             server.shutdown()
             worker.join()
