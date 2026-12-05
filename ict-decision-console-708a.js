@@ -5,6 +5,22 @@ const api=window.ICTDecisionEngine708A,live=window.ICTLiveFeed,structure=window.
 const catalog=window.ICTMarketCatalog;
 const traditional=window.ICTPublicMarkets;
 const selectedMarket=()=>marketSelect.value;
+const searchSettingsKey='ict-decision-search-settings-v1';
+let searchSettings={};
+try{
+ const saved=JSON.parse(localStorage.getItem(searchSettingsKey));
+ if(saved&&typeof saved==='object'&&!Array.isArray(saved))searchSettings=saved;
+}catch{}
+function saveSearchSettings(){
+ try{localStorage.setItem(searchSettingsKey,JSON.stringify(searchSettings))}catch{}
+}
+function restoreChoice(select,value){
+ if(typeof value==='string'&&[...select.options].some(option=>option.value===value))select.value=value;
+}
+function saveScanChoices(){
+ searchSettings.scan={market:selectedMarket(),frame:frame.value,type:modelType.value,phase:modelPhase.value};
+ saveSearchSettings();
+}
 const entryFrames=['5','15','60','240'];
 const traditionalStatus=$('dc-traditional-status');
 function displayTraditionalCatalog(preselected){
@@ -446,7 +462,7 @@ function freshCardQuote(quote,now){
 }
 function writeCardQuote({element,plan,risk},market,quote){
  if(!quote){
-  element.textContent='المسافة الحالية إلى الدخول: لا يتوفر سعر حديث.';
+  element.textContent='لا يتوفر سعر Bid/Ask حديث؛ تبقى مستويات البطاقة مرجعية.';
   return;
  }
  const buy=plan.side==='BUY';
@@ -485,50 +501,72 @@ function addBatchQuoteButton(actions,row){
   finally{button.disabled=false;}
  });
 }
-function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
+function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  const status=phases[o.research?.phase]||'رصد بحثي';
- const c=block([o.symbol,o.frame+' د',o.side,status].join(' · '),parent);
+ const c=block('',parent);
  c.classList.add('dc-wide','dc-result-card');
+ const heading=c.querySelector('h3');
+ const identity=node('span','',heading,'dc-result-identity');
+ node('bdi',o.symbol,identity);
+ node('span',o.frame+' د · '+(o.side==='BUY'?'شراء':o.side==='SELL'?'بيع':o.side),identity);
+ const badge=node('span',status,heading,'dc-result-phase');
+ badge.dataset.phase=o.research?.phase||'observed';
  const source=[origin,types[o.marketType],o.source].filter(Boolean).join(' · ');
- node('p',source,c,'dc-result-source');
+ const reason=o.research?.phase==='confirmed_research'?'تحقق شرط التأكيد البحثي في شموع مغلقة.':
+  o.research?.phase==='awaiting_confirmation'?(o.waiting?.[0]||'النموذج بانتظار تحقق شرط التأكيد.'):
+   'رُصد النموذج في الشموع المفحوصة.';
+ node('p',reason,c,'dc-result-reason');
+ if(o.blocks?.[0])node('p',o.blocks[0],c,'dc-result-caution');
+ const freshness=node('p','',c,'dc-result-freshness dc-muted');
+ if(Number.isFinite(freshUntil)&&freshUntil>Date.now()){
+  freshness.dataset.freshUntil=freshUntil;
+  freshness.hidden=true;
+ }else{
+  freshness.textContent=Number.isFinite(freshUntil)?'شموع الدخول قديمة؛ هذه النتيجة تخص وقت الفحص.':'حداثة شموع الدخول غير متاحة.';
+ }
+ const details=node('details','',c,'dc-result-details');
+ node('summary','الأدلة والتوقيت والمصدر',details);
+ node('p',source,details,'dc-result-source');
  const match=o.modelMatches?.find(item=>item.type!=='composite')||o.modelMatches?.[0];
  const model=match?.label||modelLabels[o.modelType];
  if(model||o.waiting?.[0]){
-  const summary=node('div','',c,'dc-muted');
+  const summary=node('div','',details,'dc-muted');
   if(model)node('p','النموذج المرصود: '+model+(match?.evidence?' · '+match.evidence:''),summary);
-  if(o.waiting?.[0])node('p','الشرط المرجعي للمتابعة: '+o.waiting[0],summary);
   if(Number.isFinite(o.stop))node('p','مستوى الإبطال المرجعي: '+money(o.stop),summary);
  }
  const tradingView=traditional.tradingViewLink(o.market,o.symbol,o.frame);
  if(tradingView){
   const label=tradingView.ticker?'فتح الشارت على TradingView · '+tradingView.ticker:'صفحة الرمز على TradingView · '+o.symbol;
-  const row=node('p','',c,'dc-result-chart'),link=node('a',label,row);
+  const row=node('p','',details,'dc-result-chart'),link=node('a',label,row);
   link.dataset.ictIcon='markets';
   link.href=tradingView.url;
   link.target='_blank';
   link.rel='noopener noreferrer';
  }
- node('p','الرصد: '+dual(o.detectedAt)+(o.lastCompleteAt?' | آخر إغلاق: '+dual(o.lastCompleteAt):''),c);
- if(o.research)node('p','وقت الحالة: '+dual(o.research.at)+' | تكوّن: '+dual(o.formedAt),c);
- if(o.research?.phase==='confirmed_research')node('p','تحقق شرط التأكيد في شموع مغلقة. التنفيذ يتطلب تحققًا مستقلًا.',c);
+ node('p','الرصد: '+dual(o.detectedAt)+(o.lastCompleteAt?' | آخر إغلاق: '+dual(o.lastCompleteAt):''),details);
+ if(o.research)node('p','وقت الحالة: '+dual(o.research.at)+' | تكوّن: '+dual(o.formedAt),details);
+ if(o.research?.phase==='confirmed_research')node('p','التنفيذ يتطلب تحققًا مستقلًا.',details);
  const risk=Math.abs(o.entry-o.stop);
  const canQuote=(quoteRows||batchQuote)&&Number.isFinite(o.entry)&&o.entry>0&&Number.isFinite(risk)&&risk>0&&['BUY','SELL'].includes(o.side);
- const quoteRow=canQuote?{element:node('p','',c,'dc-muted'),plan:o,risk}:null;
+ const quoteRow=canQuote?{element:node('p','Bid/Ask حديث غير متاح؛ المستويات مرجعية.',c,'dc-muted dc-result-quote'),plan:o,risk}:null;
  if(quoteRow&&quoteRows)quoteRows.push(quoteRow);
  if(quoteRow&&batchQuote)quoteRow.element.setAttribute('role','status');
  const confirmationDistance=confirmationDistanceLabel(o);
- if(confirmationDistance)node('p',confirmationDistance,c,'dc-muted');
+ if(confirmationDistance)node('p',confirmationDistance,details,'dc-muted');
  const levels=node('div','',c,'dc-levels');
  const levelRows=[[o.modelType==='turtle-soup'?'المستوى المسترد':o.modelType==='ifvg'?'منطقة IFVG':o.modelType==='ote'?'منطقة OTE':o.modelType==='breaker'?'منطقة Breaker':o.modelType==='amd'?'حد التراكم':'منطقة FVG',o.modelType==='turtle-soup'?money(o.entry):o.zone?money(o.zone.low)+' — '+money(o.zone.high):'غير متاحة'],['دخول مرجعي',money(o.entry)],['وقف هيكلي مرجعي',money(o.stop)],[o.liquidity?'هدف السيولة · '+o.rr.toFixed(2)+'R':'هدف مرجعي',money(o.target)]];
- for(const [name,value] of levelRows){
+ c.insertBefore(levels,details);
+ if(quoteRow)c.insertBefore(quoteRow.element,details);
+ for(const [name,value] of [...levelRows.slice(1),['العائد إلى المخاطرة',Number.isFinite(o.rr)?o.rr.toFixed(2)+'R':'غير متاح']]){
   const el=node('div','',levels);node('small',name,el);node('strong',value,el);
  }
 
+ node('p',levelRows[0].join(' · '),details,'dc-muted');
  if(o.smt?.status==='matched'){
   const bullish=o.side==='BUY';
-  node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+o.smt.symbol+' · '+o.frame+' د · '+dual(o.smt.at),c);
-  node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(o.smt.level)+'، وحافظ '+o.smt.symbol+' على المستوى المقابل '+money(o.smt.peerLevel)+'.',c,'dc-muted');
- }else if(o.smt?.status==='none')node('p','لم تُرصد مطابقة SMT وفق شروط المقارنة.',c,'dc-muted');
+  node('p','SMT '+(bullish?'صعودي':'هبوطي')+' مع '+o.smt.symbol+' · '+o.frame+' د · '+dual(o.smt.at),details);
+  node('p',o.symbol+' تجاوز '+(bullish?'قاعه':'قمته')+' عند '+money(o.smt.level)+'، وحافظ '+o.smt.symbol+' على المستوى المقابل '+money(o.smt.peerLevel)+'.',details,'dc-muted');
+ }else if(o.smt?.status==='none')node('p','لم تُرصد مطابقة SMT وفق شروط المقارنة.',details,'dc-muted');
  else if(o.smt?.status==='unavailable'){
   const reasons={
    no_sweep:'هذا النموذج لا يتضمن شمعة سحب سيولة صالحة للمقارنة.',
@@ -536,27 +574,26 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
    reference_history:'شموع المقارنة من مزوّد الأصل غير متاحة أو غير متزامنة.',
    no_peer:'لا يتوفر أصل مقارن لهذه الأداة في دليل الفئة.'
   };
-  node('p','تعذّر تقييم SMT. '+reasons[o.smt.reason],c,'dc-muted');
+  node('p','تعذّر تقييم SMT. '+reasons[o.smt.reason],details,'dc-muted');
  }
  if(o.stopLiquidity)node('p',
   (o.side==='BUY'?'الوقف أسفل ':'الوقف أعلى ')+(o.stopLiquidity.type==='sweep'?'ذيل سحب السيولة':o.side==='BUY'?'قاع مؤكّد':'قمة مؤكّدة')+
-  ' · '+money(o.stopLiquidity.level)+' · '+dual(o.stopLiquidity.at),c);
+  ' · '+money(o.stopLiquidity.level)+' · '+dual(o.stopLiquidity.at),details);
  if(o.liquidity)node('p',
   (o.side==='BUY'?'سيولة فوق قمة مؤكدة':'سيولة تحت قاع مؤكد')+' · '+(o.liquidity.frame==='D'?'يومي':o.liquidity.frame+' د')+
-   ' · '+dual(o.liquidity.at)+' | منتصف النطاق '+money(o.midpoint),c);
- if(o.dealingRange)node('p',(o.modelType==='turtle-soup'?'نطاق السحب إلى MSS ':o.modelType==='ifvg'?'نطاق انقلاب الفجوة ':'نطاق حركة السحب والإزاحة ')+money(o.dealingRange.low)+' — '+money(o.dealingRange.high)+' · إغلاق MSS '+dual(o.dealingRange.displacementAt+structure.FRAME_MS[o.frame]),c);
- if(o.interveningLiquidity)node('p','سيولة أقرب قبل الهدف: '+money(o.interveningLiquidity.level)+' · '+o.interveningLiquidity.rr.toFixed(2)+'R',c);
+   ' · '+dual(o.liquidity.at)+' | منتصف النطاق '+money(o.midpoint),details);
+ if(o.dealingRange)node('p',(o.modelType==='turtle-soup'?'نطاق السحب إلى MSS ':o.modelType==='ifvg'?'نطاق انقلاب الفجوة ':'نطاق حركة السحب والإزاحة ')+money(o.dealingRange.low)+' — '+money(o.dealingRange.high)+' · إغلاق MSS '+dual(o.dealingRange.displacementAt+structure.FRAME_MS[o.frame]),details);
+ if(o.interveningLiquidity)node('p','سيولة أقرب قبل الهدف: '+money(o.interveningLiquidity.level)+' · '+o.interveningLiquidity.rr.toFixed(2)+'R',details);
  const evidence=(o.modelEvidence||[]).map((at,i)=>Number.isFinite(at)?['سحب السيولة','MSS',o.modelType==='ifvg'?'الفجوة الأصلية':'FVG'][i]+' · '+dual(at):null).filter(Boolean);
- if(evidence.length)node('p',evidence.join(' | '),c);
+ if(evidence.length)node('p',evidence.join(' | '),details);
  if(o.modelMatches?.length){
-  node('h4','النماذج المطابقة',c);
-  const list=document.createElement('ul');c.append(list);
+  node('h4','النماذج المطابقة',details);
+  const list=document.createElement('ul');details.append(list);
   for(const match of o.modelMatches)node('li',[match.label,match.evidence].filter(Boolean).join(' · '),list);
  }
- if(o.evidence?.length){node('h4','أدلة السياق الأعلى',c);const ul=document.createElement('ul');c.append(ul);o.evidence.forEach(s=>node('li',s,ul))}
- const list=document.createElement('ul');
- c.append(list);
- for(const text of [...(o.blocks||[]),...(o.waiting||[])])node('li',text,list);
+ if(o.evidence?.length){node('h4','أدلة السياق الأعلى',details);const ul=document.createElement('ul');details.append(ul);o.evidence.forEach(s=>node('li',s,ul))}
+ const notes=[...(o.blocks||[]),...(o.waiting||[])].filter(text=>text!==reason&&text!==o.blocks?.[0]);
+ if(notes.length){const list=node('ul','',details);for(const text of notes)node('li',text,list);}
  const footer=node('footer','',c,'dc-result-footer');
  const actions=node('div','',footer,'dc-result-controls');
  actions.setAttribute('role','group');
@@ -579,7 +616,7 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
   });
  }
  const save=node('button','حفظ البطاقة كصورة',actions,'secondary');save.type='button';save.dataset.ictIcon='install';
- const resources=node('nav','',footer,'dc-result-resources');
+ const resources=node('nav','',details,'dc-result-resources');
  resources.setAttribute('aria-label','مراجع النموذج');
  const [lessonId,researchId]=modelResources(o);
  const lesson=node('a','شرح النموذج أو مفهومه',resources);
@@ -599,6 +636,14 @@ function card(parent,o,origin,{quoteRows,batchQuote=false}={}){
  });
  return c;
 }
+setInterval(()=>{
+ for(const el of root.querySelectorAll('.dc-result-freshness[data-fresh-until]')){
+  if(Date.now()<Number(el.dataset.freshUntil))continue;
+  delete el.dataset.freshUntil;
+  el.textContent='شموع الدخول قديمة؛ هذه النتيجة تخص وقت الفحص.';
+  el.hidden=false;
+ }
+},5000);
 const backgroundOutput=$('dc-background-output');
 let backgroundTimer;
 root.addEventListener('ict:background-scanned',e=>{
@@ -610,7 +655,7 @@ root.addEventListener('ict:background-scanned',e=>{
   node('p',message,empty);
   return;
  }
- for(const o of api.latestByAsset(entries))card(backgroundOutput,o,'مراقبة مجدولة');
+ for(const o of api.latestByAsset(entries))card(backgroundOutput,o,'مراقبة مجدولة',{freshUntil:o.lastCompleteAt+3*Number(o.frame)*60000});
  const expires=Math.min(...entries.map(o=>o.lastCompleteAt+3*Number(o.frame)*60000));
  backgroundTimer=setTimeout(()=>root.dispatchEvent(new CustomEvent('ict:background-scanned',{detail:{
   entries:entries.filter(o=>Date.now()<o.lastCompleteAt+3*Number(o.frame)*60000),
@@ -630,13 +675,30 @@ function makeSmtFilter(parent){
  ]);
 }
 function matchesSmt(plan,filter){return !filter?.value||plan.smt?.status===filter.value}
-let singleSmtSelection='';
+function addResetButton(parent,label,reset){
+ const button=node('button',label,parent,'secondary dc-filter-reset');
+ button.type='button';
+ button.dataset.ictIcon='refresh';
+ button.addEventListener('click',reset);
+ return button;
+}
+function resetScanFilters(parent){
+ if(!modelPhase.value&&!modelType.value)return;
+ addResetButton(parent,'مسح نوع النموذج والحالة',()=>{
+  modelType.value='';
+  modelPhase.value='';
+  saveScanChoices();
+  selectionChanged();
+  setState('مُسحت فلاتر النموذج والحالة. اضغط فحص السوق للبحث مجددًا.');
+  run.focus();
+ });
+}
 function show(res,visible){
  clear(output);
  if(!visible.length){
-  const empty=block('لا توجد نتائج مطابقة');empty.classList.add('dc-wide');
+  const empty=block('الأصول المطابقة: 0');empty.classList.add('dc-wide');
   node('p',modelPhase.value||modelType.value?'لم يُرصد نموذج حديث يطابق نوع النموذج والحالة المختارين.':'لم يُرصد نموذج حديث ضمن الشموع التي فُحصت.',empty);
-
+  resetScanFilters(empty);
  }
  const info=block('حالة الفحص ومصادره');info.classList.add('dc-wide');node('p','الأصل: '+res.symbol+' | المصدر: '+res.source+' | إطار الدخول '+res.frame+' دقائق | الشموع المستخدمة: '+res.sourceBars,info);node('p','وقت الفحص: '+dual(res.checkedAt)+' | آخر إغلاق لإطار الفرصة: '+(res.lastCompleteAt?dual(res.lastCompleteAt):'غير متاح'),info);
  const quote=node('p','Bid/Ask حديث غير متاح لهذه القراءة. مستويات الفرصة مرجعية.',info);
@@ -652,24 +714,29 @@ node('p','آخر إغلاق ساعة مرجعي: '+(res.price==null?'غير مت
  const safety=block('بوابات جودة البيانات والأخبار');const checks=[...res.blocks,...res.warnings];node('p',checks.length?'ملاحظات توقف اعتماد الخطة أو تحد من الوثوق:':'الفحوص العامة متاحة؛ كل نموذج يخضع أيضًا لشروطه الخاصة.',safety);if(checks.length){const ul=document.createElement('ul');safety.append(ul);checks.forEach(x=>node('li',x,ul))}if(res.nearbyNews.length){const ul=document.createElement('ul');safety.append(ul);res.nearbyNews.forEach(x=>node('li',x.title+' · '+dual(x.when),ul))}
  const quoteRows=[];
  if(visible.length){
-  const filterPanel=node('div','',output);
-  if(filterPanel){
-   filterPanel.className='dc-card dc-wide dc-form dc-result-filters';
-  }
-  const smtFilter=filterPanel?makeSmtFilter(filterPanel):null;
-  if(smtFilter)smtFilter.value=singleSmtSelection;
-  const empty=filterPanel?node('p','',filterPanel,'dc-muted'):null;
-  if(empty)empty.setAttribute('role','status');
+  const filterPanel=node('div','',output,'dc-card dc-wide dc-form dc-result-filters');
+  info.before(filterPanel);
+  const smtFilter=makeSmtFilter(filterPanel);
+  restoreChoice(smtFilter,searchSettings.singleSmt);
+  const empty=node('p','',filterPanel,'dc-muted dc-filter-status');
+  empty.setAttribute('role','status');
+  const reset=addResetButton(filterPanel,'مسح فلتر النتائج',()=>{
+   smtFilter.value='';
+   smtFilter.dispatchEvent(new Event('change',{bubbles:true}));
+   smtFilter.focus();
+  });
   const cards=res.opportunities.map(o=>({opportunity:o,element:card(output,{
    ...o,frame:res.frame,source:res.source,marketType:res.market==='crypto'?'PERPETUAL':'PROVIDER_NATIVE',
    detectedAt:res.checkedAt,lastCompleteAt:res.lastCompleteAt
-  },'فحص يدوي',{quoteRows})}));
+  },'فحص يدوي',{quoteRows,freshUntil:res.entryFreshUntil})}));
   const updateCards=()=>{
    const [selected]=api.latestByAsset(res.opportunities.filter(o=>matchesSmt(o,smtFilter)));
    for(const {opportunity,element} of cards)element.hidden=opportunity!==selected;
-   if(empty)empty.textContent=selected?'':'لا توجد فرصة مدعومة بـ SMT في نتائج هذا الفحص.';
+   empty.textContent=selected?'الأصول المطابقة: 1 من 1':'الأصول المطابقة: 0 من 1 · لا توجد فرصة تطابق الفلتر.';
+   reset.hidden=!smtFilter.value;
   };
-  smtFilter?.addEventListener('change',()=>{singleSmtSelection=smtFilter.value;updateCards()});
+  smtFilter.addEventListener('change',()=>{searchSettings.singleSmt=smtFilter.value;saveSearchSettings();updateCards()});
+  for(const {element} of cards)info.before(element);
   updateCards();
  }
  res.updateCardQuotes=quote=>updateCardQuoteRows(quoteRows,res.market,quote);
@@ -800,10 +867,17 @@ async function scanBatch(){
  );
  if(!isCrypto)sortOptions.push({value:'tickVolume',textContent:'الأكثر تحديثًا للسعر خلال 24 ساعة'});
  const sortFilter=addFilter('ترتيب النتائج','ترتيب الفحص',sortOptions);
+ const choices={phase:phaseFilter,frame:frameFilter,type:typeFilter,side:sideFilter,smt:smtFilter,sort:sortFilter};
+ for(const [key,select] of Object.entries(choices))restoreChoice(select,searchSettings.batch?.[market]?.[key]);
  const sortStatus=node('p','',filterControls,'dc-muted');
  if(sortStatus)sortStatus.setAttribute('role','status');
  const filterStatus=node('p','',filterControls,'dc-muted');
  filterStatus.setAttribute('role','status');
+ const reset=addResetButton(filterControls,'مسح فلاتر النتائج',()=>{
+  for(const select of Object.values(choices))select.value='';
+  filters.dispatchEvent(new Event('change'));
+  phaseFilter.focus();
+ });
  const cardsByAsset=new Map();
  const smtRequests=new Map();
  const matchesFilter=item=>(!phaseFilter.value||item.phase===phaseFilter.value)&&
@@ -819,7 +893,9 @@ async function scanBatch(){
   else visibleAssets.delete(asset);
  };
  const updateFilterStatus=()=>{
-  filterStatus.textContent=visibleAssets.size?'عرض '+visibleAssets.size+' من '+cardsByAsset.size+' أصل مطابق':'لا توجد نتائج تطابق الفلاتر المحددة.';
+  filterStatus.textContent='الأصول المطابقة: '+visibleAssets.size+' من '+cardsByAsset.size+
+   (visibleAssets.size?'':' · لا توجد نتائج تطابق الفلاتر المحددة.');
+  reset.hidden=!Object.values(choices).some(select=>select.value);
  };
  let activityRequest,activity=isCrypto?null:{volume:new Map(),tickVolume:new Map()};
  const applySort=()=>{
@@ -839,15 +915,20 @@ async function scanBatch(){
    ?label+(isCrypto?' من Bybit':' من Biquote')+(covered<visibleAssets.size?' · الأصول دون قراءة تظهر أخيرًا.':'.')
    :'لا تتوفر بيانات موثقة لهذا المقياس للنتائج المعروضة؛ تُعرض بترتيب الفحص.';
  };
- filters.addEventListener('change',()=>{
-  for(const [asset,cards] of cardsByAsset)updateAssetCards(asset,cards);
-  updateFilterStatus();
+ const ensureActivity=()=>{
   if(isCrypto&&activityLabels[sortFilter.value]&&!activityRequest){
    activityRequest=live.fetchTradingActivity24h().catch(()=>({})).then(values=>{
     activity=values;
     if(id===generation)applySort();
    });
   }
+ };
+ filters.addEventListener('change',()=>{
+  searchSettings.batch={...searchSettings.batch,[market]:Object.fromEntries(Object.entries(choices).map(([key,select])=>[key,select.value]))};
+  saveSearchSettings();
+  for(const [asset,cards] of cardsByAsset)updateAssetCards(asset,cards);
+  updateFilterStatus();
+  ensureActivity();
   applySort();
  });
  let checked=0,failed=0,halted=false;
@@ -877,13 +958,13 @@ async function scanBatch(){
       for(const opportunity of res.opportunities){
        const element=card(results,{
         ...opportunity,frame:tf,source:res.source,marketType:isCrypto?'PERPETUAL':'PROVIDER_NATIVE',detectedAt:res.checkedAt,lastCompleteAt:res.lastCompleteAt
-       },'فحص جماعي',{batchQuote:true});
+       },'فحص جماعي',{batchQuote:true,freshUntil:res.entryFreshUntil});
        cards.push({element,opportunity,phase:opportunity.research?.phase,frame:tf,types:opportunity.modelMatches.map(match=>match.type)});
       }
       filterControls.hidden=false;
       updateAssetCards(asset,cards);
       updateFilterStatus();
-      if(sortFilter.value)applySort();
+      if(sortFilter.value){ensureActivity();applySort();}
      }
     }catch(error){
      if(signal.aborted)break;
@@ -895,7 +976,10 @@ async function scanBatch(){
    if(checked+failed<total)await new Promise(resolve=>setTimeout(resolve,200));
   }
   if(id===generation){
-   if(!cardsByAsset.size)node('p',checked?'لم يُرصد نموذج مطابق في الأصول التي اكتمل فحصها.':'لم يكتمل فحص أي أصل.',results);
+   if(!cardsByAsset.size){
+    node('p',checked?'الأصول المطابقة: 0 · لم يُرصد نموذج مطابق في الأصول التي اكتمل فحصها.':'لم يكتمل فحص أي أصل.',results);
+    if(checked)resetScanFilters(results);
+   }
    setState((halted?'توقف الفحص بسبب رفض '+venue+' أو حدود الطلبات. ':signal.aborted?'أُوقف الفحص. ':'انتهى الفحص. ')+
     'تم فحص '+checked+' من '+total+' (أصل × إطار) · أصول مطابقة '+cardsByAsset.size+
     ' · تعذّر '+failed+' · لم تُفحص '+(total-checked-failed),halted||failed>0);
@@ -946,8 +1030,9 @@ function selectionChanged(){
  monitor.disabled=!symbol.value||symbol.value==='all'||frame.value==='all';
  setState(symbol.value==='all'?(selectedMarket()==='crypto'?'الفحص الجماعي يشمل جميع العقود المتاحة، حتى عند استخدام البحث.':'الفحص الجماعي يشمل جميع أصول الفئة المختارة.'):'اختر الأصل واضغط فحص السوق.');
 }
-marketSelect.addEventListener('change',()=>initCatalog());
-for(const field of [frame,symbol,modelType,modelPhase,roll])field.addEventListener('change',selectionChanged);
+marketSelect.addEventListener('change',()=>{saveScanChoices();initCatalog()});
+for(const field of [frame,modelType,modelPhase])field.addEventListener('change',()=>{saveScanChoices();selectionChanged()});
+for(const field of [symbol,roll])field.addEventListener('change',selectionChanged);
 run.addEventListener('click',()=>symbol.value==='all'||frame.value==='all'?scanBatch():scan(false));
 cancelBatch.addEventListener('click',cancelGroupedScan);
 monitor.addEventListener('click',()=>{if(active){stop();return}active=true;monitor.textContent='إيقاف المراقبة';monitor.setAttribute('aria-pressed','true');scan(false);timer=setInterval(()=>scan(true),60000)});
@@ -1007,8 +1092,15 @@ const params=new URLSearchParams(window.location.search);
 const requestedMarket=params.get('market');
 const requestedSymbol=params.get('symbol');
 const requestedModel=params.get('model');
-if([...modelType.options].some(option=>option.value===requestedModel))modelType.value=requestedModel;
-if(Object.hasOwn(traditional.MARKETS,requestedMarket))marketSelect.value=requestedMarket;
+const deepLink=Boolean(requestedSymbol)||[...marketSelect.options].some(option=>option.value===requestedMarket)||
+ [...modelType.options].some(option=>option.value===requestedModel);
+const savedScan=deepLink?null:searchSettings.scan;
+restoreChoice(modelType,savedScan?.type);
+restoreChoice(modelType,requestedModel);
+restoreChoice(modelPhase,savedScan?.phase);
+restoreChoice(frame,savedScan?.frame);
+restoreChoice(marketSelect,savedScan?.market);
+restoreChoice(marketSelect,requestedMarket);
 const validSelection=requestedSymbol==='all'||(selectedMarket()==='crypto'?/^[A-Z0-9]{1,31}USDT$/.test(requestedSymbol??''):true);
 initCatalog(validSelection?requestedSymbol:undefined);
 showArchive();
