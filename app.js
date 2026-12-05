@@ -255,9 +255,11 @@ function home(){
  </section>
  <section class="preview-editorial editorial-market-grid" aria-label="الأخبار وحركة الأسواق">
   <div class="hero-news-column">${heroSlider()}</div>
-  <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
+  <div class="editorial-market-side">
+   <section class="pulse-desk home-movers" id="market-pulse" aria-label="حركة الأسواق">${marketPulse()}</section>
+   <div id="home-brief" class="home-brief preview-timing" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</div>
+  </div>
  </section>
- <div id="home-brief" class="home-brief preview-timing" aria-label="الخبر الاقتصادي ونافذة التداول">${homeBrief()}</div>
  <section class="preview-tools" aria-labelledby="home-tools-heading">
   <div class="preview-section-heading"><h2 id="home-tools-heading">أدوات المتداول</h2></div>
   <div id="home-tools-grid">${homeTools.map(tool=>`<a class="preview-tool-row" href="${tool.href}"><span class="preview-tool-copy"><strong>${tool.title}</strong><span>${tool.description}</span></span></a>`).join('')}</div>
@@ -382,14 +384,13 @@ function homeBrief(){
  return `<section class="home-brief-card home-brief-event">
   <header><h2>الخبر القادم</h2>${next?`<bdi class="home-brief-tag">${escapeHTML(next.currency)}</bdi>`:''}</header>
   <p class="home-brief-title">${eventTitle}</p>
-  <div class="home-brief-meta">${eventTime}${next&&!stale?pulseClock(next.dt.getTime(),'pulse-news-clock'):''}</div>
-  ${next&&stale?'<small>قد يتغير الموعد · تحقق من الأجندة</small>':''}
+  <div class="home-brief-meta">${eventTime}${next&&!stale?pulseClock(next.dt.getTime(),'pulse-news-clock'):''}${next&&stale?'<small>قد يتغير الموعد · تحقق من الأجندة</small>':''}</div>
   <div class="home-brief-actions"><a data-ict-icon="agenda" href="#agenda">الأجندة</a>${eventDetails}</div>
  </section>
  <section class="home-brief-card home-brief-session">
   <header><h2>نافذة ICT</h2>${moment?`<span class="home-brief-tag">${zone.active?'نشطة الآن':'قادمة'}</span>`:''}</header>
   <p class="home-brief-title"><bdi>${escapeHTML(sessionName||zone.title)}</bdi></p>
-  ${moment?`<div class="home-brief-meta"><span>${zone.active?'تنتهي':'تبدأ'} ${escapeHTML(showDate(moment,'date'))} · ${escapeHTML(showDate(moment))}</span>${pulseClock(moment.getTime(),'pulse-zone-clock')}</div>`:''}
+  <div class="home-brief-meta">${moment?`<span>${zone.active?'تنتهي':'تبدأ'} ${escapeHTML(showDate(moment,'date'))} · ${escapeHTML(showDate(moment))}</span>${pulseClock(moment.getTime(),'pulse-zone-clock')}`:'<span>موعد الجلسة غير متاح</span>'}</div>
   <div class="home-brief-actions"><a data-ict-icon="clock" href="#ict">الجلسات</a>${sessionDetails}</div>
  </section>`;
 }
