@@ -199,7 +199,7 @@ html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .w
  color:var(--preview-ink)!important;
  box-shadow:inset 0 -2px var(--palette-copper);
 }
-/* Keep the artwork full-bleed and give only the text a solid backdrop. */
+/* Keep the artwork visible behind the banner copy. */
 html.ict-chime-preview #app .editorial-home-heading {
  position:relative;
  isolation:isolate;
@@ -222,13 +222,6 @@ html.ict-chime-preview #app .editorial-home-heading {
  inset:0;
  z-index:-1;
 }
-#app .editorial-banner-image::after {
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- background:linear-gradient(to left,rgb(5 6 8 / 18%),rgb(5 6 8 / 8%) 34%,transparent 60%);
-}
 .editorial-banner-image img {
  display:block;
  inline-size:100%;
@@ -242,12 +235,8 @@ html.ict-chime-preview[data-theme] #app .editorial-home-heading h1 {
  line-height:1.34;
  letter-spacing:-.035em;
 }
-.editorial-banner-label {
- background:var(--palette-black);
- padding-inline:.22em;
- border-radius:.16em;
- -webkit-box-decoration-break:clone;
- box-decoration-break:clone;
+html.ict-chime-preview[data-theme] #app .editorial-home-heading :is(h1,p) {
+ text-shadow:0 1px 2px #050608,0 2px 8px #050608;
 }
 html.ict-chime-preview[data-theme] #app .editorial-home-heading p {
  margin:9px 0 0;
