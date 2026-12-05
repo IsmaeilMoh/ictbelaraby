@@ -245,8 +245,8 @@ const homeTools=[
 function home(){
  return `<section class="editorial-home-heading" aria-labelledby="preview-home-title">
   <div class="editorial-banner-copy">
-   <h1 id="preview-home-title"><span class="editorial-banner-label">اقرأ السوق<br><em>وابحث عن فرصتك</em></span></h1>
-   <p><span class="editorial-banner-label">تابع حركة الأسواق، وافحص فرص الدخول وفق نماذج ICT.</span></p>
+   <h1 id="preview-home-title">اقرأ السوق<br><em>وابحث عن فرصتك</em></h1>
+   <p>تابع حركة الأسواق، وافحص فرص الدخول وفق نماذج ICT.</p>
    <div class="editorial-banner-actions">
     <a class="editorial-primary" data-ict-icon="scan-search" href="decision-center.html">ابدأ فحص السوق</a>
     <a class="editorial-secondary" data-ict-icon="markets" href="#markets">استكشف الأسواق</a>
