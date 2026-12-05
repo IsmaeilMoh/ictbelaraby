@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-hero-clean-text';
+const CACHE='ict-shell-2026-12-05-white-launch';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -160,7 +160,10 @@ const CORE=[
  "./light-contrast.css?v=6.8.11",
  "./logo-original.jpeg",
  "./logo-transparent.png",
- "./manifest.json?v=citron-polish",
+ "./manifest.json?v=white-launch",
+ "./manifest-windows.json",
+ "./icon-192.png?v=white-launch",
+ "./icon-512.png?v=white-launch",
  "./market-icons/aud.svg",
  "./market-icons/btc.svg",
  "./market-icons/cad.svg",
@@ -255,7 +258,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>new Response('{}',{status:503,headers:{'Content-Type':'application/json'}})));
   return;
  }
- const isManifest=name==='manifest.json';
+ const isManifest=name==='manifest.json'||name==='manifest-windows.json';
  const isJson=name.endsWith('.json');
  const isShell=/\.(?:html|css|js)$/.test(name)||request.mode==='navigate';
  // Market, news, calendar, and all JSON feeds remain network-first.
