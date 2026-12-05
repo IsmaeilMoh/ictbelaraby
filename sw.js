@@ -1,10 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-white-launch';
+const CACHE='ict-shell-2026-12-05-hero-user-chart';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=hero-clean-text",
+ "./workbench-preview.css?v=hero-background",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=hero-clean-text",
+ "./app.js?v=hero-user-chart",
  "./asset-choice-6918.css?v=6.9.18",
  "./asset-choice-6918.js?v=7.0.67-shared-selects",
  "./asset-config.js?v=7.0.79-journey",
@@ -160,10 +160,7 @@ const CORE=[
  "./light-contrast.css?v=6.8.11",
  "./logo-original.jpeg",
  "./logo-transparent.png",
- "./manifest.json?v=white-launch",
- "./manifest-windows.json",
- "./icon-192.png?v=white-launch",
- "./icon-512.png?v=white-launch",
+ "./manifest.json?v=citron-polish",
  "./market-icons/aud.svg",
  "./market-icons/btc.svg",
  "./market-icons/cad.svg",
@@ -258,7 +255,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>new Response('{}',{status:503,headers:{'Content-Type':'application/json'}})));
   return;
  }
- const isManifest=name==='manifest.json'||name==='manifest-windows.json';
+ const isManifest=name==='manifest.json';
  const isJson=name.endsWith('.json');
  const isShell=/\.(?:html|css|js)$/.test(name)||request.mode==='navigate';
  // Market, news, calendar, and all JSON feeds remain network-first.
