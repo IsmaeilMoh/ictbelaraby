@@ -15,7 +15,7 @@
     width:100%!important;
     max-width:none!important;
     margin:0!important;
-    padding:0!important;
+    padding:0 0 env(safe-area-inset-bottom,0px)!important;
     transform:none!important;
     z-index:9999;
     isolation:isolate;
@@ -39,9 +39,8 @@
   .ict-bottom-stack > :is(.mobile-bottom,.ict-unity-dock){
     order:1;
     z-index:2;
-    /* Respect bottom system gesture area in installed PWA mode. */
     box-sizing:border-box;
-    padding-bottom:env(safe-area-inset-bottom,0px)!important;
+    padding-bottom:0!important;
   }
   /* Keep page/footer accessible when two bars occupy the bottom of the screen. */
   body{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}

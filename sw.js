@@ -1,10 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-04-header-banner';
+const CACHE='ict-shell-2026-12-05-theme-insets';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/trading-floor-banner.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=header-banner",
+ "./workbench-preview.css?v=theme-insets",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",
@@ -43,7 +43,7 @@ const CORE=[
  "./assets/XAGUSD.html",
  "./assets/XAUUSD.html",
  "./bento-glass.css?v=6.8.5",
- "./bottom-bars-order.css?v=7.0.75-shared-tape",
+ "./bottom-bars-order.css?v=theme-insets",
  "./daily-readiness-6885.css?v=6.8.85",
  "./decision-center.html",
  "./design-consistency.css?v=7.0.82-home-alignment",

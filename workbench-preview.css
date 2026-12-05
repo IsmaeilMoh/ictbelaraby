@@ -21,7 +21,7 @@ html.ict-chime-preview.has-workbench-nav[data-theme] body {
 }
 html.ict-chime-preview.has-workbench-nav[data-theme] body > header:is(#ict-one-header,.header) {
  margin:0!important;
- padding:0!important;
+ padding:env(safe-area-inset-top,0px) 0 0!important;
  background:var(--preview-canvas)!important;
  border:0!important;
  border-block-end:1px solid var(--preview-line)!important;
