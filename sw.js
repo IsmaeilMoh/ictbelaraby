@@ -1,10 +1,10 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-hero-user-chart';
+const CACHE='ict-shell-2026-12-05-subtle-hero-gradient';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=action-layout-v2",
- "./workbench-preview.css?v=hero-background",
+ "./workbench-preview.css?v=subtle-hero-gradient",
  "./workbench-preview.js",
  "./assets/fonts/Almarai-Regular.ttf",
  "./assets/fonts/Almarai-Bold.ttf",

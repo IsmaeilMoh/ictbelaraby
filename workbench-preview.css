@@ -222,6 +222,13 @@ html.ict-chime-preview #app .editorial-home-heading {
  inset:0;
  z-index:-1;
 }
+#app .editorial-banner-image::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(to left,rgb(5 6 8 / 18%),rgb(5 6 8 / 8%) 34%,transparent 60%);
+}
 .editorial-banner-image img {
  display:block;
  inline-size:100%;
