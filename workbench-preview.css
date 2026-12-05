@@ -221,6 +221,8 @@ html.ict-chime-preview #app .editorial-home-heading {
  position:absolute;
  inset:0;
  z-index:-1;
+ opacity:.8;
+ mask-image:linear-gradient(to left,rgb(0 0 0 / 80%),#000 58%);
 }
 .editorial-banner-image img {
  display:block;
