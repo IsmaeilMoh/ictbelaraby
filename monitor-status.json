@@ -1,0 +1,255 @@
+{
+  "schema": "ict-research-monitor/1",
+  "transport": "github-actions-static",
+  "generatedAt": "2026-12-06T16:39:17.129Z",
+  "lastCycleAt": "2026-12-06T16:39:17.127Z",
+  "serverTime": "2026-12-06T16:39:17.129Z",
+  "active": true,
+  "marketDataReady": false,
+  "allMarketDataReady": false,
+  "marketCount": 4,
+  "cycleCount": 310,
+  "pollIntervalMs": 600000,
+  "cycleError": null,
+  "marketSummary": {
+    "configured": 4,
+    "valid": 0,
+    "blocked": 4,
+    "stale": 4,
+    "unchecked": 0
+  },
+  "targets": {
+    "crypto:BTCUSDT:15": {
+      "market": "crypto",
+      "symbol": "BTCUSDT",
+      "frame": "15",
+      "source": "Bybit V5 USDT perpetual",
+      "marketType": "PERPETUAL",
+      "status": "blocked",
+      "patternCounts": {
+        "sweep": 0,
+        "mss": 0,
+        "fvg": 0,
+        "composite": 0,
+        "recent": 0,
+        "valid": 0
+      },
+      "stale": true,
+      "lastCompleteAt": null,
+      "consecutiveFailures": 26,
+      "modelCount": 0,
+      "lastRecoveredAt": "2026-12-05T17:22:10.650Z",
+      "reason": "provider_access_denied",
+      "error": null,
+      "hourlyContext": {
+        "status": "unavailable",
+        "reason": "unknown"
+      },
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2026-12-05T18:11:29.540Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-05T17:22:10.650Z",
+          "since": "2026-11-25T10:58:35.106Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-11-25T10:58:35.106Z",
+          "reason": "provider_access_denied"
+        }
+      ],
+      "sourceDelay": {
+        "since": "2026-12-05T18:11:29.540Z",
+        "through": "2026-12-06T16:39:16.925Z"
+      },
+      "newsGate": null,
+      "executionQuoteGate": "not_verified",
+      "accountRiskGate": "not_verified"
+    },
+    "crypto:BTCUSDT:5": {
+      "market": "crypto",
+      "symbol": "BTCUSDT",
+      "frame": "5",
+      "source": "Bybit V5 USDT perpetual",
+      "marketType": "PERPETUAL",
+      "status": "blocked",
+      "patternCounts": {
+        "sweep": 0,
+        "mss": 0,
+        "fvg": 0,
+        "composite": 0,
+        "recent": 0,
+        "valid": 0
+      },
+      "stale": true,
+      "lastCompleteAt": null,
+      "consecutiveFailures": 26,
+      "modelCount": 0,
+      "lastRecoveredAt": "2026-12-05T17:22:11.297Z",
+      "reason": "provider_access_denied",
+      "error": null,
+      "hourlyContext": {
+        "status": "unavailable",
+        "reason": "unknown"
+      },
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2026-12-05T18:11:29.730Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-05T17:22:11.297Z",
+          "since": "2026-11-25T10:58:35.242Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-11-25T10:58:35.242Z",
+          "reason": "provider_access_denied"
+        }
+      ],
+      "sourceDelay": {
+        "since": "2026-12-05T18:11:29.730Z",
+        "through": "2026-12-06T16:39:17.104Z"
+      },
+      "newsGate": null,
+      "executionQuoteGate": "not_verified",
+      "accountRiskGate": "not_verified"
+    },
+    "crypto:ETHUSDT:15": {
+      "market": "crypto",
+      "symbol": "ETHUSDT",
+      "frame": "15",
+      "source": "Bybit V5 USDT perpetual",
+      "marketType": "PERPETUAL",
+      "status": "blocked",
+      "patternCounts": {
+        "sweep": 0,
+        "mss": 0,
+        "fvg": 0,
+        "composite": 0,
+        "recent": 0,
+        "valid": 0
+      },
+      "stale": true,
+      "lastCompleteAt": null,
+      "consecutiveFailures": 26,
+      "modelCount": 0,
+      "lastRecoveredAt": "2026-12-05T17:22:11.543Z",
+      "reason": "provider_access_denied",
+      "error": null,
+      "hourlyContext": {
+        "status": "unavailable",
+        "reason": "unknown"
+      },
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2026-12-05T18:11:29.787Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-05T17:22:11.543Z",
+          "since": "2026-11-25T10:58:35.274Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-11-25T10:58:35.274Z",
+          "reason": "provider_access_denied"
+        }
+      ],
+      "sourceDelay": {
+        "since": "2026-12-05T18:11:29.787Z",
+        "through": "2026-12-06T16:39:17.120Z"
+      },
+      "newsGate": null,
+      "executionQuoteGate": "not_verified",
+      "accountRiskGate": "not_verified"
+    },
+    "crypto:ETHUSDT:5": {
+      "market": "crypto",
+      "symbol": "ETHUSDT",
+      "frame": "5",
+      "source": "Bybit V5 USDT perpetual",
+      "marketType": "PERPETUAL",
+      "status": "blocked",
+      "patternCounts": {
+        "sweep": 0,
+        "mss": 0,
+        "fvg": 0,
+        "composite": 0,
+        "recent": 0,
+        "valid": 0
+      },
+      "stale": true,
+      "lastCompleteAt": null,
+      "consecutiveFailures": 26,
+      "modelCount": 0,
+      "lastRecoveredAt": "2026-12-05T17:22:11.985Z",
+      "reason": "provider_access_denied",
+      "error": null,
+      "hourlyContext": {
+        "status": "unavailable",
+        "reason": "unknown"
+      },
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2026-12-05T18:11:29.798Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-05T17:22:11.985Z",
+          "since": "2026-11-25T10:58:35.281Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-11-25T10:58:35.281Z",
+          "reason": "provider_access_denied"
+        }
+      ],
+      "sourceDelay": {
+        "since": "2026-12-05T18:11:29.798Z",
+        "through": "2026-12-06T16:39:17.124Z"
+      },
+      "newsGate": null,
+      "executionQuoteGate": "not_verified",
+      "accountRiskGate": "not_verified"
+    }
+  },
+  "safety": {
+    "economic": {
+      "ok": false,
+      "reason": "FREE_CALENDAR_NO_CURRENT_OR_UPCOMING_EVENT_COVERAGE",
+      "eventCount": 0
+    },
+    "bidAsk": {
+      "connected": false,
+      "reason": "NOT_CONNECTED_IN_FREE_RUNNER"
+    },
+    "accountRisk": "not_verified",
+    "executionApproved": false
+  },
+  "readyForExecution": false,
+  "observations": [],
+  "forward": {
+    "counts": {
+      "waiting": 0,
+      "active": 0,
+      "won": 0,
+      "lost": 0,
+      "expired": 0,
+      "ambiguous": 0,
+      "gap": 0,
+      "invalidated": 0
+    },
+    "records": []
+  }
+}
