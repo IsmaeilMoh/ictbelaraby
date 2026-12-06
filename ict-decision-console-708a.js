@@ -987,6 +987,7 @@ async function scanBatch(){
      await addSmtEvidence(res,data.entryBars,smtRequests,signal);
      if(signal.aborted)break;
      checked++;
+     root.dispatchEvent(new CustomEvent('ict:saved-opportunity-check',{detail:{market,symbol:asset,frame:tf,result:res,bars:data.entryBars}}));
      if(res.opportunities.length){
       if(!isCrypto){
        const totals=traditional.hourlyActivity(data.hourly,res.checkedAt);
@@ -1008,6 +1009,7 @@ async function scanBatch(){
     }catch(error){
      if(signal.aborted)break;
      failed++;
+     root.dispatchEvent(new CustomEvent('ict:saved-opportunity-check',{detail:{market,symbol:asset,frame:tf}}));
      if(stopPattern.test(error.message)){halted=true;break}
     }
    }
@@ -1032,6 +1034,7 @@ async function scanBatch(){
  }
 }
 async function scan(auto=false){if(busy||(symbol.value==='all'||frame.value==='all')||auto&&document.hidden)return;if(!api||!live||!structure||!signal||!context||!scenario||!econ){setState('تعذّر تحميل أدوات فحص السوق. حدّث الصفحة وحاول مجددًا.',true);return}if(!symbol.value){setState('اختر أصلًا متاحًا.',true);return}
+ const scanScope={market:selectedMarket(),symbol:symbol.value,frame:frame.value};
  const id=++generation,selection=[symbol.value,frame.value,roll.value].join('|');busy=true;run.disabled=true;clearScan();setState('جارٍ جلب شموع إطار التداول والسياق، وفحص الأجندة، ثم ربط الأدلة…');
  try{
   const contract=symbol.value,market=selectedMarket();
@@ -1055,7 +1058,7 @@ async function scan(auto=false){if(busy||(symbol.value==='all'||frame.value==='a
    setState('أصبحت شموع الدخول قديمة؛ النتائج أدناه تخص وقت الفحص. أعد الفحص للتحديث.',true);
   },res.entryFreshUntil-now);
   root.dispatchEvent(new CustomEvent('ict:decision-scanned',{detail:{result:res,bars:entryBars}}));setState(!visible.length?'اكتمل الفحص دون نماذج مطابقة.':'اكتمل التحليل البحثي. '+visible.length+' نموذج؛ '+(res.blocks.length?'راجع أسباب تعليق الفرص.':'راجع شروط الفرص.'),res.blocks.length>0);
- }catch(e){if(id!==generation)return;console.warn('Market scan failed',e);clearScan();setState('تعذّر إكمال فحص السوق. تأكد من الاتصال وحاول مجددًا.',true)}finally{busy=false;run.disabled=!symbol.value}
+ }catch(e){if(id!==generation)return;console.warn('Market scan failed',e);clearScan();root.dispatchEvent(new CustomEvent('ict:saved-opportunity-check',{detail:scanScope}));setState('تعذّر إكمال فحص السوق. تأكد من الاتصال وحاول مجددًا.',true)}finally{busy=false;run.disabled=!symbol.value}
 }
 function stop(){closeStream('توقفت مراقبة الأسعار.');active=false;if(timer)clearInterval(timer);timer=null;monitor.textContent='تشغيل المراقبة أثناء فتح الصفحة';monitor.setAttribute('aria-pressed','false')}
 function selectionChanged(){
