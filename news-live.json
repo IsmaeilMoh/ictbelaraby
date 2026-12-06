@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-06T15:50:51Z",
+  "updated_at": "2026-12-06T16:52:38Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "d7dc2126c0fbf09d29aa",
+      "title": "خلف أناقة العالم صناعة بتريليونات الدولارات.. من يربح اقتصاد الموضة؟",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-06T14:54:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154010/%D8%AE%D9%84%D9%81-%D8%A3%D9%86%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A8%D8%AA%D8%B1%D9%8A%D9%84%D9%8A%D9%88%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D9%86-%D9%8A%D8%B1%D8%A8%D8%AD-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%B6%D8%A9",
+      "priority": 4,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/06/1713731.webp"
+    },
     {
       "id": "4a7de9cd76d268243bef",
       "title": "سوريا تستبدل 98% من عملتها القديمة.. وخطوات لإعادة ربط المصارف بالخارج",
@@ -375,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/02/1713434.webp"
-    },
-    {
-      "id": "1fd856daf297ea1fdf5d",
-      "title": "القطاع الخاص الأميركي يضيف 76 ألف وظيفة في نوفمبر دون التوقعات",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-02T14:10:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1153804/%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D8%B6%D9%8A%D9%81-76-%D8%A3%D9%84%D9%81-%D9%88%D8%B8%D9%8A%D9%81%D8%A9-%D9%81%D9%8A-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-%D8%AF%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/02/1713432.webp"
     }
   ],
   "source_count": 2,
