@@ -128,6 +128,16 @@ async def check_navigation(browser, base):
         await page.locator('#desk-tab-live').press('ArrowLeft')
         assert await page.locator('#tab-dna').is_visible()
         assert await page.locator('#desk-tab-dna').get_attribute('aria-selected') == 'true'
+        dna = page.locator('#tab-dna')
+        assert await dna.locator(':scope > :first-child').get_attribute('class') == 'section-heading'
+        assert await page.evaluate('document.documentElement.scrollWidth') == 390
+        table = dna.get_by_role('region', name='جدول سجل الصفقات')
+        assert await table.evaluate("e => e.scrollWidth > e.clientWidth && getComputedStyle(e).overflowX === 'auto'")
+        await page.set_viewport_size({'width': 1440, 'height': 950})
+        assert await dna.locator('.journal-layout').evaluate(
+            "e => getComputedStyle(e).gridTemplateColumns.split(' ').length === 2"
+        )
+
     finally:
         await page.close()
 
