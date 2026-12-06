@@ -809,7 +809,7 @@ async function getCandles(market,contract,tf,signal,requests=new Map(),weeklyRef
  ]);
  return {hourly,entryBars,higherCandles,weeklyDaily};
 }
-function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,weeklyDaily},news,batch=false){
+function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,weeklyDaily},news,batch=false,allModels=false){
  const now=Date.now();
  const res=api.inspect({market,symbol:contract,frame:tf,candles15:entryBars,candles60:hourly,higherCandles,
   rollHour:Number(roll.value),displayCompleteModels:true,includeTurtleSoup:true,includeIfvg:true,newsChecked:news.feedsLoaded>0,
@@ -817,7 +817,7 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
   structureEngine:structure,signalEngine:signal,contextEngine:context,scenarioEngine:scenario,advancedEngine:window.ICTAdvancedValidation4C4});
  if(weeklyDaily?.length&&!res.context?.priorWeek)res.providerWeek=context.priorProviderWeek(weeklyDaily,now,market);
  if(news.failures?.length)res.warnings.push('تعذر تحميل بعض الأجندات: '+news.failures.join('؛ '));
- const selectedPhase=modelPhase.value;
+ const selectedPhase=allModels?'':modelPhase.value;
  res.opportunities=res.opportunities.filter(plan=>{
   const phase=plan.research?.phase;
   return Object.hasOwn(phases,phase)&&(!selectedPhase||phase===selectedPhase);
@@ -832,7 +832,7 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
    const risk=Math.abs(plan.entry-plan.stop);
    if(candle&&risk>0)plan.confirmationDistanceR=Math.abs(candle.close-plan.entry)/risk;
   }
-  if(modelType.value)res.opportunities=res.opportunities.filter(plan=>plan.modelMatches.some(match=>match.type===modelType.value));
+  if(!allModels&&modelType.value)res.opportunities=res.opportunities.filter(plan=>plan.modelMatches.some(match=>match.type===modelType.value));
  }
  if(batch)for(const plan of res.opportunities)plan.blocks.push('الفحص الجماعي بحثي؛ افحص الأصل منفردًا للتحقق من قراءة Bid/Ask ومتابعة السعر.');
  return res;
@@ -1072,6 +1072,31 @@ function selectionChanged(){
  monitor.disabled=!symbol.value||symbol.value==='all'||frame.value==='all';
  setState(symbol.value==='all'?(selectedMarket()==='crypto'?'الفحص الجماعي يشمل جميع العقود المتاحة، حتى عند استخدام البحث.':'الفحص الجماعي يشمل جميع أصول الفئة المختارة.'):'اختر الأصل واضغط فحص السوق.');
 }
+root.addEventListener('ict:rescan-saved-opportunity',async event=>{
+ event.preventDefault();
+ const {record,complete}=event.detail;
+ if(busy){complete('في فحص جارٍ. أعد المحاولة بعد اكتماله.');return}
+ const {market,symbol:contract,frame:tf}=record;
+ const scope={market,symbol:contract,frame:tf};
+ busy=true;
+ run.disabled=true;
+ try{
+  if(market!=='crypto'&&!traditional.listed(market).some(([name])=>name===contract)){
+   await catalog.loadTraditional();
+  }
+  const [data,news]=await Promise.all([getCandles(market,contract,tf),loadNews()]);
+  const result=inspectContract(market,contract,tf,data,news,false,true);
+  root.dispatchEvent(new CustomEvent('ict:saved-opportunity-check',{detail:{...scope,result,bars:data.entryBars}}));
+  complete();
+ }catch(error){
+  console.warn('Saved opportunity rescan failed',error);
+  root.dispatchEvent(new CustomEvent('ict:saved-opportunity-check',{detail:scope}));
+  complete('تعذّر التحقق من '+contract+' على إطار '+tf+' د. راجع اتصال مزوّد الشموع.');
+ }finally{
+  busy=false;
+  run.disabled=!symbol.value;
+ }
+});
 marketSelect.addEventListener('change',()=>{saveScanChoices();initCatalog()});
 for(const field of [frame,modelType,modelPhase])field.addEventListener('change',()=>{saveScanChoices();selectionChanged()});
 for(const field of [symbol,roll])field.addEventListener('change',selectionChanged);

@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-06-saved-review';
+const CACHE='ict-shell-2026-12-06-rescan-saved';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -84,7 +84,7 @@ const CORE=[
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=opportunity-summary",
- "./ict-decision-console-708a.js?v=saved-review",
+ "./ict-decision-console-708a.js?v=rescan-saved",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=crypto-smt-both-references",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",
@@ -117,7 +117,7 @@ const CORE=[
  "./ict-model-validation-704c3.js?v=7.0.53-audit",
  "./ict-monitor-auto-refresh-709.js?v=7.0.9",
  "./ict-opportunity-center-708b.css?v=7.0.8b",
- "./ict-opportunity-console-708b.js?v=saved-review",
+ "./ict-opportunity-console-708b.js?v=rescan-saved",
  "./ict-opportunity-lifecycle-708b.js?v=7.0.22-bybit-batch",
  "./ict-performance-console-707b.css?v=7.0.7b",
  "./ict-performance-console-707b.js",

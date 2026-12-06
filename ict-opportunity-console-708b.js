@@ -28,9 +28,31 @@ function drawReview(record,box){
   elem('li',change.from+' ← '+change.to+' · '+local(change.at)+' — '+change.reason,list);
  }
 }
+let rescanning=null;
+function rescan(record){
+ if(rescanning)return;
+ rescanning=record.key;
+ const complete=message=>{
+  rescanning=null;
+  if(message)announce(message);
+  refresh();
+  [...records.querySelectorAll('[data-rescan-key]')].find(button=>button.dataset.rescanKey===record.key)?.focus({preventScroll:true});
+ };
+ announce('جارٍ إعادة فحص '+record.symbol+' · '+record.frame+' د…');
+ refresh();
+ if(!root.dispatchEvent(new CustomEvent('ict:rescan-saved-opportunity',{cancelable:true,detail:{record,complete}})))return;
+ complete('أداة إعادة الفحص غير متاحة الآن. حدّث الصفحة وحاول مجددًا.');
+}
 function refresh(){const rows=load(),s=engine.stats(rows);statsEl.textContent='المحفوظة: '+s.total+' · انتظار: '+s.waiting+' · متابعة: '+s.active+' · معلّقة: '+s.blocked+' · محسومة حسابيًا: '+s.settled+' · غير حاسمة/ناقصة: '+(s.ambiguous+s.gap)+' · النتيجة النظرية للمحسوم: '+number(s.totalR)+'R';records.replaceChildren();if(!rows.length){elem('p','لا توجد فرص محفوظة. افحص السوق ثم اختر حفظ فرصة من القائمة أعلاه.',records);return}
  for(const r of rows.slice(0,40)){const box=elem('article',null,records,'dc-track-item'),head=elem('div',null,box,'dc-track-head');elem('strong',r.symbol+' · '+r.side+' · '+(label[r.state]||r.state),head);elem('small',r.frame+' دقائق · سجلت '+local(r.observedAt),box);if(r.liveQuote){elem('p','تنبيه دخول لحظي · '+(r.source||r.market)+' · السعر المرصود '+number(r.liveQuote.price)+' | Bid '+number(r.liveQuote.bid)+' | Ask '+number(r.liveQuote.ask)+' · '+new Date(r.liveQuote.at).toISOString(),box)}drawReview(r,box);elem('p','دخول '+number(r.entry)+' | وقف '+number(r.stop)+' | هدف '+number(r.target),box);elem('p','شموع فُحصت بعد التسجيل: '+r.barsExamined+(r.outcomeR==null?'':' | نتيجة '+number(r.outcomeR)+'R'),box);if(r.originBlocks.length)elem('p','أسباب التعليق عند التسجيل: '+r.originBlocks.join('، '),box,'dc-track-warning');if(r.events?.length){const d=elem('details',null,box);elem('summary','سجل الانتقالات ('+r.events.length+')',d);const ul=elem('ul',null,d);r.events.slice(-12).forEach(e=>elem('li',local(e.at)+' — '+e.note,ul))}
- const controls=elem('div',null,box,'dc-track-actions');const remove=elem('button','حذف هذا السجل',controls);remove.type='button';remove.className='secondary';remove.addEventListener('click',()=>{if(!confirm('حذف سجل الفرصة المختارة؟ لن تُمس صفقات Trader DNA.'))return;save(load().filter(x=>x.key!==r.key));refresh()});}
+ const controls=elem('div',null,box,'dc-track-actions');if(!engine.closed(r)||r.state==='blocked'){
+  const button=elem('button',rescanning===r.key?'جارٍ إعادة الفحص…':'أعد فحص هذه الفرصة',controls);
+  button.type='button';
+  button.dataset.rescanKey=r.key;
+  button.disabled=rescanning!==null;
+  button.addEventListener('click',()=>rescan(r));
+ }
+ const remove=elem('button','حذف هذا السجل',controls);remove.type='button';remove.className='secondary';remove.disabled=rescanning===r.key;remove.addEventListener('click',()=>{if(!confirm('حذف سجل الفرصة المختارة؟ لن تُمس صفقات Trader DNA.'))return;save(load().filter(x=>x.key!==r.key));refresh()});}
 }
 function drawCandidates(res){candidates.replaceChildren();if(!res.opportunities?.length){elem('p','لا توجد فرص حديثة في الفحص الأخير لحفظها. يمكن متابعة الفرص المسجلة سابقًا عند تكرار الفحص لنفس الأصل.',candidates);return}elem('p','اختر فرصة لحفظ صورتها وقت الرصد. الفرص المعلقة تُحفظ للتوثيق فقط ولا تُقيَّم كصفقات.',candidates);res.opportunities.slice(0,8).forEach(o=>{const row=elem('div',null,candidates,'dc-track-pick');elem('span',res.symbol+' · '+o.side+' · '+local(o.formedAt)+' · '+(o.blocks.length?'معلّقة':'مشروطة'),row);const b=elem('button','حفظ الفرصة للمراقبة',row);b.type='button';b.addEventListener('click',()=>{try{const item=engine.create({...o,market:res.market,symbol:res.symbol,frame:String(res.frame)},Date.now(),{source:res.source,maxBars:24});item.researchPhase=researchLabel[o.research?.phase]?o.research.phase:null;item.researchPhaseAt=o.research?.at;const all=load();if(all.some(x=>x.key===item.key)){announce('الفرصة محفوظة بالفعل، ولن ننشئ لها نسخة مكررة.');return}if(save([item,...all])){announce('حُفظت الفرصة في المتصفح. سيتم تقييم الشموع اللاحقة فقط عند إعادة فحص الأصل والإطار نفسيهما.');refresh()}}catch(e){announce('تعذر حفظ الفرصة: '+e.message)}})})}
 function reviewSaved({market,symbol,frame,result,bars}){
