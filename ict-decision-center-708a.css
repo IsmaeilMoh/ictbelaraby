@@ -110,3 +110,43 @@ html[data-theme="light"] #ict-decision-8a .dc-panel,body[data-theme="light"] #ic
  display:block;
  color:var(--preview-muted);
 }
+
+#ict-decision-8a .dc-evidence-chart {
+ margin:12px 0;
+ border:1px solid var(--preview-line);
+ border-radius:12px;
+ padding:10px 12px;
+ background:var(--preview-surface);
+}
+#ict-decision-8a .dc-evidence-chart summary {
+ cursor:pointer;
+ font-weight:800;
+ color:var(--preview-accent-ink);
+}
+#ict-decision-8a .dc-evidence-content {
+ display:grid;
+ gap:8px;
+ margin-block-start:10px;
+}
+#ict-decision-8a .dc-evidence-content label {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+#ict-decision-8a .dc-evidence-content select {width:auto;max-width:100%}
+#ict-decision-8a .dc-evidence-plots {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+ gap:10px;
+}
+#ict-decision-8a .dc-evidence-plots figure {
+ min-width:0;
+ margin:0;
+ padding:8px;
+ border:1px solid var(--preview-line);
+ border-radius:10px;
+ background:var(--preview-canvas);
+}
+#ict-decision-8a .dc-evidence-plots canvas {display:block;width:100%;height:auto}
+#ict-decision-8a .dc-evidence-plots figcaption {font-weight:800;direction:ltr;text-align:right}

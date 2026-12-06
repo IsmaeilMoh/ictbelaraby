@@ -511,7 +511,122 @@ function addBatchQuoteButton(actions,row){
   finally{button.disabled=false;}
  });
 }
-function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
+const chartSnapshots=new WeakMap();
+
+function drawEvidenceCandles(canvas,slots,{marks,zone,stop,pivot}){
+ const bars=slots.filter(Boolean);
+ const ctx=canvas.getContext('2d');
+ if(!ctx||!bars.length)return;
+ const style=getComputedStyle(canvas);
+ const color=key=>style.getPropertyValue(key).trim();
+ const width=canvas.width,height=canvas.height,plotWidth=width-76;
+ const values=bars.flatMap(bar=>[bar.low,bar.high]);
+ for(const level of [zone?.low,zone?.high,stop,pivot])if(Number.isFinite(level))values.push(level);
+ const min=Math.min(...values),max=Math.max(...values),span=max-min||max*.002;
+ const y=value=>18+(max-value)*(height-36)/span;
+ const step=(plotWidth-18)/slots.length,x=i=>10+step*(i+.5);
+ ctx.clearRect(0,0,width,height);
+ ctx.font='15px sans-serif';
+ for(let i=0;i<4;i++){
+  const value=max-span*i/3;
+  ctx.strokeStyle=color('--preview-line');
+  ctx.beginPath();ctx.moveTo(8,y(value));ctx.lineTo(plotWidth,y(value));ctx.stroke();
+  ctx.fillStyle=color('--preview-muted');
+  ctx.fillText(Number(value.toPrecision(6)).toString(),plotWidth+5,y(value)+5,69);
+ }
+ if(zone&&Number.isFinite(zone.low)&&Number.isFinite(zone.high)){
+  ctx.globalAlpha=.17;ctx.fillStyle=color('--preview-accent-ink');
+  const start=x(Math.max(0,slots.findIndex(bar=>bar?.start>=zone.from)));
+  ctx.fillRect(start,y(zone.high),plotWidth-start,Math.max(2,y(zone.low)-y(zone.high)));
+  ctx.globalAlpha=1;
+ }
+ for(const [level,ink] of [[stop,color('--preview-down')||'#e65f76'],[pivot,color('--preview-muted')]]){
+  if(!Number.isFinite(level))continue;
+  ctx.strokeStyle=ink;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(8,y(level));ctx.lineTo(plotWidth,y(level));ctx.stroke();ctx.setLineDash([]);
+ }
+ slots.forEach((bar,i)=>{
+  if(!bar)return;
+  const marked=marks.has(bar.start);
+  ctx.fillStyle=ctx.strokeStyle=marked?color('--preview-accent-ink'):
+   bar.close>=bar.open?color('--preview-muted'):color('--preview-down')||'#e65f76';
+  ctx.beginPath();ctx.moveTo(x(i),y(bar.high));ctx.lineTo(x(i),y(bar.low));ctx.stroke();
+  const body=Math.min(10,step*.65);
+  ctx.fillRect(x(i)-body/2,y(Math.max(bar.open,bar.close)),body,Math.max(2,Math.abs(y(bar.open)-y(bar.close))));
+  if(marked)ctx.fillRect(x(i)-2,5,4,5);
+ });
+}
+
+function addEvidenceChart(parent,plan,snapshot){
+ if(!snapshot?.segments.length)return;
+ const ms=structure.FRAME_MS[plan.frame];
+ const ownMarks=(plan.modelEvidence||[]).filter(Number.isFinite);
+ const matches=(plan.smt?.status==='matched'?(plan.smt.matches||[plan.smt]):[])
+  .filter(match=>snapshot.references.has(match.symbol));
+ const detail=node('details','',parent,'dc-evidence-chart');
+ node('summary','شاهد الدليل على الشارت',detail);
+ const content=node('div','',detail,'dc-evidence-content');
+ let selected=0;
+ const render=()=>{
+  if(!detail.open)return;
+  const match=matches[selected];
+  const anchor=match?match.at-ms:ownMarks[0]??plan.formedAt-ms;
+  const segment=snapshot.segments.find(group=>group.some(bar=>bar.start===anchor))||snapshot.segments.at(-1);
+  const index=segment.findIndex(bar=>bar.start===anchor);
+  const start=index<0?Math.max(0,segment.length-40):Math.max(0,index-27);
+  const bars=segment.slice(start,start+40);
+  content.replaceChildren();
+  node('p',plan.source+' · '+plan.frame+' د · شموع مغلقة وقت الفحص',content,'dc-muted');
+  if(matches.length>1){
+   const label=node('label','الأصل المقارن ',content);
+   const select=node('select','',label);
+   matches.forEach((entry,i)=>{const option=node('option',entry.symbol,select);option.value=String(i)});
+   select.value=String(selected);
+   select.addEventListener('change',()=>{selected=Number(select.value);render();content.querySelector('select')?.focus()});
+  }
+  const plots=node('div','',content,'dc-evidence-plots');
+  const addPlot=(symbol,slots,options)=>{
+   const figure=node('figure','',plots);
+   node('figcaption',symbol,figure);
+   const canvas=node('canvas','',figure);
+   canvas.width=520;canvas.height=214;
+   canvas.setAttribute('role','img');
+   canvas.setAttribute('aria-label','شموع '+symbol+' على إطار '+plan.frame+' دقيقة');
+   drawEvidenceCandles(canvas,slots,options);
+   const time=new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Gaza'});
+   node('small',time.format(bars[0].start)+' – '+time.format(bars.at(-1).start+ms)+' · توقيت فلسطين',figure,'dc-muted');
+  };
+  const marks=new Set(ownMarks);
+  if(match)marks.add(anchor);
+  if(plan.research?.phase==='confirmed_research')marks.add(plan.research.at-ms);
+  const zone=plan.zone&&plan.formedAt<=bars.at(-1).start+ms?{...plan.zone,from:plan.formedAt-ms}:null;
+  addPlot(plan.symbol,bars,{marks,zone,stop:plan.stop,pivot:match?.level});
+  if(match){
+   const byTime=snapshot.references.get(match.symbol);
+   const peer=bars.map(bar=>byTime.get(bar.start));
+   if(peer.some(Boolean))addPlot(match.symbol,peer,{marks:new Set([anchor]),pivot:match.peerLevel});
+   const ownSide=plan.side==='BUY'?'القاع':'القمة';
+   const peerSide=(plan.side==='BUY')!==Boolean(match.inverse)?'القاع':'القمة';
+   node('p',match.peerBroke?
+    match.symbol+' تجاوز '+peerSide+'، بينما حافظ '+plan.symbol+' على '+ownSide+'.':
+    plan.symbol+' تجاوز '+ownSide+'، بينما حافظ '+match.symbol+' على '+peerSide+'.',content);
+  }
+  const legend=[
+   bars.some(bar=>marks.has(bar.start))?'النقاط الليمونية تحدد شموع الأدلة في النافذة.':'',
+   zone?'المنطقة المظللة هي منطقة إعادة الاختبار.':'',
+   Number.isFinite(plan.stop)?'الخط الأحمر مستوى الإبطال '+money(plan.stop)+'.':'',
+   match?'الخط الرمادي هو القاع أو القمة المرجعية لكل أصل.':''
+  ].filter(Boolean);
+  node('p',legend.join(' '),content,'dc-muted');
+ };
+ detail.addEventListener('toggle',render);
+ detail.addEventListener('ict:redraw-evidence',render);
+}
+document.documentElement.addEventListener('ict:themechange',()=>{
+ for(const detail of root.querySelectorAll('.dc-evidence-chart[open]'))detail.dispatchEvent(new Event('ict:redraw-evidence'));
+});
+
+function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil,chartSnapshot}={}){
  const status=phases[o.research?.phase]||'رصد بحثي';
  const c=block('',parent);
  c.classList.add('dc-wide','dc-result-card');
@@ -553,6 +668,7 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  }else{
   freshness.textContent=Number.isFinite(freshUntil)?'شموع الدخول قديمة؛ هذه النتيجة تخص وقت الفحص.':'حداثة شموع الدخول غير متاحة.';
  }
+ addEvidenceChart(c,o,chartSnapshot);
  const details=node('details','',c,'dc-result-details');
  node('summary','الأدلة والتوقيت والمصدر',details);
  node('p',source,details,'dc-result-source');
@@ -767,7 +883,7 @@ node('p','آخر إغلاق ساعة مرجعي: '+(res.price==null?'غير مت
   const cards=res.opportunities.map(o=>({opportunity:o,element:card(output,{
    ...o,frame:res.frame,source:res.source,marketType:res.market==='crypto'?'PERPETUAL':'PROVIDER_NATIVE',
    detectedAt:res.checkedAt,lastCompleteAt:res.lastCompleteAt
-  },'فحص يدوي',{quoteRows,freshUntil:res.entryFreshUntil})}));
+  },'فحص يدوي',{quoteRows,freshUntil:res.entryFreshUntil,chartSnapshot:chartSnapshots.get(res)})}));
   const updateCards=()=>{
    const [selected]=api.latestByAsset(res.opportunities.filter(o=>matchesSmt(o,smtFilter)));
    for(const {opportunity,element} of cards)element.hidden=opportunity!==selected;
@@ -839,6 +955,9 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
 }
 async function addSmtEvidence(result,entryBars,requests,abortSignal){
  if(!result.opportunities.length)return;
+ const normalized=structure.normalize(entryBars,result.frame,result.checkedAt);
+ const snapshot={segments:normalized.segments,references:new Map()};
+ chartSnapshots.set(result,snapshot);
  const ms=structure.FRAME_MS[result.frame];
  if(!result.opportunities.some(plan=>api.smtSweepAt(plan,ms)!==null)){
   for(const plan of result.opportunities)plan.smt=api.smtEvidence(plan,[],new Map(),ms);
@@ -859,8 +978,14 @@ async function addSmtEvidence(result,entryBars,requests,abortSignal){
   }
   return [peer,normalize(await requests.get(key).rows)];
  })));
- const bars=normalize(entryBars);
- for(const plan of result.opportunities)plan.smt=api.smtEvidence(plan,bars,references,ms);
+ for(const plan of result.opportunities){
+  plan.smt=api.smtEvidence(plan,normalized.rows,references,ms);
+  if(plan.smt.status!=='matched')continue;
+  for(const match of plan.smt.matches||[plan.smt]){
+   if(!snapshot.references.has(match.symbol))
+    snapshot.references.set(match.symbol,new Map(references.get(match.symbol).map(bar=>[bar.start,bar])));
+  }
+ }
 }
 function cancelGroupedScan(){batchController?.abort()}
 async function scanBatch(){
@@ -998,7 +1123,7 @@ async function scanBatch(){
       for(const opportunity of res.opportunities){
        const element=card(results,{
         ...opportunity,frame:tf,source:res.source,marketType:isCrypto?'PERPETUAL':'PROVIDER_NATIVE',detectedAt:res.checkedAt,lastCompleteAt:res.lastCompleteAt
-       },'فحص جماعي',{batchQuote:true,freshUntil:res.entryFreshUntil});
+       },'فحص جماعي',{batchQuote:true,freshUntil:res.entryFreshUntil,chartSnapshot:chartSnapshots.get(res)});
        cards.push({element,opportunity,phase:opportunity.research?.phase,frame:tf,types:opportunity.modelMatches.map(match=>match.type)});
       }
       filterControls.hidden=false;
