@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-05-shared-nav-state';
+const CACHE='ict-shell-2026-12-06-trader-dna-layout';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -207,6 +207,8 @@ const CORE=[
  "./site-unity.css?v=6.9.19.4",
  "./site-visual-system.css?v=7.0.51-shared-design",
  "./smart-desk.html",
+ "./smart-desk.css?v=trader-dna-layout",
+ "./desk-command-6915.js?v=trader-dna-layout",
  "./smart-desk.js?v=site-audit-fixes",
  "./smart-weekly-agenda.css?v=6833",
  "./style.css?v=7.0.61-agenda",
