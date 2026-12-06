@@ -2,11 +2,12 @@
 import asyncio
 import functools
 import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 HASHES = (
@@ -82,12 +83,12 @@ async def check_navigation(browser, base):
             ('decision-center.html', 'مركز الفرص'),
         ):
             await page.goto(base + route, wait_until='domcontentloaded')
-            assert await page.locator('.workbench-nav [aria-current]').all_text_contents() == [label], route
+            await expect(page.locator('.workbench-nav [aria-current]'), route).to_have_text([label])
         await page.goto(base + 'index.html', wait_until='domcontentloaded')
         manifest_url = await page.locator('link[rel="manifest"]').get_attribute('href')
         manifest = await (await page.request.get(base + manifest_url)).json()
-        assert manifest['theme_color'].lower() == '#15161a'
-        assert manifest['background_color'].lower() == '#ffffff'
+        assert manifest['theme_color'].lower() == '#15161a', 'Unexpected app theme color'
+        assert manifest['background_color'].lower() == '#ffffff', 'Unexpected app launch background'
         for route, selector in (
             ('analytics.html', '.stats article > span'),
             ('research.html', '#compare-rules'),
@@ -116,27 +117,27 @@ async def check_navigation(browser, base):
         dock = page.locator('.mobile-bottom')
         await dock.get_by_role('link', name='الأجندة', exact=True).click()
         await page.wait_for_url('**#agenda')
-        assert (await dock.locator('[aria-current]').inner_text()).strip() == 'الأجندة'
-        assert await page.get_by_role('combobox', name='تصفية حسب التأثير').is_visible()
+        await expect(dock.locator('[aria-current]')).to_have_text('الأجندة')
+        await expect(page.get_by_role('combobox', name='تصفية حسب التأثير')).to_be_visible()
         await page.locator('[data-calendar-week=next]').click()
-        assert await page.locator('[data-calendar-week=next]').get_attribute('aria-pressed') == 'true'
+        await expect(page.locator('[data-calendar-week=next]')).to_have_attribute('aria-pressed', 'true')
         await dock.get_by_role('link', name='الأدوات', exact=True).click()
         await page.wait_for_url('**/tools.html')
         await page.go_back(wait_until='domcontentloaded')
-        assert page.url.endswith('#agenda')
+        await expect(page).to_have_url(re.compile(r'#agenda$'))
         await page.goto(base + 'smart-desk.html', wait_until='domcontentloaded')
         await page.locator('#desk-tab-live').press('ArrowLeft')
-        assert await page.locator('#tab-dna').is_visible()
-        assert await page.locator('#desk-tab-dna').get_attribute('aria-selected') == 'true'
+        await expect(page.locator('#tab-dna')).to_be_visible()
+        await expect(page.locator('#desk-tab-dna')).to_have_attribute('aria-selected', 'true')
         dna = page.locator('#tab-dna')
-        assert await dna.locator(':scope > :first-child').get_attribute('class') == 'section-heading'
-        assert await page.evaluate('document.documentElement.scrollWidth') == 390
+        await expect(dna.locator(':scope > :first-child')).to_have_class('section-heading')
+        await page.wait_for_function('document.documentElement.scrollWidth === 390')
         table = dna.get_by_role('region', name='جدول سجل الصفقات')
-        assert await table.evaluate("e => e.scrollWidth > e.clientWidth && getComputedStyle(e).overflowX === 'auto'")
+        assert await table.evaluate("e => e.scrollWidth > e.clientWidth && getComputedStyle(e).overflowX === 'auto'"), 'The journal table is not independently scrollable'
         await page.set_viewport_size({'width': 1440, 'height': 950})
         assert await dna.locator('.journal-layout').evaluate(
             "e => getComputedStyle(e).gridTemplateColumns.split(' ').length === 2"
-        )
+        ), 'Expected two desktop journal columns'
 
     finally:
         await page.close()
@@ -177,7 +178,7 @@ if __name__ == '__main__':
             asyncio.run(run(f'http://127.0.0.1:{server.server_port}/'))
         except Exception as error:
             if os.getenv('GITHUB_ACTIONS') == 'true':
-                message = str(error).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                message = (str(error) or repr(error)).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
                 print(f'::error title=Browser regression::{message[:8000]}')
             raise
         finally:

@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-06-trader-dna-layout';
+const CACHE='ict-shell-2026-12-06-opportunity-summary';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -83,8 +83,8 @@ const CORE=[
  "./ict-context-console-703a.js",
  "./ict-context-engine-703a.js?v=7.0.45-prior-week",
  "./ict-data-core-700.js",
- "./ict-decision-center-708a.css?v=opportunity-ux",
- "./ict-decision-console-708a.js?v=crypto-smt-both-references",
+ "./ict-decision-center-708a.css?v=opportunity-summary",
+ "./ict-decision-console-708a.js?v=opportunity-summary",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=crypto-smt-both-references",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",
