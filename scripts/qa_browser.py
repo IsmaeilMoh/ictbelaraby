@@ -2,6 +2,7 @@
 import asyncio
 import functools
 import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -123,7 +124,7 @@ async def check_navigation(browser, base):
         await dock.get_by_role('link', name='الأدوات', exact=True).click()
         await page.wait_for_url('**/tools.html')
         await page.go_back(wait_until='domcontentloaded')
-        await expect(page).to_have_url('**#agenda')
+        await expect(page).to_have_url(re.compile(r'#agenda$'))
         await page.goto(base + 'smart-desk.html', wait_until='domcontentloaded')
         await page.locator('#desk-tab-live').press('ArrowLeft')
         await expect(page.locator('#tab-dna')).to_be_visible()
