@@ -10,6 +10,18 @@ const routes=[
   ['more','الأدوات','tools.html']
 ];
 const page=location.pathname.split('/').pop()||'index.html';
+const toolsSubroutes=new Set(['ict','links','news','intelligence','academy','calculators','more']);
+function currentSection(desktop=false){
+ if(page==='index.html'){
+  const key=location.hash.slice(1).split('/')[0]||'home';
+  if(toolsSubroutes.has(key))return 'more';
+  return routes.some(([section])=>section===key)?key:'home';
+ }
+ if(page==='decision-center.html'&&desktop)return 'decision';
+ if(page==='tools.html'||document.body.hasAttribute('data-ict-tools-navigation'))return 'more';
+ return null;
+}
+window.ICTNavigation=Object.freeze({currentSection});
 if(page==='admin.html')return;
 const host=document.createElement('nav');host.className='ict54-hub';host.setAttribute('aria-label','التنقل الرئيسي');
 const inner=document.createElement('div');inner.className='ict54-hub-inner';
@@ -18,11 +30,18 @@ for(const [key,label,href] of routes){
  const a=document.createElement('a');a.href=new URL(href,base).href;a.dataset.navIcon=key;a.textContent=label;links.append(a);
 }
 function updateCurrent(){
- const active=new URL(page==='index.html'?'./'+(location.hash||'#home'):page,base).href;
+ const section=currentSection();
  for(const a of links.querySelectorAll('a')){
-  if(a.href===active)a.setAttribute('aria-current','page');
-  else if(document.body.hasAttribute('data-ict-tools-navigation')&&a.dataset.navIcon==='more')a.setAttribute('aria-current','location');
+  if(a.dataset.navIcon===section)a.setAttribute('aria-current',section==='more'&&page!=='tools.html'?'location':'page');
   else a.removeAttribute('aria-current');
+ }
+ if(page==='index.html'){
+  for(const a of document.querySelectorAll('.mobile-bottom [data-page]')){
+   const active=a.dataset.page===section;
+   a.classList.toggle('active',active);
+   if(active)a.setAttribute('aria-current','page');
+   else a.removeAttribute('aria-current');
+  }
  }
 }
 updateCurrent();
