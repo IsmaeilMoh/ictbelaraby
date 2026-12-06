@@ -522,10 +522,29 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  const badge=node('span',status,heading,'dc-result-phase');
  badge.dataset.phase=o.research?.phase||'observed';
  const source=[origin,types[o.marketType],o.source].filter(Boolean).join(' · ');
- const reason=o.research?.phase==='confirmed_research'?'تحقق شرط التأكيد البحثي في شموع مغلقة.':
-  o.research?.phase==='awaiting_confirmation'?(o.waiting?.[0]||'النموذج بانتظار تحقق شرط التأكيد.'):
-   'رُصد النموذج في الشموع المفحوصة.';
- node('p',reason,c,'dc-result-reason');
+ const match=o.modelMatches?.find(item=>item.type!=='composite')||o.modelMatches?.[0];
+ const model=match?.label||modelLabels[o.modelType];
+ const summary=node('dl','',c,'dc-opportunity-summary');
+ const reason=model||'نموذج بحثي رُصد في الشموع المفحوصة';
+ const why=node('div','',summary);
+ node('dt','سبب الظهور',why);
+ const reasonValue=node('dd',reason,why);
+ if(o.smt?.status==='matched'){
+  const peers=(o.smt.matches||[o.smt]).map(item=>item.symbol).join('، ');
+  node('small','SMT '+(o.side==='BUY'?'صعودي':'هبوطي')+' مع '+peers,reasonValue);
+ }
+ const next=node('div','',summary);
+ node('dt','بانتظار',next);
+ node('dd',o.research?.phase==='awaiting_confirmation'
+  ?'تحقّق شرط التأكيد في شمعة مغلقة.'
+  :o.waiting?.[0]||'الشرط التالي غير متاح ضمن هذه النتيجة.',next);
+ const invalidation=node('div','',summary);
+ node('dt','الإبطال',invalidation);
+ const invalidationValue=node('dd','',invalidation);
+ if(Number.isFinite(o.stop)){
+  node('span',o.side==='BUY'?'هبوط دون ':o.side==='SELL'?'صعود فوق ':'المستوى المرجعي ',invalidationValue);
+  node('bdi',money(o.stop),invalidationValue);
+ }else invalidationValue.textContent='مستوى الإبطال غير متاح.';
  if(o.blocks?.[0])node('p',o.blocks[0],c,'dc-result-caution');
  const freshness=node('p','',c,'dc-result-freshness dc-muted');
  if(Number.isFinite(freshUntil)&&freshUntil>Date.now()){
@@ -534,20 +553,10 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  }else{
   freshness.textContent=Number.isFinite(freshUntil)?'شموع الدخول قديمة؛ هذه النتيجة تخص وقت الفحص.':'حداثة شموع الدخول غير متاحة.';
  }
- if(o.smt?.status==='matched'){
-  const peers=(o.smt.matches||[o.smt]).map(match=>match.symbol).join('، ');
-  node('p','SMT '+(o.side==='BUY'?'صعودي':'هبوطي')+' مع '+peers,c,'dc-result-source');
- }
  const details=node('details','',c,'dc-result-details');
  node('summary','الأدلة والتوقيت والمصدر',details);
  node('p',source,details,'dc-result-source');
- const match=o.modelMatches?.find(item=>item.type!=='composite')||o.modelMatches?.[0];
- const model=match?.label||modelLabels[o.modelType];
- if(model||o.waiting?.[0]){
-  const summary=node('div','',details,'dc-muted');
-  if(model)node('p','النموذج المرصود: '+model+(match?.evidence?' · '+match.evidence:''),summary);
-  if(Number.isFinite(o.stop))node('p','مستوى الإبطال المرجعي: '+money(o.stop),summary);
- }
+ if(match?.evidence)node('p','دليل النموذج: '+match.evidence,details,'dc-muted');
  const tradingView=traditional.tradingViewLink(o.market,o.symbol,o.frame);
  if(tradingView){
   const label=tradingView.ticker?'فتح الشارت على TradingView · '+tradingView.ticker:'صفحة الرمز على TradingView · '+o.symbol;

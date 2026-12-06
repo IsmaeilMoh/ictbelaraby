@@ -83,3 +83,30 @@ html[data-theme="light"] #ict-decision-8a .dc-panel,body[data-theme="light"] #ic
  font-weight:700;
 }
 #ict-decision-8a .dc-filter-reset {min-block-size:44px;margin-block-start:6px}
+
+#ict-decision-8a .dc-opportunity-summary {
+ display:grid;
+ gap:8px;
+ margin:12px 0;
+}
+#ict-decision-8a .dc-opportunity-summary > div {
+ display:grid;
+ grid-template-columns:minmax(78px,auto) minmax(0,1fr);
+ gap:8px 12px;
+ padding:8px 12px;
+ border:1px solid var(--preview-line);
+ border-radius:12px;
+ background:var(--preview-tint);
+ color:var(--preview-ink);
+}
+#ict-decision-8a .dc-opportunity-summary dt {
+ font-weight:800;
+}
+#ict-decision-8a .dc-opportunity-summary dd {
+ margin:0;
+ overflow-wrap:anywhere;
+}
+#ict-decision-8a .dc-opportunity-summary small {
+ display:block;
+ color:var(--preview-muted);
+}
