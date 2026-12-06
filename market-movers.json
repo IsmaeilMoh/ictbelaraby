@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T19:30:17.624185Z",
+  "updatedAt": "2026-12-06T20:33:24.528510Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -7,9 +7,9 @@
       "symbol": "EURUSD",
       "label": "يورو / دولار",
       "category": "forex",
-      "change": -1.0061,
-      "price": 1.0823,
-      "quotedAt": "2026-12-06T19:30:08Z",
+      "change": -0.997,
+      "price": 1.0824,
+      "quotedAt": "2026-12-06T19:48:08Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/EURUSD/"
     },
@@ -17,9 +17,9 @@
       "symbol": "GBPUSD",
       "label": "جنيه / دولار",
       "category": "forex",
-      "change": -0.8629,
-      "price": 1.2983,
-      "quotedAt": "2026-12-06T19:30:08Z",
+      "change": -0.8552,
+      "price": 1.2984,
+      "quotedAt": "2026-12-06T19:48:08Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/GBPUSD/"
     },
@@ -47,9 +47,9 @@
       "symbol": "USDCAD",
       "label": "دولار / كندي",
       "category": "forex",
-      "change": -0.2105,
-      "price": 1.4223,
-      "quotedAt": "2026-12-06T19:15:31Z",
+      "change": -0.1894,
+      "price": 1.4226,
+      "quotedAt": "2026-12-06T19:36:44Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/USDCAD/"
     },
@@ -57,9 +57,9 @@
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
-      "change": -0.9025,
-      "price": 0.6588,
-      "quotedAt": "2026-12-06T19:30:08Z",
+      "change": -1.0078,
+      "price": 0.6581,
+      "quotedAt": "2026-12-06T20:32:09Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/AUDUSD/"
     },
@@ -69,7 +69,7 @@
       "category": "forex",
       "change": -1.5013,
       "price": 0.538,
-      "quotedAt": "2026-12-06T19:30:08Z",
+      "quotedAt": "2026-12-06T19:34:08Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/NZDUSD/"
     },
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": -21.7219,
-      "price": 46080.77,
-      "quotedAt": "2026-12-06T19:30:13Z",
+      "change": -20.7023,
+      "price": 46680.98,
+      "quotedAt": "2026-12-06T20:33:22Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": -12.5984,
-      "price": 1437.77,
-      "quotedAt": "2026-12-06T19:30:12Z",
+      "change": -11.6082,
+      "price": 1454.06,
+      "quotedAt": "2026-12-06T20:33:20Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
