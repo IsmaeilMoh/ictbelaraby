@@ -1,14 +1,4 @@
-/* ICT بالعربي | Unified Themes 6.8.3
-   Adds palette to original 6.8, without modifying layout, logic, brand, or content.
-   All visual constants are scoped to two shared themes. */
-:root,html[data-theme="light"]{
-  --ict-bg:#f4eee2;--ict-bg2:#faf5eb;--ict-card:#fffaf1;--ict-card2:#f5ecdd;
-  --ict-card3:#ebe0ce;--ict-text:#41352e;--ict-muted:#6b615b;--ict-border:#e0d4c1;
-  --ict-accent:#975f3e;--ict-accent-contrast:#ffffff;--ict-hover:#f3efec;
-  --ict-highlight:#855336;--ict-amber:#aa7a37;--ict-red:#b65a62;
-  --ict-green:#9b613f;--ict-shadow:0 8px 26px rgba(84,67,43,.07);
-  color-scheme:light;
-}
+/* ICT بالعربي — shared dark palette. */
 html[data-theme="dark"]{
   --ict-bg:#0c141b;--ict-bg2:#14242d;--ict-card:#15252e;--ict-card2:#1d3139;
   --ict-card3:#243b43;--ict-text:#eef5f2;--ict-muted:#b8aea7;--ict-border:#314850;
@@ -25,7 +15,7 @@ html[data-theme="dark"]{
   --ict-icon-gradient:linear-gradient(142deg,color-mix(in srgb,var(--ict-accent) 18%,var(--ict-card2)),color-mix(in srgb,var(--ict-card) 92%,var(--ict-accent) 8%));
   --ict-icon-border:color-mix(in srgb,var(--ict-accent) 47%,var(--ict-border));
 }
-/* Homepage shares existing app theme switch; map its tokens to the common palette. */
+/* Map homepage tokens to the common palette. */
 html[data-ict-page="home"]{
   --bg:var(--ict-bg);--surface:var(--ict-card);--ink:var(--ict-text);
   --muted:var(--ict-muted);--line:var(--ict-border);--accent:var(--ict-accent);
@@ -104,20 +94,15 @@ html[data-ict-page]:not([data-ict-page="home"]) :is(table,thead,tbody,tr,th,td){
 html[data-ict-page]:not([data-ict-page="home"]) th{background:var(--ict-card2);color:var(--ict-text)}
 html[data-ict-page]:not([data-ict-page="home"]) td{color:var(--ict-text)}
 /* Light theme needs explicit neutral text in originally hard-coded dark-only lab components. */
-html[data-theme="light"][data-ict-page]:not([data-ict-page="home"]) :is(.ws-card,.ws-module,.ws-stat,.panel,.card,.tabs,.ws-tabs,.topbar,.ws-header,.ws-module-settings,.notice,.ws-alert,.hero,.ws-hero,.data-status) :is(strong,b,label,span):not(.signal-dot):not(.ws-local-dot){color:inherit}
-html[data-theme="light"][data-ict-page]:not([data-ict-page="home"]) :is(.ws-tab,.tab,.tabs button,.ws-secondary,.outline,.ghost,.ws-check-item,.ws-module-toggles label){color:var(--ict-text)}
-html[data-theme="light"][data-ict-page]:not([data-ict-page="home"]) :is(.micro-note,.ws-footnote,.ws-section-head p,.ws-hero p){color:var(--ict-muted)}
+
+
+
 /* Theme button is added only on standalone tool pages. */
-.ict68-theme-control{
-  position:fixed;left:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:7px;
-  border:1px solid var(--ict-border);background:var(--ict-card);color:var(--ict-text);
-  box-shadow:var(--ict-shadow);border-radius:999px;padding:9px 14px;
-  font:700 12px/1.4 'Almarai',Tahoma,Arial,sans-serif;cursor:pointer;
-}
-.ict68-theme-control:hover{background:var(--ict-card2)}
-.ict68-theme-control:focus-visible{outline:2px solid var(--ict-accent);outline-offset:3px}
-@media(max-width:650px){.ict68-theme-control{left:12px;bottom:16px;font-size:11px;padding:9px 12px}}
-@media(prefers-reduced-motion:reduce){.ict68-theme-control{transition:none}}
+
+
+
+
+
 /* Consistent shared navigator on every page and both themes. */
 html[data-ict-page] .ict54-hub,
 html[data-ict-page] #app .ict54-hub.ict54-hub-in-center{
@@ -128,18 +113,18 @@ html[data-ict-page] #app .ict54-hub.ict54-hub-in-center{
 html[data-ict-page] .ict54-hub :is(a,.ict54-hub-title,.ict54-current){color:var(--ict-text);border-color:var(--ict-border)}
 html[data-ict-page] .ict54-hub a:hover,
 html[data-ict-page] .ict54-hub a[aria-current=page]{background:var(--ict-hover);color:var(--ict-highlight)}
-html[data-theme=light] .ict54-hub .ict54-dot{background:var(--ict-green)}
+
 html[data-ict-page] :is(a,button,input,textarea,select):focus-visible{outline:2px solid var(--ict-accent);outline-offset:3px}
 
 /* ICT بالعربي 6.8.34 | Theme-matched document canvas and iOS/Android overscroll.
    Both root and scrolling document must paint the same solid surface.
    Cards, gradients inside cards, market ticker and headers are intentionally unchanged. */
-html[data-theme="light"],html[data-theme="dark"]{
+html[data-theme="dark"]{
   background-color:var(--ict-bg)!important;
   background-image:none!important;
   min-height:100%;
 }
-html[data-theme="light"] body,html[data-theme="dark"] body{
+html[data-theme="dark"] body{
   background:var(--ict-bg)!important;
   color:var(--ict-text);
   min-height:100vh;

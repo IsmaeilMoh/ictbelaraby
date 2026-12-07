@@ -1,14 +1,14 @@
 /* ICT بالعربي 6.9.19.11 — deterministic shared header + footer.
    Matches home identity / footer, isolated from legacy standalone page rules. */
 :root{--ims-surface:rgba(53,41,34,.82);--ims-edge:rgba(210,192,181,.30);--ims-ink:#f6fbf8;--ims-muted:#d2c9c4}
-:root[data-theme=light]{--ims-surface:rgba(255,252,245,.87);--ims-edge:rgba(131,107,93,.28);--ims-ink:#412e23;--ims-muted:#7a6c64}
+
 html body > #ict-master-header{
  display:block!important;position:relative!important;inset:auto!important;z-index:100!important;
  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
  height:78px!important;min-height:78px!important;max-height:78px!important;
  margin:0!important;padding:0!important;border:0!important;background:transparent!important;
  box-shadow:none!important;overflow:visible!important;color:var(--ims-ink)!important;
- font:400 14px/1.4 'Almarai','Noto Kufi Arabic',Tahoma,Arial,sans-serif!important;
+ font:400 14px/1.4 "Almarai","Noto Kufi Arabic",Tahoma,Arial,sans-serif!important;
 }
 html body > #ict-master-header *{box-sizing:border-box!important}
 html body > #ict-master-header > .ict-master-header-inner{
@@ -19,8 +19,7 @@ html body > #ict-master-header > .ict-master-header-inner{
  margin:0 auto!important;padding:0!important;background:transparent!important;border:0!important;
  direction:rtl!important;
 }
-html body > #ict-master-header .ict-master-brand,
-html body > #ict-master-header .ict-master-theme{
+html body > #ict-master-header .ict-master-brand{
  position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;
  text-decoration:none!important;border:1px solid var(--ims-edge)!important;
  border-radius:19px!important;background:var(--ims-surface)!important;color:var(--ims-ink)!important;
@@ -28,9 +27,8 @@ html body > #ict-master-header .ict-master-theme{
  backdrop-filter:blur(13px) saturate(128%)!important;-webkit-backdrop-filter:blur(13px) saturate(128%)!important;
  overflow:hidden!important;
 }
-html body > #ict-master-header .ict-master-brand::before,
-html body > #ict-master-header .ict-master-theme::before{
- content:'';position:absolute;inset:0 0 50%;border-radius:inherit;
+html body > #ict-master-header .ict-master-brand::before{
+ content:"";position:absolute;inset:0 0 50%;border-radius:inherit;
  background:linear-gradient(180deg,rgba(255,255,255,.13),transparent);pointer-events:none;
 }
 html body > #ict-master-header .ict-master-brand{
@@ -55,15 +53,9 @@ html body > #ict-master-header .ict-master-brand-text small{
  display:block!important;font-size:10px!important;font-weight:700!important;line-height:1.3!important;
  color:var(--ims-muted)!important;white-space:nowrap!important;margin:0!important;padding:0!important;
 }
-html body > #ict-master-header .ict-master-theme{
- flex:0 0 auto!important;justify-content:center!important;gap:6px!important;
- min-width:75px!important;max-width:98px!important;width:auto!important;
- height:42px!important;min-height:42px!important;max-height:42px!important;
- padding:6px 10px!important;margin:0!important;cursor:pointer!important;
- font:700 12px/1.2 'Almarai',Tahoma,Arial,sans-serif!important;
-}
-html body > #ict-master-header .ict-master-theme-icon{display:inline-block!important;font-size:20px!important;line-height:1!important;color:var(--ims-ink)!important}
-html body > #ict-master-header .ict-master-theme-label{display:inline-block!important;white-space:nowrap!important;font-size:12px!important;color:var(--ims-ink)!important}
+
+
+
 html body > #ict-master-header :is(a,button):focus-visible{outline:2px solid #dcbfaf!important;outline-offset:3px!important}
 /* Resolve footer surfaces from the editorial palette when it is present. */
 html body > #ict-master-footer{
@@ -73,7 +65,7 @@ html body > #ict-master-footer{
  border:0!important;border-top:1px solid var(--preview-line,var(--line,var(--ict-border,rgba(159,147,140,.24))))!important;
  border-radius:0!important;background:var(--preview-surface,var(--surface,var(--ict-card,#27201c)))!important;
  color:var(--ink,var(--ict-text,#f0f6f1))!important;
- font:400 14px/1.82 'Almarai','Noto Kufi Arabic',Tahoma,Arial,sans-serif!important;
+ font:400 14px/1.82 "Almarai","Noto Kufi Arabic",Tahoma,Arial,sans-serif!important;
  text-align:start!important;direction:rtl!important;box-shadow:none!important;overflow:visible!important;
 }
 html body > #ict-master-footer *{box-sizing:border-box!important}
@@ -138,5 +130,5 @@ html body > #ict-master-footer .ict-master-footer-end span{display:inline!import
  html body > #ict-master-header .ict-master-brand img{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;flex-basis:36px!important}
  html body > #ict-master-header .ict-master-brand-text b{font-size:14px!important}
  html body > #ict-master-header .ict-master-brand-text small{font-size:9px!important}
- html body > #ict-master-header .ict-master-theme{min-width:70px!important;padding-inline:7px!important}
+
 }
