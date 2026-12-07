@@ -3,10 +3,10 @@
 /* All Trading Center content uses the same font as the main site, even when
    original page styles specify Tajawal/Tahoma/Arial with !important. */
 html[lang="ar"] body :is(h1,h2,h3,h4,h5,h6,p,div,span,small,b,strong,em,li,a,button,label,input,textarea,select,option,th,td,caption,summary,nav,header,footer,section,article,aside,time,output,fieldset,legend){
- font-family:'Almarai',Tahoma,Arial,sans-serif!important;
+ font-family:"Almarai",Tahoma,Arial,sans-serif!important;
 }
 html[lang="ar"] body :is(.en,.numeric,.pair,code,pre,kbd,samp,[dir="ltr"],input[type="number"]){
- font-family:'Inter',Arial,sans-serif!important;font-variant-numeric:tabular-nums;
+ font-family:"Inter",Arial,sans-serif!important;font-variant-numeric:tabular-nums;
 }
-html[lang="ar"] body :is(.ict-unity-header,.ict-unity-theme,.ict-unity-nav a,.ict-unity-dock,.ict-unity-dock a,.ict-unity-dock button){font-family:'Almarai',Tahoma,Arial,sans-serif!important}
+html[lang="ar"] body :is(.ict-unity-header,.ict-unity-theme,.ict-unity-nav a,.ict-unity-dock,.ict-unity-dock a,.ict-unity-dock button){font-family:"Almarai",Tahoma,Arial,sans-serif!important}
 @media(prefers-reduced-motion:reduce){.trade-workflow-action::after{animation:none!important}}

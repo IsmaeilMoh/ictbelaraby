@@ -1,16 +1,14 @@
 /* ICT بالعربي 6.9.19.11 — one header/footer DOM for internal pages.
-   Keeps the existing trading tools, mobile dock and theme controller intact. */
+   Keeps the existing trading tools, and mobile dock intact. */
 (()=>{'use strict';
  const HOME=new URL('./',document.currentScript.src).href;
  const warning='تنبيه المخاطر: المواد المنشورة تعليمية ومعلوماتية وليست نصيحة استثمارية أو ضمانًا للنتائج. التداول بالرافعة المالية ينطوي على مخاطر عالية وقد تخسر رأس مالك. تحقّق من مصادر البيانات وتوقيتها قبل أي قرار.';
- const escIcon=(name)=>name==='light'?'☀':name==='dark'?'☾':'◐';
  function build(){
   if(document.body.dataset.ictMasterShell==='1')return;
   const original=document.querySelector('body > header');
   if(!original)return;
   // Header is supplied once in HTML; never replace it at runtime.
   if(!original.matches('[data-ict-single-header="1"]'))return;
-  document.getElementById('ict68-theme-control')?.remove();
   const oldFooters=[...document.querySelectorAll('body > footer')];
   const footer=document.createElement('footer');footer.id='ict-master-footer';footer.className='ict-master-footer';footer.setAttribute('aria-label','تذييل موقع ICT بالعربي');
   const container=document.createElement('div');container.className='ict-master-footer-container';
@@ -26,7 +24,6 @@
   container.append(row,disclaimer,end);footer.append(container);
   if(oldFooters.length){oldFooters[0].replaceWith(footer);oldFooters.slice(1).forEach(x=>x.remove())}else document.body.append(footer);
   document.body.dataset.ictMasterShell='1';
-  // Theme switch is owned by ict-single-home-header-691912.js.
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();

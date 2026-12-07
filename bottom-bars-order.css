@@ -112,8 +112,7 @@
   letter-spacing:.075em;
   white-space:nowrap;
 }
-html[data-theme="light"] #tape.tape,
-html[data-theme="light"] #tape .bottom-ticker-label {color:#f8f4f2}
+
 #tape .bottom-ticker-dot {
   box-sizing:border-box;
   width:6px;

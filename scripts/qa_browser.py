@@ -40,7 +40,7 @@ async def isolate(page, base):
 async def check_page(browser, base, route, width):
     page = await browser.new_page(
         viewport={'width': width, 'height': 950}, service_workers='block',
-        color_scheme='dark', reduced_motion='reduce',
+        color_scheme='light', reduced_motion='reduce',
     )
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -48,24 +48,28 @@ async def check_page(browser, base, route, width):
             if response.url.startswith(base) and response.status >= 400 else None)
     try:
         await isolate(page, base)
+        await page.add_init_script("localStorage.setItem('ict-theme-mode', 'light')")
         await page.goto(base + route, wait_until='domcontentloaded')
         await page.evaluate('document.fonts.ready')
-        for theme in ('dark', 'light'):
-            await page.evaluate('theme => window.ICTTheme.setMode(theme)', theme)
-            state = await page.evaluate("""() => {
-              const root = document.documentElement;
-              const nav = [...document.querySelectorAll('.workbench-nav,.mobile-bottom,.ict-unity-dock')]
-                .find(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
-              return {
-                theme: root.dataset.theme,
-                overflow: root.scrollWidth - root.clientWidth,
-                links: nav ? [...nav.querySelectorAll('a')].map(a => Boolean(a.querySelector('svg'))) : [],
-              };
-            }""")
-            assert state['theme'] == theme, state
-            assert state['overflow'] <= 2, state
-            if route != 'admin.html':
-                assert state['links'] and all(state['links']), state
+        state = await page.evaluate("""() => {
+          const root = document.documentElement;
+          const nav = [...document.querySelectorAll('.workbench-nav,.mobile-bottom,.ict-unity-dock')]
+            .find(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
+          return {
+            theme: root.dataset.theme,
+            colorScheme: getComputedStyle(root).colorScheme,
+            themeColor: document.querySelector('meta[name="theme-color"]')?.content.toLowerCase(),
+            themeControls: document.querySelectorAll('#theme,.ict-unity-theme,.ict-one-theme,#ict68-theme-control').length,
+            overflow: root.scrollWidth - root.clientWidth,
+            links: nav ? [...nav.querySelectorAll('a')].map(a => Boolean(a.querySelector('svg'))) : [],
+          };
+        }""")
+        assert state['theme'] == state['colorScheme'] == 'dark', state
+        assert state['themeColor'] == '#15161a', state
+        assert state['themeControls'] == 0, state
+        assert state['overflow'] <= 2, state
+        if route != 'admin.html':
+            assert state['links'] and all(state['links']), state
         assert not errors, errors
     finally:
         await page.close()
@@ -96,7 +100,6 @@ async def check_navigation(browser, base):
         ):
             await page.goto(base + route, wait_until='domcontentloaded')
             await page.add_style_tag(content='*{transition:none!important}')
-            await page.evaluate("ICTTheme.setMode('light')")
             ratio = await page.locator(selector).first.evaluate(r"""element => {
               const luminance = color => color.match(/[\d.]+/g).slice(0, 3)
                 .map(value => Number(value) / 255)
@@ -166,7 +169,7 @@ async def run(base):
         if failures:
             raise AssertionError('\n'.join(failures))
         await check_navigation(browser, base)
-        print(f'Passed {len(cases) * 2} page/theme checks, navigation, agenda and RTL tabs.')
+        print(f'Passed {len(cases)} dark-only page checks, navigation, agenda and RTL tabs.')
 
 
 if __name__ == '__main__':

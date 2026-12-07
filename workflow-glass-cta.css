@@ -48,18 +48,10 @@
  background:color-mix(in srgb,var(--cta-accent) 28%,var(--ict-card,#291f19));color:#fff;
 }
 .trade-pro-card .trade-workflow-action:focus-visible{outline:2px solid color-mix(in srgb,var(--cta-accent-2) 80%,white 20%);outline-offset:3px}
-html[data-theme="light"] .trade-pro-card .trade-workflow-action{
- color:#3f2b20!important;
- background:linear-gradient(145deg,color-mix(in srgb,white 78%,var(--cta-accent) 22%) 0%,color-mix(in srgb,#fbf8f7 82%,var(--cta-accent-2) 18%) 100%);
- border-color:color-mix(in srgb,var(--cta-accent) 28%,rgba(73,47,31,.18));
- box-shadow:0 10px 22px rgba(136,90,64,.10),inset 0 1px 0 rgba(255,255,255,.86),0 0 0 1px rgba(97,61,40,.05)
-}
-html[data-theme="light"] .trade-pro-card .trade-workflow-action .twf-title{color:#3f2b20}
-html[data-theme="light"] .trade-pro-card .trade-workflow-action .twf-subtitle{color:#796a61}
-html[data-theme="light"] .trade-pro-card .trade-workflow-action .twf-icon,
-html[data-theme="light"] .trade-pro-card .trade-workflow-action .twf-arrow{
- background:rgba(255,255,255,.72);color:#895538;border-color:rgba(137,85,56,.16)
-}
+
+
+
+
 @media(max-width:480px){
  .trade-pro-card .trade-workflow-action{min-height:60px;padding:12px 13px;gap:10px}
  .trade-pro-card .trade-workflow-action .twf-icon,.trade-pro-card .trade-workflow-action .twf-arrow{width:34px;height:34px;border-radius:11px;font-size:14px}

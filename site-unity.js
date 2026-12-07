@@ -1,10 +1,8 @@
-/* ICT بالعربي 6.8.31 — unified header/navigation; theme delegated to ICTTheme. */
+/* ICT بالعربي 6.8.31 — unified header/navigation. */
 (()=>{'use strict';
 const page=location.pathname.split('/').pop()||'index.html';
 const base=new URL('./',document.currentScript.src).href;
-const theme=window.ICTTheme;
 const toolsNavigation=document.body.hasAttribute('data-ict-tools-navigation');
-function syncTheme(){if(theme)theme.apply()}
 function icon(name,box=false){const inner=(window.ICTSharedIcons&&window.ICTSharedIcons.makeIcon(name))||document.createElement('span');if(box){const outer=document.createElement('span');outer.className='uii-iconbox';outer.append(inner);return outer}return inner;}
 const quick=[['home','الرئيسية','#home'],['markets','الأسواق','#markets'],['agenda','الأجندة','#agenda'],['recs','التوصيات','#recs']];
 const toolsRoute=['more','الأدوات','tools.html'];
@@ -18,13 +16,7 @@ function makeHeader(){if(document.querySelector('body > header[data-ict-single-h
  const st=document.createElement('span');const title=document.createElement('b');title.textContent='ICT بالعربي';const subtitle=document.createElement('small');subtitle.textContent='مساحة المتداول العربي';st.append(title,subtitle);logo.append(img,st);
  const menu=document.createElement('nav');menu.className='ict-unity-nav';menu.setAttribute('aria-label','القائمة الرئيسية');
  nav.forEach(([key,label,path])=>menu.append(link(key,label,base+path)));
- const actions=document.createElement('div');actions.className='ict-unity-actions';
- const btn=document.createElement('button');btn.type='button';btn.className='ict-unity-theme';btn.title='تغيير المظهر';btn.append(icon('theme'));const txt=document.createElement('span');txt.className='ict-unity-theme-text';btn.append(txt);
- btn.addEventListener('click',()=>{if(theme)theme.cycle();});actions.append(btn);
- w.append(logo,menu,actions);h.append(w);existing.replaceWith(h);
- // Legacy standalone theme control would otherwise appear as a second switch.
- const legacy=document.getElementById('ict68-theme-control');if(legacy)legacy.remove();
- syncTheme();
+ w.append(logo,menu);h.append(w);existing.replaceWith(h);
 }
 function makeDock(){
  if(page==='index.html'||page==='admin.html')return;
@@ -44,6 +36,6 @@ function makeDock(){
  document.body.append(dock);document.body.dataset.ictNavOwner='unity';
 }
 
-function init(){if(page==='index.html'||page==='admin.html')return;document.body.dataset.ictNavOwner='unity';makeHeader();makeDock();syncTheme()}
+function init(){if(page==='index.html'||page==='admin.html')return;document.body.dataset.ictNavOwner='unity';makeHeader();makeDock()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

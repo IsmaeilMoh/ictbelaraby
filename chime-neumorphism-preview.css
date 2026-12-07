@@ -7,19 +7,8 @@ html.ict-chime-preview {
  --palette-charcoal:#212226;
  --palette-black:#15161A;
  --palette-graphite:#3B3D35;
- --preview-canvas:#EEEFE9;
- --preview-surface:#FAFBF7;
- --preview-header:#E4E6DA;
- --preview-badge:#E8EADC;
- --preview-tint:#E9EBDF;
- --preview-ink:var(--palette-black);
- --preview-muted:#505348;
- --preview-line:#C7CABE;
- --preview-accent-ink:#454923;
  --preview-action:var(--palette-rose);
  --preview-on-action:var(--palette-black);
- --preview-raised:7px 9px 22px #60637323,-5px -5px 15px #ffffffc4;
- --preview-inset:inset 2px 3px 6px #6063731f,inset -2px -2px 5px #ffffffb0;
  background:var(--preview-canvas)!important;
 }
 html.ict-chime-preview[data-theme="dark"] {
@@ -138,12 +127,8 @@ html.ict-chime-preview[data-theme] body > footer:not(#ict-master-footer) {
 }
 
 /* Keep the editorial caption readable on the mint fallback and on news photos. */
-html.ict-chime-preview[data-theme="light"] #app .hero-news-slider:not(:has(.hero-news-photo:not(.image-error))) :is(.hero-news-title,.hero-news-meta,.hero-news-top) {
- color:var(--preview-ink)!important;
-}
-html.ict-chime-preview[data-theme="light"] #app .hero-news-slider:not(:has(.hero-news-photo:not(.image-error))) .hero-news-meta :is(span,time) {
- color:var(--preview-muted)!important;
-}
+
+
 
 .ict-chime-preview #app .preview-timing {margin:20px 0 34px;gap:16px}
 .ict-chime-preview #app .preview-timing .home-brief-card {box-shadow:none;border-radius:17px;background:var(--preview-canvas)!important}
@@ -220,21 +205,10 @@ html.ict-chime-preview body :is(#ict-one-header.header,.header,.ict-master-heade
  box-shadow:var(--preview-inset)!important;
  color:var(--preview-ink)!important;
 }
-html.ict-chime-preview body > :is(#ict-one-header.header,.header) .header-actions #theme .uii-themebox,
-html.ict-chime-preview body .ict-master-theme-icon {
- background:var(--preview-action)!important;
- border-color:transparent!important;
- color:var(--preview-on-action)!important;
-}
-html.ict-chime-preview body > :is(#ict-one-header.header,.header) .header-actions #theme .uii-themebox .uii-svg,
-html.ict-chime-preview body .ict-master-theme-icon svg {
- color:var(--preview-on-action)!important;
-}
 
-html.ict-chime-preview[data-theme="light"] #ict-decision-8a .preview-scan-intro {
- background:var(--preview-header)!important;
- color:var(--preview-ink)!important;
-}
+
+
+
 
 /* Reuse the ICT silhouette as a two-tone mark, without the old glass effects. */
 html.ict-chime-preview body :is(#ict-one-header.header,.header) a.brand {
@@ -373,21 +347,12 @@ html.ict-chime-preview[data-theme] body #app #market-pulse .pulse-movers-board :
 
 /* Carry the original type system and warm surfaces across the public routes. */
 html.ict-chime-preview {
- --ict-site-font:'Almarai',Tahoma,Arial,sans-serif;
+ --ict-site-font:"Almarai",Tahoma,Arial,sans-serif;
 }
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-actions #theme {
- color:var(--preview-ink)!important;
-}
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-actions #theme :is(#theme-label,.ict-one-theme-label) {
- color:var(--preview-ink)!important;
-}
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-actions #theme :is(.uii-themebox,.ict-one-theme-icon) {
- background:var(--preview-action)!important;
- color:var(--palette-black)!important;
-}
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-actions #theme :is(.uii-themebox,.ict-one-theme-icon) :is(span,svg) {
- color:inherit!important;
-}
+
+
+
+
 html.ict-chime-preview body :is(main.ict-page-content,#app) {
  --bg:var(--preview-canvas);
  --surface:var(--preview-surface);
@@ -508,18 +473,9 @@ html.ict-chime-preview[data-theme] body main :is(.tools-card-info small,.market-
 }
 
 /* Update the entire theme switch in the same frame as the page theme. */
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-actions #theme,
-html.ict-chime-preview[data-theme] body > :is(#ict-one-header.header,.header) .header-actions #theme * {
- transition:none!important;
-}
-html.ict-chime-preview[data-theme="light"] body > :is(#ict-one-header.header,.header) .header-actions #theme {
- background:var(--preview-badge)!important;
- color:var(--palette-black)!important;
-}
-html.ict-chime-preview[data-theme="dark"] body > :is(#ict-one-header.header,.header) .header-actions #theme {
- background:var(--palette-charcoal)!important;
- color:var(--palette-peach)!important;
-}
+
+
+
 
 /* Pair every overridden surface with its text role in both themes. */
 html.ict-chime-preview[data-theme] body main :is(.event-mini,.hero-side,article.source,#mode,#trust-operations-6919) {
@@ -537,9 +493,7 @@ html.ict-chime-preview[data-theme] body main :is(.public-notify-eyebrow,.public-
 html.ict-chime-preview[data-theme] body main :is(#pb-detail strong,.bar-num,article.panel code) {
  color:var(--preview-accent-ink)!important;
 }
-html.ict-chime-preview[data-theme="light"] body main :is(#dc-bg-status,#data-status,#radar-feed-status,#ict-vault-status,.ilab-down) {
- color:#454923!important;
-}
+
 html.ict-chime-preview[data-theme] #trust-app :is(.hero > div:first-child,#health > div,.t19-highlights > div) {
  background:var(--preview-tint)!important;
  border-color:var(--preview-line)!important;

@@ -15,15 +15,7 @@
   --uii-border: rgba(228,210,199,.18);
   --uii-glow: 0 1px 0 rgba(255,255,255,.07) inset, 0 16px 30px rgba(0,0,0,.16);
 }
-:root[data-theme="light"]{
-  --uii-ink: #4a3a32;
-  --uii-muted: #6f655f;
-  --uii-accent: #9c6140;
-  --uii-bg: linear-gradient(135deg, rgba(255,255,255,.72), rgba(246,237,220,.95));
-  --uii-bg-strong: linear-gradient(135deg, rgba(255,255,255,.9), rgba(244,233,211,.98));
-  --uii-border: rgba(164,146,123,.18);
-  --uii-glow: 0 1px 0 rgba(255,255,255,.76) inset, 0 14px 24px rgba(80,63,40,.08);
-}
+
 
 .uii-iconbox,
 .uii-inlinebox,
@@ -90,8 +82,8 @@
 .mobile-bottom a span:last-child{line-height:1.1}
 
 /* Theme/install buttons */
-.theme-btn,.install{display:inline-flex;align-items:center;gap:.5rem}
-.theme-btn .uii-inlinebox,.install .uii-inlinebox{color:var(--uii-accent)}
+.install{display:inline-flex;align-items:center;gap:.5rem}
+.install .uii-inlinebox{color:var(--uii-accent)}
 
 /* Shared hub bar */
 .ict54-hub a{display:inline-flex;align-items:center;gap:.45rem}
@@ -119,12 +111,7 @@ html[data-ict-page="home"] #app .ict-center-icon .uii-svg{width:1rem;height:1rem
 .go-home .uii-inlinebox,.ws-back .uii-inlinebox,.back .uii-inlinebox{color:var(--uii-accent)}
 
 /* Light mode better contrast on icon surfaces */
-:root[data-theme="light"] .mobile-bottom .uii-iconbox,
-:root[data-theme="light"] .ict54-link-icon,
-:root[data-theme="light"] .ict-center-icon,
-:root[data-theme="light"] .uii-tabbox{
-  background:var(--uii-bg-strong);
-}
+
 
 @media (max-width:700px){
   .header .navigation a .uii-inlinebox,
@@ -148,37 +135,25 @@ html[data-ict-page=home] #app .ict-center-icon.uii-ready{font-size:0!important;l
 html[data-ict-page=home] #app .ict-center-icon.uii-ready .uii-svg{width:1.04rem;height:1.04rem;}
 html[data-ict-page=home] #app .uii-headingmark{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.2em;margin-inline-end:8px;color:var(--uii-accent);width:25px;height:25px;border-radius:8px;border:1px solid var(--uii-border);background:var(--uii-bg);}
 html[data-ict-page=home] #app .uii-headingmark .uii-svg{width:16px;height:16px;}
-html[data-theme=light] #app .uii-headingmark{color:#905a3b;}
+
 
 /* Main theme switch always visible in the top bar on phones. */
 .header .header-actions{display:flex;align-items:center;gap:7px;min-width:0;}
-.header #theme.theme-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px;min-width:44px;min-height:44px;padding:7px 12px!important;border-radius:13px!important;flex:none;line-height:1!important;}
-.header #theme .uii-inlinebox{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:23px;color:var(--uii-accent)!important;}
-.header #theme .uii-svg{width:22px;height:22px;}
-.header #theme .uii-svg>svg{width:22px;height:22px;stroke-width:1.9;}
+
+
+
+
 @media(max-width:670px){
-  .header #theme.theme-btn{width:44px!important;height:44px!important;min-width:44px;min-height:44px;padding:0!important;border-radius:13px!important;font-size:0!important;}
-  .header #theme #theme-label{display:none!important;}
+
+
   .header .header-actions{flex-shrink:0;}
 }
 
 /* Existing standalone-page floating theme button moves into the header. */
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-  position:static!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
-  transform:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:none;min-width:44px;min-height:42px;padding:8px 12px!important;margin:0!important;
-  border-radius:13px!important;font-weight:800;z-index:auto!important;
-  background:var(--ict-card)!important;color:var(--ict-text)!important;border:1px solid var(--ict-border)!important;
-  box-shadow:var(--ict-shadow)!important;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:before{
-  content:'◐';display:inline-grid;place-items:center;margin-inline-end:8px;width:22px;height:22px;font-size:21px;color:var(--uii-accent);line-height:1;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:hover{background:var(--ict-hover)!important;}
-@media(max-width:760px){
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{width:44px;max-width:44px;height:44px;min-width:44px;min-height:44px;padding:0!important;overflow:hidden;font-size:0!important;color:transparent!important;}
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:before{margin:0;flex:0 0 22px;font-size:22px;color:var(--uii-accent);}
-}
+
+
+
+
 @media(max-width:480px){
   .ws-header-content,.topbar .header-inner,.topbar{gap:8px;}
   .ws-header .ws-brand img,.topbar .brand img{max-width:38px;max-height:38px;}
@@ -193,199 +168,44 @@ html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:hover{backgro
   --uii-toggle-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 10px 28px rgba(0,0,0,.24);
   --uii-toggle-highlight: rgba(255,255,255,.08);
 }
-:root[data-theme="light"]{
-  --uii-toggle-surface: linear-gradient(135deg, rgba(255,255,255,.82), rgba(244,233,211,.96));
-  --uii-toggle-border: rgba(172,150,126,.28);
-  --uii-toggle-shadow: 0 1px 0 rgba(255,255,255,.82) inset, 0 12px 22px rgba(98,75,48,.10);
-  --uii-toggle-highlight: rgba(255,255,255,.42);
-}
 
-.header #theme.theme-btn,
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-  position:relative;
-  overflow:hidden;
-  background:var(--uii-toggle-surface)!important;
-  border:1px solid var(--uii-toggle-border)!important;
-  box-shadow:var(--uii-toggle-shadow)!important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-.header #theme.theme-btn::after,
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
-  content:"";
-  position:absolute;
-  inset:1px 1px auto 1px;
-  height:46%;
-  border-radius:inherit;
-  background:linear-gradient(180deg, var(--uii-toggle-highlight), rgba(255,255,255,0));
-  pointer-events:none;
-}
-.header #theme.theme-btn:hover,
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:hover{
-  transform: translateY(-1px);
-}
-.header #theme .uii-inlinebox,
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  border:1px solid var(--uii-toggle-border)!important;
-  background:var(--uii-bg-strong)!important;
-  box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 8px 18px rgba(0,0,0,.10);
-}
-.header #theme .uii-inlinebox{
-  width:1.7rem!important;
-  height:1.7rem!important;
-  border-radius:50%!important;
-  color:var(--uii-accent)!important;
-}
-.header #theme .uii-inlinebox .uii-svg{
-  width:1rem!important;
-  height:1rem!important;
-}
-.header #theme #theme-label{
-  font-weight:800;
-  font-size:.92rem;
-  color:var(--ict-text, var(--uii-ink));
-  white-space:nowrap;
-}
-.header #theme.theme-btn{
-  padding:8px 14px!important;
-  border-radius:16px!important;
-  gap:10px!important;
-}
-@media(max-width:670px){
-  .header #theme.theme-btn{
-    width:46px!important;
-    height:46px!important;
-    min-width:46px!important;
-    min-height:46px!important;
-    padding:0!important;
-    border-radius:15px!important;
-  }
-  .header #theme .uii-inlinebox{
-    width:1.9rem!important;
-    height:1.9rem!important;
-  }
-  .header #theme .uii-inlinebox .uii-svg{
-    width:1.08rem!important;
-    height:1.08rem!important;
-  }
-  .header #theme #theme-label{display:none!important;}
-}
+
+
+
+
+
+
+
+
+
+
 
 /* standalone tools pages theme button */
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-  gap:9px;
-  padding:8px 14px!important;
-  border-radius:16px!important;
-  font-weight:800;
-  color:var(--ict-text)!important;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:before{
-  content:"◐";
-  display:inline-grid;
-  place-items:center;
-  width:1.7rem;
-  height:1.7rem;
-  border-radius:50%;
-  margin-inline-end:0;
-  color:var(--uii-accent);
-  font-size:1.05rem;
-  line-height:1;
-  flex:none;
-}
-@media(max-width:760px){
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-    width:46px!important;
-    max-width:46px!important;
-    height:46px!important;
-    min-width:46px!important;
-    min-height:46px!important;
-    padding:0!important;
-    border-radius:15px!important;
-    font-size:0!important;
-    color:transparent!important;
-    justify-content:center!important;
-  }
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:before{
-    width:1.9rem;
-    height:1.9rem;
-    font-size:1.1rem;
-  }
-}
+
+
+
 
 
 /* 6.8.18: show a real, accessible icon + actual theme name on every viewport. */
 :root[data-theme="dark"]{--uii-switch-text:#f7f2ef;--uii-switch-focus:#e6d1c4}
-:root[data-theme="light"]{--uii-switch-text:#583f30;--uii-switch-focus:#956345}
-.header #theme.theme-btn{
-  width:auto!important;min-width:108px!important;max-width:100%!important;
-  height:44px!important;min-height:44px!important;
-  display:inline-flex!important;gap:7px!important;
-  align-items:center!important;justify-content:center!important;
-  padding:5px 10px!important;
-  border-radius:14px!important;
-  color:var(--uii-switch-text)!important;font-size:12px!important;
-  white-space:nowrap;
-  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
-}
-.header #theme #theme-label{
-  display:inline!important;opacity:1!important;visibility:visible!important;
-  color:var(--uii-switch-text)!important;
-  font-family:'Almarai',Tahoma,Arial,sans-serif!important;
-  font-size:12px!important;font-weight:800!important;line-height:1.4!important;
-  white-space:nowrap;max-width:none!important;letter-spacing:0!important;
-}
-.header #theme .uii-themebox{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:29px!important;height:29px!important;min-width:29px!important;
-  flex:0 0 29px!important;border-radius:10px!important;
-  background:var(--uii-bg-strong)!important;color:var(--uii-accent)!important;
-}
-.header #theme .uii-themebox .uii-svg{width:18px!important;height:18px!important;display:flex!important}
-.header #theme .uii-themebox .uii-svg>svg{width:18px!important;height:18px!important;stroke:currentColor!important}
-.header #theme:focus-visible,
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:focus-visible{
-  outline:2px solid var(--uii-switch-focus)!important;outline-offset:3px!important;
-}
-.header #theme:active,
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control:active{transform:scale(.97)}
+
+
+
+
+
+
+
+
 
 /* Standalone pages continue using their original click handler, with a readable
    state label and SVG-style CSS mask so the previous controller remains intact. */
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:auto!important;max-width:170px!important;min-width:108px!important;
-  height:44px!important;min-height:44px!important;
-  font-size:0!important;color:transparent!important;gap:7px!important;
-  padding:5px 10px!important;border-radius:14px!important;
-  flex:0 0 auto;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  content:""!important;display:block!important;
-  width:29px!important;height:29px!important;flex:0 0 29px!important;
-  margin:0!important;background-color:var(--uii-accent)!important;
-  border:1px solid var(--uii-toggle-border)!important;
-  border-radius:10px!important;
-  mask-size:18px 18px;mask-position:center;mask-repeat:no-repeat;
-  -webkit-mask-size:18px 18px;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;
-}
-html[data-theme="dark"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z'/%3E%3C/svg%3E");
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z'/%3E%3C/svg%3E");
-}
-html[data-theme="light"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle fill='white' cx='12' cy='12' r='4'/%3E%3Cpath fill='white' d='M11 1h2v5h-2zm0 17h2v5h-2zM1 11h5v2H1zm17 0h5v2h-5zM4 2.6l3.5 3.5-1.4 1.4-3.5-3.5zM16.5 17.9l1.4-1.4 3.5 3.5-1.4 1.4zM2.6 20l3.5-3.5 1.4 1.4L4 21.4zM16.5 6.1 20 2.6 21.4 4l-3.5 3.5z'/%3E%3C/svg%3E");
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle fill='white' cx='12' cy='12' r='4'/%3E%3Cpath fill='white' d='M11 1h2v5h-2zm0 17h2v5h-2zM1 11h5v2H1zm17 0h5v2h-5zM4 2.6l3.5 3.5-1.4 1.4-3.5-3.5zM16.5 17.9l1.4-1.4 3.5 3.5-1.4 1.4zM2.6 20l3.5-3.5 1.4 1.4L4 21.4zM16.5 6.1 20 2.6 21.4 4l-3.5 3.5z'/%3E%3C/svg%3E");
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
-  content:"";position:static!important;inset:auto!important;
-  display:inline!important;height:auto!important;width:auto!important;
-  background:none!important;box-shadow:none!important;
-  color:var(--ict-text)!important;font-family:'Almarai',Tahoma,sans-serif!important;
-  font-size:12px!important;font-weight:800!important;line-height:1.3!important;
-  opacity:1!important;pointer-events:none;
-}
-html[data-theme="dark"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{content:"داكن"!important}
-html[data-theme="light"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{content:"فاتح"!important}
+
+
+
+
+
+
+
 
 @media(max-width:760px){
   .header .header-inner{gap:7px!important;min-width:0}
@@ -395,35 +215,23 @@ html[data-theme="light"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-c
   .header .brand .brand-name{font-size:clamp(12px,3.6vw,16px)!important;white-space:nowrap}
   .header .brand .brand-sub{font-size:8px!important;letter-spacing:0!important}
   .header .header-actions{flex:0 0 auto!important;min-width:0!important;gap:5px!important}
-  .header #theme.theme-btn{min-width:101px!important;width:auto!important;height:44px!important;min-height:44px!important;padding:4px 8px!important;gap:6px!important}
-  .header #theme #theme-label{display:inline!important;font-size:11px!important}
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{width:auto!important;max-width:116px!important;min-width:101px!important;height:44px!important;padding:4px 8px!important}
+
+
+
 }
 @media(max-width:390px){
   .header .brand .brand-sub{display:none!important}
   .header .brand img{max-width:34px!important}
-  .header #theme.theme-btn{min-width:98px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .header #theme.theme-btn,
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control,
-  .header #theme .uii-svg{transition:none!important;animation:none!important}
+
 }
 
+
 /* Short, subtle motion when the effective theme changes. */
-.header #theme .uii-themebox .uii-svg{
-  transform:rotate(0deg) scale(1);
-  transition:transform .24s cubic-bezier(.2,.75,.3,1),opacity .2s ease!important;
-}
-html[data-theme="light"] .header #theme .uii-themebox .uii-svg{transform:rotate(45deg) scale(1.02)}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  transition:transform .24s cubic-bezier(.2,.75,.3,1),opacity .2s ease!important;
-}
-html[data-theme="light"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{transform:rotate(45deg)}
-@media(prefers-reduced-motion:reduce){
-  .header #theme .uii-themebox .uii-svg,
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{transition:none!important}
-}
+
+
+
+
+
 
 
 /* 6.8.19 — glass brand badge for logo + title + subtitle */
@@ -435,14 +243,7 @@ html[data-theme="light"][data-ict-page]:not([data-ict-page=home]) .ict68-theme-c
   --uii-brand-sub: rgba(241,233,229,.84);
   --uii-brand-badge: rgba(255,255,255,.06);
 }
-:root[data-theme="light"]{
-  --uii-brand-surface: linear-gradient(135deg, rgba(255,255,255,.76), rgba(244,233,211,.92));
-  --uii-brand-border: rgba(165,142,115,.28);
-  --uii-brand-shadow: 0 1px 0 rgba(255,255,255,.78) inset, 0 16px 26px rgba(121,93,61,.10);
-  --uii-brand-title: #3f2d1f;
-  --uii-brand-sub: rgba(94,72,47,.84);
-  --uii-brand-badge: rgba(255,255,255,.18);
-}
+
 
 .header .brand,
 .topbar .brand,
@@ -603,12 +404,7 @@ body > .topbar > .brand small{display:block;margin-top:2px;}
   --ict-brand-rim-soft:rgba(226,207,195,.23);
   --ict-brand-gleam:rgba(252,250,249,.44);
 }
-:root[data-theme="light"]{
-  --ict-brand-rim-a:rgba(255,255,255,.94);
-  --ict-brand-rim-b:rgba(176,112,75,.42);
-  --ict-brand-rim-soft:rgba(177,156,122,.28);
-  --ict-brand-gleam:rgba(255,255,255,.94);
-}
+
 :where(.header .header-inner,.topbar .header-inner,.ws-header-content) > :is(a.brand,a.ws-brand),
 body > .topbar > a.brand{
   flex:0 0 auto!important;
@@ -756,53 +552,15 @@ body > .topbar > a.brand:is(:hover,:focus-visible)::after{
 
 /* 6.8.21 — Exact-fit theme control: no forced wide dark/light badge.
    Retain a comfortable 44px tap height, SVG, text, glass and hover polish. */
-.header .header-actions #theme.theme-btn{
-  width:max-content!important;min-width:0!important;max-width:100%!important;
-  flex:0 0 auto!important;inline-size:max-content!important;
-  height:44px!important;min-height:44px!important;
-  padding:5px 8px!important;gap:5px!important;
-  border-radius:15px!important;white-space:nowrap;
-  box-sizing:border-box;
-}
-.header .header-actions #theme .uii-themebox{
-  width:27px!important;height:27px!important;min-width:27px!important;
-  flex:0 0 27px!important;border-radius:9px!important;
-}
-.header .header-actions #theme #theme-label{
-  display:inline!important;visibility:visible!important;opacity:1!important;
-  width:auto!important;min-width:0!important;max-width:none!important;
-  font-size:12px!important;line-height:1.3!important;flex:0 0 auto!important;
-}
+
+
+
 /* The tools share the same fit-content sizing without changing their JS handler. */
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-  width:max-content!important;min-width:0!important;max-width:100%!important;
-  flex:0 0 auto!important;inline-size:max-content!important;
-  height:44px!important;min-height:44px!important;
-  padding:5px 8px!important;gap:5px!important;
-  border-radius:15px!important;box-sizing:border-box;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  width:27px!important;height:27px!important;flex:0 0 27px!important;
-  border-radius:9px!important;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
-  font-size:12px!important;line-height:1.3!important;white-space:nowrap!important;
-}
-@media(max-width:760px){
-  html body .header .header-actions #theme.theme-btn{
-    width:max-content!important;min-width:0!important;max-width:100%!important;
-    padding:5px 7px!important;gap:4px!important;
-  }
-  html body .header .header-actions #theme #theme-label{font-size:11px!important;}
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-    width:max-content!important;min-width:0!important;max-width:100%!important;
-    padding:5px 7px!important;gap:4px!important;
-  }
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{font-size:11px!important;}
-}
-@media(max-width:360px){
-  html body .header .header-actions #theme.theme-btn{padding:5px 6px!important;gap:3px!important;}
-}
+
+
+
+
+
 
 
 /* ICT بالعربي 6.8.22 | Logo + site name only — content-sized glass badge. */
@@ -875,7 +633,7 @@ html[data-ict-page="home"] .header .header-inner > a.brand .brand-name{
 }
 html[data-ict-page="home"] .header .header-inner > a.brand .brand-sub{
   display:block!important;
-  font-family:'Almarai',Tahoma,Arial,sans-serif!important;
+  font-family:"Almarai",Tahoma,Arial,sans-serif!important;
   color:var(--uii-brand-sub)!important;
   font-size:10px!important;
   font-weight:700!important;
@@ -905,85 +663,14 @@ html[data-ict-page="home"] .header .header-inner > a.brand img{
 
 
 /* 6.8.24 — compact glass theme toggle */
-.header .header-actions #theme.theme-btn{
-  min-width:auto!important;
-  width:auto!important;
-  max-width:none!important;
-  height:40px!important;
-  min-height:40px!important;
-  padding:4px 8px!important;
-  gap:5px!important;
-  border-radius:14px!important;
-}
-.header .header-actions #theme .uii-themebox{
-  width:22px!important;
-  height:22px!important;
-  border-radius:11px!important;
-}
-.header .header-actions #theme .uii-themebox .uii-svg,
-.header .header-actions #theme .uii-themebox .uii-svg>svg{
-  width:16px!important;
-  height:16px!important;
-}
-.header .header-actions #theme #theme-label{
-  font-size:11.5px!important;
-  line-height:1!important;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-  width:auto!important;
-  max-width:none!important;
-  min-width:auto!important;
-  height:40px!important;
-  min-height:40px!important;
-  padding:4px 8px!important;
-  border-radius:14px!important;
-  gap:5px!important;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-  font-size:18px!important;
-  flex:0 0 18px!important;
-  margin-inline-start:0!important;
-}
-html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
-  font-size:11.5px!important;
-  line-height:1!important;
-}
-@media (max-width: 768px){
-  .header .header-actions #theme.theme-btn{
-    height:38px!important;
-    min-height:38px!important;
-    padding:4px 7px!important;
-    gap:4px!important;
-    border-radius:13px!important;
-  }
-  .header .header-actions #theme .uii-themebox{
-    width:20px!important;
-    height:20px!important;
-    border-radius:10px!important;
-  }
-  .header .header-actions #theme .uii-themebox .uii-svg,
-  .header .header-actions #theme .uii-themebox .uii-svg>svg{
-    width:15px!important;
-    height:15px!important;
-  }
-  .header .header-actions #theme #theme-label{
-    font-size:10.5px!important;
-  }
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control{
-    height:38px!important;
-    min-height:38px!important;
-    padding:4px 7px!important;
-    gap:4px!important;
-    border-radius:13px!important;
-  }
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::before{
-    font-size:17px!important;
-    flex:0 0 17px!important;
-  }
-  html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
-    font-size:10.5px!important;
-  }
-}
+
+
+
+
+
+
+
+
 
 
 /* ICT 6.8.25 — quieter, balanced luxury header. No change to trading/navigation logic. */
@@ -993,12 +680,7 @@ html[data-ict-page]:not([data-ict-page=home]) .ict68-theme-control::after{
   --ict-head-halo:rgba(214,188,173,.10);
   --ict-nav-glass:linear-gradient(145deg,rgba(123,101,88,.085),rgba(69,53,43,.15));
 }
-:root[data-theme="light"]{
-  --ict-head-glass:linear-gradient(110deg,rgba(249,242,230,.95),rgba(255,251,244,.92));
-  --ict-head-rim:rgba(141,121,97,.20);
-  --ict-head-halo:rgba(144,100,75,.065);
-  --ict-nav-glass:linear-gradient(145deg,rgba(255,255,255,.68),rgba(230,215,189,.31));
-}
+
 html[data-ict-page="home"] .header{
   background:var(--ict-head-glass)!important;
   border-bottom:1px solid var(--ict-head-rim)!important;
@@ -1042,15 +724,9 @@ html[data-ict-page="home"] .header .navigation a.active{
   background:var(--ict-hover)!important;
   color:var(--ict-highlight)!important;
 }
-html[data-ict-page="home"] .header .header-actions #theme.theme-btn{
-  flex:none!important;
-  height:38px!important;min-height:38px!important;
-  padding:4px 7px!important;
-  border-radius:13px!important;
-}
+
 /* Keep the premium glass badges exactly content-width, no unwanted stretching. */
-html[data-ict-page="home"] .header .header-inner > a.brand,
-html[data-ict-page="home"] .header .header-actions #theme{
+html[data-ict-page="home"] .header .header-inner > a.brand{
   flex-grow:0!important;flex-shrink:0!important;width:max-content!important;
 }
 /* Mobile: compact single-row header, no additional forced navigation or body spacing. */
@@ -1060,14 +736,14 @@ html[data-ict-page="home"] .header .header-actions #theme{
   html[data-ict-page="home"] .header .header-inner > a.brand img{width:33px!important;height:33px!important;border-radius:9px!important;min-width:33px!important;}
   html[data-ict-page="home"] .header .navigation{border:0!important;background:transparent!important;box-shadow:none!important;}
   html[data-ict-page="home"] .header .header-actions{margin-inline-start:auto!important;}
-  html[data-ict-page="home"] .header .header-actions #theme.theme-btn{height:36px!important;min-height:36px!important;padding:4px 6px!important;}
+
 }
 @media(max-width:360px){
   html[data-ict-page="home"] .header .header-inner > a.brand{padding:4px 6px!important;gap:5px!important;}
   html[data-ict-page="home"] .header .header-inner > a.brand img{width:30px!important;height:30px!important;min-width:30px!important;}
   html[data-ict-page="home"] .header .header-inner > a.brand .brand-name{font-size:12px!important;}
   html[data-ict-page="home"] .header .header-inner > a.brand .brand-sub{font-size:8px!important;}
-  html[data-ict-page="home"] .header .header-actions #theme #theme-label{font-size:10px!important;}
+
 }
 /* Standalone tools: same soft surface and restrained vertical spacing. */
 html[data-ict-page]:not([data-ict-page="home"]) :is(.ws-header,.topbar){

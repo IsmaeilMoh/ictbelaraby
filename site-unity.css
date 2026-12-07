@@ -1,8 +1,8 @@
 /* ICT بالعربي 6.8.27 — common components and accessible adaptive palette */
 :root[data-theme="dark"]{--unity-bg:#0e171c;--unity-panel:#2c221c;--unity-panel-alt:#20333a;--unity-border:#574840;--unity-text:#f1f8f4;--unity-muted:#cdc6c1;--unity-accent:#e1c7b8;--unity-field:#101f25;--unity-shadow:0 12px 28px rgba(0,0,0,.18)}
-:root[data-theme="light"]{color-scheme:light!important;--unity-bg:#f4eee2;--unity-panel:#fffbf4;--unity-panel-alt:#f5ecdf;--unity-border:#d9cbb8;--unity-text:#41342d;--unity-muted:#71645d;--unity-accent:#945c3c;--unity-field:#fffefa;--unity-shadow:0 12px 28px rgba(75,57,34,.07)}
+
 /* Header: one brand, one link order, same switch and icon set for all public pages. */
-.ict-unity-header{position:relative!important;z-index:100!important;background:var(--unity-panel)!important;border-bottom:1px solid var(--unity-border)!important;color:var(--unity-text)!important;font-family:'Almarai',Tahoma,Arial,sans-serif!important}
+.ict-unity-header{position:relative!important;z-index:100!important;background:var(--unity-panel)!important;border-bottom:1px solid var(--unity-border)!important;color:var(--unity-text)!important;font-family:"Almarai",Tahoma,Arial,sans-serif!important}
 .ict-unity-header-inner{width:min(1180px,calc(100% - 32px));margin:auto;display:flex;align-items:center;gap:16px;min-height:78px}
 .ict-unity-brand{display:flex!important;align-items:center;gap:10px;flex-shrink:0;text-decoration:none!important;color:var(--unity-text)!important}
 .ict-unity-brand img{width:46px;height:46px;object-fit:contain;border-radius:11px}
@@ -12,27 +12,27 @@
 .ict-unity-nav a:hover,.ict-unity-nav a:focus-visible{background:var(--unity-panel-alt)!important}
 .ict-unity-nav .uii-svg{width:16px;height:16px;color:var(--unity-accent)}
 .ict-unity-actions{display:flex;align-items:center;flex-shrink:0}
-.ict-unity-theme{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--unity-border)!important;background:var(--unity-panel-alt)!important;color:var(--unity-accent)!important;border-radius:14px!important;padding:7px 10px!important;min-height:38px!important;font:700 12px 'Almarai',Tahoma,Arial,sans-serif!important;cursor:pointer;box-shadow:var(--unity-shadow)}
-.ict-unity-theme .uii-svg{width:17px;height:17px}
-:root[data-theme="light"] body{background:var(--unity-bg)!important;color:var(--unity-text)!important}
+
+
+
 /* Most standalone pages use variable-based dark palettes; this mirrors the source variables. */
-:root[data-theme="light"]{--bg:var(--unity-bg);--panel:var(--unity-panel);--surface:var(--unity-panel);--surface2:var(--unity-panel-alt);--stroke:var(--unity-border);--border:var(--unity-border);--text:var(--unity-text);--muted:var(--unity-muted);--green:var(--unity-accent);--accent:var(--unity-accent);--warn:#956625}
+
 /* Several legacy modules used hardcoded dark colors; explicitly retheme their surfaces. */
-:root[data-theme="light"] :is(.hero,.panel,.card,.asset-hero,.asset-panel,.asset-tile,.asset-item,.asset-stat>div,.asset-tags a,.fields label,.checks label,.stat-grid>div,.summary,.notice,.note,.consent,.step,.steps span,.ws-panel,.ws-card,.ws-hero,.ws-alert,.ws-tab,.ws-tabs,.int-card,.research-card,.mast,.topbar,.asset-header,.asset-footer,.footer,.ict65-sheet,.ict65-dock,.ict-analytics-consent){background:var(--unity-panel)!important;color:var(--unity-text)!important;border-color:var(--unity-border)!important;box-shadow:var(--unity-shadow)}
-:root[data-theme="light"] :is(.asset-warning,.asset-status span,.asset-filter button,.asset-search,.asset-empty,.asset-crumbs,.asset-table,.asset-grid,.asset-tv,.checks label,.steps span,.track,.check-progress,.stat-grid>div,.ws-secondary,.ws-tab,.secondary,.ghost,.outline,.note,.summary,.notice,.fields input,.fields select,.fields textarea,.ws-panel input,.ws-panel select,.ws-panel textarea,.asset-panel input,.asset-panel select,.asset-panel textarea){background-color:var(--unity-panel-alt)!important;color:var(--unity-text)!important;border-color:var(--unity-border)!important}
-:root[data-theme="light"] :is(input:not([type=checkbox]),select,textarea){background:var(--unity-field)!important;color:var(--unity-text)!important;border-color:var(--unity-border)!important}
-:root[data-theme="light"] :is(.hint,.muted,.micro,.micro-note,.asset-fine,.asset-note,.asset-panel p,.asset-item p,.asset-item .meta,.asset-stat small,.ws-panel p,.hero p,.card p,.footer,.asset-footer,.panel small,.summary small,.stat-grid small,.asset-kicker){color:var(--unity-muted)!important}
-:root[data-theme="light"] :is(.brand small,.asset-brand small,.link,.asset-link,.asset-tags a,.asset-crumbs a,.kicker,.asset-kicker){color:var(--unity-accent)!important}
-:root[data-theme="light"] :is(.asset-item h3,.asset-item .meta b,.asset-stat strong,.asset-price,.asset-tile strong,.asset-hero h1,.panel h2,.hero h1,.ws-hero h1){color:var(--unity-text)!important}
-:root[data-theme="light"] :is(.asset-filter button.active,.primary,.asset-btn:not(.ghost),button[type=submit]:not(.secondary)){background:var(--unity-accent)!important;color:#fff!important;border-color:var(--unity-accent)!important}
-:root[data-theme="light"] :is(.ict-analytics-consent p,.ict-analytics-consent button.outline){color:var(--unity-text)!important}
+
+
+
+
+
+
+
+
 /* Legacy pages: modern icon boxes from the same ui-icons.js SVG definitions. */
 .ict-unity-dock,.ict-unity-sheet,.ict-unity-dim{display:none}
-@media(max-width:900px){.ict-unity-header-inner{flex-wrap:wrap;padding:10px 0;gap:7px 12px}.ict-unity-brand img{width:39px;height:39px}.ict-unity-brand small{font-size:10px}.ict-unity-nav{order:3;flex:0 0 100%;overflow-x:auto;padding-bottom:2px}.ict-unity-nav a{font-size:12px;padding:6px 9px}.ict-unity-theme{padding:6px 9px!important}.ict-unity-actions{margin-inline-start:auto}}
+@media(max-width:900px){.ict-unity-header-inner{flex-wrap:wrap;padding:10px 0;gap:7px 12px}.ict-unity-brand img{width:39px;height:39px}.ict-unity-brand small{font-size:10px}.ict-unity-nav{order:3;flex:0 0 100%;overflow-x:auto;padding-bottom:2px}.ict-unity-nav a{font-size:12px;padding:6px 9px}.ict-unity-actions{margin-inline-start:auto}}
 @media(max-width:760px){
  body[data-ict-nav-owner="unity"]{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
- .ict-unity-dock{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;z-index:9900;padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px));background:var(--unity-panel);border-top:1px solid var(--unity-border);box-shadow:var(--unity-shadow);direction:rtl;font:12px 'Almarai',Tahoma,Arial,sans-serif}
- .ict-unity-dock a,.ict-unity-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:3px 0;border:0;background:transparent!important;color:var(--unity-text)!important;text-decoration:none;font:700 11px 'Almarai',Tahoma,Arial,sans-serif;cursor:pointer}
+ .ict-unity-dock{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;z-index:9900;padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px));background:var(--unity-panel);border-top:1px solid var(--unity-border);box-shadow:var(--unity-shadow);direction:rtl;font:12px "Almarai",Tahoma,Arial,sans-serif}
+ .ict-unity-dock a,.ict-unity-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:3px 0;border:0;background:transparent!important;color:var(--unity-text)!important;text-decoration:none;font:700 11px "Almarai",Tahoma,Arial,sans-serif;cursor:pointer}
  .ict-unity-dock .uii-iconbox{display:flex;width:32px;height:32px;border-radius:14px;background:var(--uii-bg);border:1px solid var(--unity-border);color:var(--unity-accent);align-items:center;justify-content:center}
  .ict-unity-dock .uii-svg{width:18px;height:18px;display:block}
  .ict-unity-dim:not([hidden]){display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9901}
@@ -49,12 +49,12 @@ body[data-ict-nav-owner="unity"] :is(.ict65-dock,.ict65-sheet,.ict65-dim){displa
 
 /* ICT بالعربي 6.8.34 | Keep overscroll and spaces between cards on the same palette.
    Standalone pages (including asset pages) load this sheet without unified-theme.css. */
-html[data-theme="light"],html[data-theme="dark"]{
+html[data-theme="dark"]{
   background-color:var(--unity-bg)!important;
   background-image:none!important;
   min-height:100%;
 }
-html[data-theme="light"] body,html[data-theme="dark"] body{
+html[data-theme="dark"] body{
   background:var(--unity-bg)!important;
   min-height:100vh;
 }

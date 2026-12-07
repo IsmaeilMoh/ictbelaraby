@@ -95,40 +95,6 @@
     prependOnce(a,'uii-mobilemark',boxed(key,'uii-iconbox'));
   });
 
-  const themeBtn=document.getElementById('theme');
-  if(themeBtn){
-    const txt=themeBtn.firstChild; // remove stray text icon if any
-    [...themeBtn.childNodes].forEach(n=>{ if(n.nodeType===3) n.nodeValue=''; });
-    prependOnce(themeBtn,'uii-themebox',boxed('theme','uii-inlinebox'));
-  }
-
-  // Keep main header switch synchronized with the effective theme, not the
-  // stored auto setting. This decorates the existing button; it does not
-  // replace its original click listener or change localStorage.
-  function syncThemeVisual(){
-    if(!themeBtn)return;
-    const mode=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
-    const label=themeBtn.querySelector('#theme-label');
-    const box=themeBtn.querySelector('.uii-themebox .uii-svg');
-    const display=mode==='dark'?'داكن':'فاتح';
-    if(label && label.textContent!==display)label.textContent=display;
-    if(box && box.dataset.iconMode!==mode){
-      box.dataset.iconMode=mode;
-      const svg=box.querySelector('svg');
-      if(svg)svg.innerHTML=mode==='light'?ICONS.sun:ICONS.theme;
-    }
-    themeBtn.setAttribute('title','المظهر الحالي: '+display+' — اضغط للتغيير');
-    themeBtn.setAttribute('aria-label','المظهر الحالي: '+display+'، اضغط للتغيير');
-  }
-  if(themeBtn){
-    const mo=new MutationObserver(syncThemeVisual);
-    mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-    // Native app code can update the label after the theme switch; maintain
-    // the actual light/dark label without retriggering if no change is needed.
-    const stateLabel=themeBtn.querySelector('#theme-label');
-    if(stateLabel)mo.observe(stateLabel,{childList:true,characterData:true,subtree:true});
-    syncThemeVisual();
-  }
   const installBtn=document.getElementById('install');
   if(installBtn) prependOnce(installBtn,'uii-installbox',boxed('install','uii-inlinebox'));
 
@@ -240,26 +206,11 @@
       if(name)prependOnce(h,'uii-headingmark',boxed(name,'uii-headingmark'));
     });
   }
-  // The shared 6.8.3 theme script injects a bottom button on standalone pages;
-  // relocate the *same button* into the header, preserving its click handler/storage.
-  function relocateTheme(){
-    const c=document.getElementById('ict68-theme-control');
-    if(!c)return;
-    const header=document.querySelector('.ws-header-content')||
-      document.querySelector('.topbar .header-inner')||
-      document.querySelector('.topbar');
-    if(header&&!header.contains(c)){
-      header.append(c);
-      c.classList.add('uii-header-theme');
-      c.setAttribute('title','تغيير المظهر');
-    }
-  }
   let queued=false;
-  function schedule(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;hydrateApp();relocateTheme();});}
+  function schedule(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;hydrateApp();});}
   // app.js generates pages asynchronously; run again for newly inserted cards.
   const obs=new MutationObserver(schedule);
   if(app)obs.observe(app,{childList:true,subtree:true});
-  // Standalone button is appended to body at DOMContentLoaded.
   obs.observe(document.body,{childList:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
   schedule();

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
 /* ICT بالعربي 6.8.6 | design-consistency.css
   Additive design layer ONLY. Inherits approved 6.8.3 palette without reordering page content.
   Last stylesheet: fixes legacy hardcoded cards, typographic inconsistencies, compact tool center.
@@ -7,10 +7,10 @@
 html[data-ict-page] body,
 html[data-ict-page] :is(button,input,select,textarea,label,p,h1,h2,h3,h4,h5,h6,a,small,summary,th,td),
 html[data-ict-page] :is(.navigation a,.ict54-hub,.ict54-hub-title,.ict68-theme-control,.tool-card,.market-ticker-label){
- font-family:'Almarai',Tahoma,Arial,sans-serif!important;
+ font-family:"Almarai",Tahoma,Arial,sans-serif!important;
 }
 html[data-ict-page] :is(.en,.numeric,time,.ticker-last,.market-ticker-symbol,.ticker-change,.pair,.zone-side strong,.snapshot-val b,[dir=ltr]){
- font-family:'Inter',Arial,sans-serif!important;font-variant-numeric:tabular-nums;
+ font-family:"Inter",Arial,sans-serif!important;font-variant-numeric:tabular-nums;
 }
 html[data-ict-page] :is(h1,h2,h3,h4,.tool-card strong){font-weight:800;letter-spacing:0}
 html[data-ict-page] :is(.eyebrow,.ops-tag,.edition){letter-spacing:.02em}
@@ -78,7 +78,7 @@ html[data-ict-page=home] :is(.page-title,.section-title h2,.section-heading h2,.
 html[data-ict-page=home] :is(.subtle,.lead,.card p,.tool-card>span:not(.tool-glyph),
  .news-line p,.card-meta,.small-meta,.event-name small,.notice,.zone-row p){color:var(--ict-muted)}
 html[data-ict-page=home] :is(.pulse-countdown,.clock-banner strong,.event-name,.zone-row strong){color:var(--ict-text)}
-html[data-theme=light][data-ict-page=home] .welcome h1 em{color:var(--ict-highlight)}
+
 html[data-theme=dark][data-ict-page=home] .welcome h1 em{color:var(--ict-accent)}
 
 /* Compact trading center; preserve every shortcut and natural order. */
