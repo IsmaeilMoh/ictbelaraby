@@ -1,0 +1,37 @@
+body > header .ict-language-switch {
+  grid-column: -2 / -1;
+  grid-row: 1;
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 0 11px;
+  border-radius: 12px;
+  border: 1px solid var(--preview-line, #55565c);
+  background: var(--preview-tint, #2d2e32);
+  color: var(--preview-ink, #f1f1e9);
+  text-decoration: none;
+  font: 700 13px system-ui, sans-serif;
+}
+body > header .ict-language-switch:hover {
+  color: var(--preview-accent-ink, #dfdf54);
+}
+body > header .ict-language-switch:focus-visible {
+  outline: 2px solid #dfdf54;
+  outline-offset: 3px;
+}
+html[lang="en"] body, html[lang="en"] :is(input,select,textarea,button) {
+  font-family: Inter, system-ui, sans-serif;
+}
+html[lang="en"] :is(main,#app,.header-inner,.ict-unity-header-inner,.mobile-bottom,.ict-unity-dock) {
+  direction: ltr;
+}
+html[lang="en"] .preview-language-note {
+  margin: 12px auto;
+  width: min(100% - 32px, 1200px);
+  color: var(--preview-muted, #bfc1b6);
+  font-size: .825rem;
+}
