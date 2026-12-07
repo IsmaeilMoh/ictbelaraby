@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T04:37:45.926182Z",
+  "updatedAt": "2026-12-07T07:58:36.671101Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -46,9 +46,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-07T07:00:00+00:00-GBP-Lloyds HPI m/m",
+      "id": "2026-12-07T07:04:00+00:00-GBP-Lloyds HPI m/m",
       "title": "Lloyds HPI m/m",
-      "date": "2026-12-07T07:00:00Z",
+      "date": "2026-12-07T07:04:00Z",
       "country": "GBP",
       "impact": "Low",
       "forecast": "0.2%",
