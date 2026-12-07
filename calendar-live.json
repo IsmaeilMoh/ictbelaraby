@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-06T22:05:50.236504Z",
+  "updatedAt": "2026-12-07T01:41:57.664026Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
   "coverage": "full",
   "events": [
     {
-      "id": "2026-12-07T00:35:00+00:00-AUD-ANZ Job Advertisements m/m",
+      "id": "2026-12-07T00:29:00+00:00-AUD-ANZ Job Advertisements m/m",
       "title": "ANZ Job Advertisements m/m",
-      "date": "2026-12-07T00:35:00Z",
-      "country": "AUD",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "—",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-07T00:40:00+00:00-AUD-ANZ Job Advertisements m/m",
-      "title": "ANZ Job Advertisements m/m",
-      "date": "2026-12-07T00:40:00Z",
+      "date": "2026-12-07T00:29:00Z",
       "country": "AUD",
       "impact": "Low",
       "forecast": "—",
       "previous": "2.2%",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-07T00:30:00+00:00-AUD-ANZ Job Advertisements m/m",
+      "title": "ANZ Job Advertisements m/m",
+      "date": "2026-12-07T00:30:00Z",
+      "country": "AUD",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "4.1%",
       "actual": "—"
     },
     {
