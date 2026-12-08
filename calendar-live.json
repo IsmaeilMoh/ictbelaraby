@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:26:25.593836Z",
+  "updatedAt": "2026-12-08T13:40:09.737655Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -346,9 +346,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-08T10:33:00+00:00-GBP-10-y Bond Auction",
+      "id": "2026-12-08T10:02:00+00:00-GBP-10-y Bond Auction",
       "title": "10-y Bond Auction",
-      "date": "2026-12-08T10:33:00Z",
+      "date": "2026-12-08T10:02:00Z",
       "country": "GBP",
       "impact": "Low",
       "forecast": "—",
