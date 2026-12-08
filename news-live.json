@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-08T17:33:50Z",
+  "updated_at": "2026-12-08T18:28:58Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "eb027f35ab5d9a7f1cc7",
+      "title": "بيسنت: الاقتصاد الإيراني يمر بحالة كساد مع تصاعد الضغوط الأميركية",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-08T18:18:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154131/%D8%A8%D9%8A%D8%B3%D9%86%D8%AA-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A-%D9%8A%D9%85%D8%B1-%D8%A8%D8%AD%D8%A7%D9%84%D8%A9-%D9%83%D8%B3%D8%A7%D8%AF-%D9%85%D8%B9-%D8%AA%D8%B5%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/08/1713891.webp"
+    },
     {
       "id": "39fef0a9a9168d8baf00",
       "title": "واردات أميركا تسجل مستوى قياسياً والعجز التجاري يتجاوز 120 مليار دولار",
@@ -342,17 +353,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/03/1713554.webp"
-    },
-    {
-      "id": "4b38400d9de367abb99b",
-      "title": "أين يدخر السكان أكبر نسبة من دخولهم حول العالم؟",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-03T17:36:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1153887/%D8%A3%D9%8A%D9%86-%D9%8A%D8%AF%D8%AE%D8%B1-%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86-%D8%A3%D9%83%D8%A8%D8%B1-%D9%86%D8%B3%D8%A8%D8%A9-%D9%85%D9%86-%D8%AF%D8%AE%D9%88%D9%84%D9%87%D9%85-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/03/1713548.webp"
     }
   ],
   "source_count": 2,
