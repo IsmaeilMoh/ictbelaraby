@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T01:41:23.521150Z",
+  "updatedAt": "2026-12-08T04:27:53.962538Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -246,9 +246,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-08T03:03:00+00:00-CNY-Trade Balance",
+      "id": "2026-12-08T02:30:00+00:00-CNY-Trade Balance",
       "title": "Trade Balance",
-      "date": "2026-12-08T03:03:00Z",
+      "date": "2026-12-08T02:30:00Z",
       "country": "CNY",
       "impact": "Low",
       "forecast": "810B",
@@ -256,9 +256,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-08T03:04:00+00:00-CNY-USD-Denominated Trade Balance",
+      "id": "2026-12-08T02:30:00+00:00-CNY-USD-Denominated Trade Balance",
       "title": "USD-Denominated Trade Balance",
-      "date": "2026-12-08T03:04:00Z",
+      "date": "2026-12-08T02:30:00Z",
       "country": "CNY",
       "impact": "Low",
       "forecast": "120.4B",
