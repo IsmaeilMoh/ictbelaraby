@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:40:09.737655Z",
+  "updatedAt": "2026-12-08T16:28:01.388673Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -366,23 +366,23 @@
       "actual": "—"
     },
     {
+      "id": "2026-12-08T13:14:00+00:00-USD-ADP Weekly Employment Change",
+      "title": "ADP Weekly Employment Change",
+      "date": "2026-12-08T13:14:00Z",
+      "country": "USD",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "21.0K",
+      "actual": "—"
+    },
+    {
       "id": "2026-12-08T13:15:00+00:00-USD-ADP Weekly Employment Change",
       "title": "ADP Weekly Employment Change",
       "date": "2026-12-08T13:15:00Z",
       "country": "USD",
       "impact": "Low",
       "forecast": "—",
-      "previous": "—",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-08T13:16:00+00:00-USD-ADP Weekly Employment Change",
-      "title": "ADP Weekly Employment Change",
-      "date": "2026-12-08T13:16:00Z",
-      "country": "USD",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "21.0K",
+      "previous": "16.5K",
       "actual": "—"
     },
     {
@@ -423,6 +423,16 @@
       "impact": "Low",
       "forecast": "-119.3B",
       "previous": "-105.0B",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-08T14:30:00+00:00-USD-Treasury Sec Bessent Speaks",
+      "title": "Treasury Sec Bessent Speaks",
+      "date": "2026-12-08T14:30:00Z",
+      "country": "USD",
+      "impact": "Medium",
+      "forecast": "—",
+      "previous": "—",
       "actual": "—"
     },
     {
