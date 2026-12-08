@@ -1,8 +1,174 @@
 {
-  "updatedAt": "2026-12-08T17:58:29.632954Z",
+  "updatedAt": "2026-12-08T19:05:20.801202Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
-  "items": []
+  "items": [
+    {
+      "symbol": "EURUSD",
+      "label": "يورو / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:11Z",
+      "price": 1.08672035,
+      "5": 0.01087,
+      "15": 0.0,
+      "60": -0.01086
+    },
+    {
+      "symbol": "GBPUSD",
+      "label": "جنيه / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:11Z",
+      "price": 1.30133772,
+      "5": 0.0065,
+      "15": 0.0052,
+      "60": 0.04814
+    },
+    {
+      "symbol": "USDJPY",
+      "label": "دولار / ين",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:19Z",
+      "price": 160.76699829,
+      "5": 0.00062,
+      "15": 0.01057,
+      "60": 0.0087
+    },
+    {
+      "symbol": "USDCHF",
+      "label": "دولار / فرنك",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:17Z",
+      "price": 0.85557002,
+      "5": -0.00116,
+      "15": -0.00116,
+      "60": -0.0187
+    },
+    {
+      "symbol": "USDCAD",
+      "label": "دولار / كندي",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:18Z",
+      "price": 1.42480004,
+      "5": 0.02106,
+      "15": -0.00561,
+      "60": -0.01193
+    },
+    {
+      "symbol": "AUDUSD",
+      "label": "أسترالي / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:04:11Z",
+      "price": 0.65798134,
+      "5": 0.01316,
+      "15": -0.01315,
+      "60": 0.05922
+    },
+    {
+      "symbol": "NZDUSD",
+      "label": "نيوزيلندي / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:04:11Z",
+      "price": 0.54112554,
+      "5": 0.0,
+      "15": -0.01083,
+      "60": 0.02706
+    },
+    {
+      "symbol": "XAUUSD",
+      "label": "الذهب — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-08T18:55:08Z",
+      "price": 3794.80004883,
+      "5": 0.01582,
+      "15": 0.05801,
+      "60": 0.04746
+    },
+    {
+      "symbol": "XAGUSD",
+      "label": "الفضة — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-08T18:54:29Z",
+      "price": 45.33000183,
+      "5": 0.0,
+      "15": 0.13254,
+      "60": 0.27652
+    },
+    {
+      "symbol": "NAS100",
+      "label": "NASDAQ 100",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:16Z",
+      "price": 26658.3046875,
+      "5": -0.01406,
+      "15": 0.01911,
+      "60": 0.01408
+    },
+    {
+      "symbol": "SP500",
+      "label": "S&P 500",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:19Z",
+      "price": 7251.72021484,
+      "5": -0.01158,
+      "15": 0.05201,
+      "60": 0.09027
+    },
+    {
+      "symbol": "DJ30",
+      "label": "Dow Jones",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:18Z",
+      "price": 50629.76953125,
+      "5": -0.00528,
+      "15": 0.07921,
+      "60": 0.14609
+    },
+    {
+      "symbol": "WTI",
+      "label": "خام WTI — عقد آجل",
+      "category": "energy",
+      "proxy": true,
+      "quotedAt": "2026-12-08T18:55:19Z",
+      "price": 81.87000275,
+      "5": 0.02444,
+      "15": -0.10981,
+      "60": -0.12199
+    },
+    {
+      "symbol": "BTCUSD",
+      "label": "Bitcoin",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:18Z",
+      "price": 47590.359375,
+      "5": -0.04938,
+      "15": -0.03739,
+      "60": 0.05276
+    },
+    {
+      "symbol": "ETHUSD",
+      "label": "Ethereum",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-08T19:05:17Z",
+      "price": 1440.73999023,
+      "5": -0.01111,
+      "15": 0.13413,
+      "60": -0.04649
+    }
+  ]
 }
