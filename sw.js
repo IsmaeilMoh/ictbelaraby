@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-09-shared-bilingual-names';
+const CACHE='ict-shell-2026-12-09-brief-direct-links';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=shared-bilingual-names",
+ "./app.js?v=brief-direct-links",
  "./asset-choice-6918.css?v=dark-only",
  "./asset-choice-6918.js?v=12-hour",
  "./asset-config.js?v=7.0.79-journey",
