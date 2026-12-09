@@ -168,7 +168,7 @@ function sessionTimeline(){
   return {name,start,end,desc,begin:activeWindow?.begin||upcoming?.begin,finish:activeWindow?.finish||upcoming?.finish,active:Boolean(activeWindow)};
  });
  const filtered=items.filter(z=>sessionCategory==='all'||(sessionCategory==='sb'?z.name.includes('Silver Bullet'):sessionCategory==='kz'?z.name.includes('Kill Zone'):!z.name.includes('Silver Bullet')&&!z.name.includes('Kill Zone')));
- return `<section class="ict-session-pro"><div class="session-pro-head"><div><span class="eyebrow">SMART SESSIONS</span><h2>خريطة جلسات ICT التفاعلية</h2></div><div class="session-live-clock"><span>نيويورك</span><strong class="en" dir="ltr">${nyClock()}</strong></div></div><div class="session-tabs" role="group" aria-label="تصفية جلسات ICT">${[['all','الكل'],['kz','Kill Zones'],['sb','Silver Bullet'],['other','جلسات أخرى']].map(([key,label])=>`<button type="button" data-session-filter="${key}" class="chip ${sessionCategory===key?'active':''}" aria-pressed="${sessionCategory===key}">${label}</button>`).join('')}</div><div class="session-pro-grid">${filtered.map(z=>`<article class="session-pro-item ${z.active?'is-live':''}"><div class="session-pro-title"><b>${bilingualName(z.name,sessionArabicNames.get(z.name))}</b><span class="session-pro-state">${z.active?'نشطة':'خارج النافذة'}</span></div><div class="session-pro-ny en" dir="ltr">${sessionTimeLabel(z.start)} – ${sessionTimeLabel(z.end)} NY</div><div class="session-pro-time">${z.active?'بدأت':'تبدأ'} بتوقيتك: <strong class="en" dir="ltr">${escapeHTML(showDate(z.begin))}</strong></div><div class="session-pro-countdown">${z.active?'تنتهي بعد':'تبدأ بعد'} ${pulseClock((z.active?z.finish:z.begin).getTime(),'session-pro-clock')}</div><p>${escapeHTML(z.desc)}</p></article>`).join('')}</div><p class="session-pro-caution">الأوقات حسب نيويورك وتراعي تغيّر التوقيت الموسمي. المواعيد تعليمية، وقد تختلف تعريفاتها بين مدارس ICT.</p></section>`;
+ return `<section class="ict-session-pro"><div class="session-pro-head"><div><span class="eyebrow">SMART SESSIONS</span><h2>خريطة جلسات ICT التفاعلية</h2></div><div class="session-live-clock"><span>نيويورك</span><strong class="en" dir="ltr">${nyClock()}</strong></div></div><div class="session-tabs" role="group" aria-label="تصفية جلسات ICT">${[['all','الكل'],['kz','Kill Zones'],['sb','Silver Bullet'],['other','جلسات أخرى']].map(([key,label])=>`<button type="button" data-session-filter="${key}" class="chip ${sessionCategory===key?'active':''}" aria-pressed="${sessionCategory===key}">${label}</button>`).join('')}</div><div class="session-pro-grid">${filtered.map(z=>`<article class="session-pro-item ${z.active?'is-live':''}"><div class="session-pro-title"><b dir="ltr">${escapeHTML(z.name)}</b><span class="session-pro-state">${z.active?'نشطة':'خارج النافذة'}</span></div><div class="session-pro-ny en" dir="ltr">${sessionTimeLabel(z.start)} – ${sessionTimeLabel(z.end)} NY</div><div class="session-pro-time">${z.active?'بدأت':'تبدأ'} بتوقيتك: <strong class="en" dir="ltr">${escapeHTML(showDate(z.begin))}</strong></div><div class="session-pro-countdown">${z.active?'تنتهي بعد':'تبدأ بعد'} ${pulseClock((z.active?z.finish:z.begin).getTime(),'session-pro-clock')}</div><p>${escapeHTML(z.desc)}</p></article>`).join('')}</div><p class="session-pro-caution">الأوقات حسب نيويورك وتراعي تغيّر التوقيت الموسمي. المواعيد تعليمية، وقد تختلف تعريفاتها بين مدارس ICT.</p></section>`;
 }
 let sessionCategory='all';
 
@@ -367,13 +367,13 @@ function mountTvTicker(root,symbols,theme,transparent=true){
    isTransparent:transparent,displayMode:'adaptive',colorTheme:theme,locale:'en'});
  root.appendChild(script);
 }
-const sessionArabicNames=new Map([
+const briefSessionNames=new Map([
  ['Asian Session','الجلسة الآسيوية'],['London Kill Zone','نافذة لندن'],
  ['New York Kill Zone','نافذة نيويورك'],['London Close','إغلاق لندن'],
  ['London Silver Bullet','سيلفر بوليت لندن'],['New York AM Silver Bullet','سيلفر بوليت نيويورك صباحًا'],
  ['New York PM Silver Bullet','سيلفر بوليت نيويورك مساءً']
 ]);
-const economicArabicNames=new Map([
+const briefEconomicNames=new Map([
  ['cash rate','سعر الفائدة'],['official cash rate','سعر الفائدة الرسمي'],
  ['overnight rate','فائدة ليلة واحدة'],['snb policy rate','سعر الفائدة السويسري'],
  ['federal funds rate','سعر الفائدة الفيدرالي'],['main refinancing rate','سعر إعادة التمويل'],
@@ -399,49 +399,42 @@ const economicArabicNames=new Map([
  ['rbnz rate statement','بيان الفائدة النيوزيلندي'],['rbnz monetary policy statement','بيان السياسة النقدية النيوزيلندي'],
  ['snb monetary policy assessment','تقييم السياسة النقدية السويسري']
 ]);
-const economicCentralBanks=new Map([
+const briefCentralBanks=new Map([
  ['fomc','الفيدرالي'],['ecb','المركزي الأوروبي'],['boc','المركزي الكندي'],
  ['rba','المركزي الأسترالي'],['rbnz','المركزي النيوزيلندي'],
  ['snb','المركزي السويسري'],['boj','المركزي الياباني'],['boe','بنك إنجلترا']
 ]);
-function economicArabicName(title){
+function briefEconomicName(title){
  const name=title.trim().toLowerCase().replace(/\s+/g,' ');
  const frequency=name.match(/ ([myq])\/\1$/);
  const base=frequency?name.slice(0,-4):name;
- const known=economicArabicNames.get(base);
+ const known=briefEconomicNames.get(base);
  if(known)return known+(frequency?({m:' شهريًا',y:' سنويًا',q:' ربع سنويًا'})[frequency[1]]:'');
  const conference=name.match(/^(\w+) press conference$/);
- if(conference&&economicCentralBanks.has(conference[1]))return 'مؤتمر '+economicCentralBanks.get(conference[1]);
+ if(conference&&briefCentralBanks.has(conference[1]))return 'مؤتمر '+briefCentralBanks.get(conference[1]);
  if(name.startsWith('ecb president-designate hernandez de cos speaks'))return 'خطاب هيرنانديز دي كوس، الرئيس المعيّن للمركزي الأوروبي';
  return '';
 }
-function bilingualName(original,arabic){
- if(!arabic||arabic===original)return `<bdi>${escapeHTML(original)}</bdi>`;
- return `<bdi lang="ar" dir="rtl">${escapeHTML(arabic)}</bdi><span aria-hidden="true"> · </span><bdi lang="en" dir="ltr">${escapeHTML(original)}</bdi>`;
-}
 function homeBriefName(original,arabic){
  if(!arabic||arabic===original)return escapeHTML(original);
- return `<span class="home-brief-name-size" aria-hidden="true"><bdi>${escapeHTML(original)}</bdi></span><span class="home-brief-name-pair" title="${escapeHTML(arabic)} · ${escapeHTML(original)}">${bilingualName(original,arabic)}</span>`;
+ const english=escapeHTML(original), translated=escapeHTML(arabic);
+ return `<span class="home-brief-name-size" aria-hidden="true"><bdi>${english}</bdi></span><span class="home-brief-name-pair" title="${translated} · ${english}"><bdi lang="ar" dir="rtl">${translated}</bdi><span aria-hidden="true">·</span><bdi lang="en" dir="ltr">${english}</bdi></span>`;
 }
 function homeBrief(){
  const next=upcomingHighImpact(),zone=currentIctWindow();
  const stale=calendarView('current').status==='stale'||calendarView('next').status==='stale';
  const moment=zone.active?zone.endDate:zone.next?.startDate;
  const sessionName=(zone.active?zone.title:zone.next?.name)||zone.title;
- const eventArabic=next?economicArabicName(next.title):'';
- const sessionArabic=sessionArabicNames.get(sessionName);
- const eventTitle=next?homeBriefName(next.title,eventArabic):upcomingCalendarAvailable()?'لا يوجد خبر مرتفع التأثير قريبًا':'موعد الخبر غير متاح';
+ const eventTitle=next?homeBriefName(next.title,briefEconomicName(next.title)):upcomingCalendarAvailable()?'لا يوجد خبر مرتفع التأثير قريبًا':'موعد الخبر غير متاح';
  const eventTime=next
   ?`<span>${escapeHTML(showDate(next.dt,'date'))} · ${escapeHTML(showDate(next.dt))}</span>`
   :'<span>راجع حالة البيانات في الأجندة</span>';
  const eventDetails=next?`<details class="home-brief-details">
   <summary>التوقعات</summary>
-  <p class="home-brief-full-name">${bilingualName(next.title,eventArabic)}</p>
   <p>التوقيت: ${escapeHTML(zoneLabel())}<br>السابق <bdi>${escapeHTML(next.previous)}</bdi> · المتوقع <bdi>${escapeHTML(next.forecast)}</bdi></p>
  </details>`:'';
  const sessionDetails=moment?`<details class="home-brief-details">
   <summary>توقيت نيويورك</summary>
-  <p class="home-brief-full-name">${bilingualName(sessionName,sessionArabic)}</p>
   <p><bdi>${zone.active?escapeHTML(sessionTimeLabel(zone.start))+' – '+escapeHTML(sessionTimeLabel(zone.end)):escapeHTML(sessionTimeLabel(zone.next.start))}</bdi>${zone.active&&zone.others?' · نوافذ متزامنة '+zone.others:''}</p>
  </details>`:'';
  return `<section class="home-brief-card home-brief-event">
@@ -452,7 +445,7 @@ function homeBrief(){
  </section>
  <section class="home-brief-card home-brief-session">
   <header><h2>نافذة ICT</h2>${moment?`<span class="home-brief-tag">${zone.active?'نشطة الآن':'قادمة'}</span>`:''}</header>
-  <p class="home-brief-title">${homeBriefName(sessionName,sessionArabic)}</p>
+  <p class="home-brief-title">${homeBriefName(sessionName,briefSessionNames.get(sessionName))}</p>
   <div class="home-brief-meta">${moment?`<span>${zone.active?'تنتهي':'تبدأ'} ${escapeHTML(showDate(moment,'date'))} · ${escapeHTML(showDate(moment))}</span>${pulseClock(moment.getTime(),'pulse-zone-clock')}`:'<span>موعد الجلسة غير متاح</span>'}</div>
   <div class="home-brief-actions"><a data-ict-icon="clock" href="#ict">الجلسات</a>${sessionDetails}</div>
  </section>`;
@@ -610,12 +603,12 @@ function agendaReleaseDetails(event,reading,peers){
  <p>القياس يقارن الإغلاق بإغلاق الدقيقة السابقة للموعد المدرج. الحركة قد تتأثر بأخبار أخرى.</p>`:'<p>يتاح قياس الحركة بعد موعد الخبر.</p>'}
  </details>`;
 }
-function calendar(){const view=calendarView(),events=view.events,available=view.status==='fresh'||view.status==='stale';const filtered=events.filter(e=>(state.country==='ALL'||e.currency===({US:'USD',GB:'GBP',CA:'CAD',AU:'AUD',NZ:'NZD',EU:'EUR',JP:'JPY',CH:'CHF'}[state.country]||state.country))&&(state.impact==='all'||e.impact===+state.impact)&&(!state.search||(`${e.title} ${economicArabicName(e.title)} ${e.currency}`).toLowerCase().includes(state.search.toLowerCase()))&&(state.day==='all'||eventDayKey(e.dt)===state.day));const groups=Object.groupBy?Object.groupBy(filtered,e=>eventDayKey(e.dt)):filtered.reduce((r,e)=>((r[eventDayKey(e.dt)]??=[]).push(e),r),{});const countHigh=events.filter(e=>e.impact===3).length;const next=events.find(e=>e.dt>new Date()&&e.impact===3);const status=view.status==='fresh'?'محدثة':view.status==='stale'?'قديمة — يُرجى التحقق':'غير متاحة';const days=[...new Set(events.map(e=>eventDayKey(e.dt)))];const readings=new Map(events.map(e=>[e.id,window.ICTCalendarConsensus?.resultFor({...e,date:e.dt.toISOString()},officialEconomicFeed?.events||[])]));
+function calendar(){const view=calendarView(),events=view.events,available=view.status==='fresh'||view.status==='stale';const filtered=events.filter(e=>(state.country==='ALL'||e.currency===({US:'USD',GB:'GBP',CA:'CAD',AU:'AUD',NZ:'NZD',EU:'EUR',JP:'JPY',CH:'CHF'}[state.country]||state.country))&&(state.impact==='all'||e.impact===+state.impact)&&(!state.search||(e.title+' '+e.currency).toLowerCase().includes(state.search.toLowerCase()))&&(state.day==='all'||eventDayKey(e.dt)===state.day));const groups=Object.groupBy?Object.groupBy(filtered,e=>eventDayKey(e.dt)):filtered.reduce((r,e)=>((r[eventDayKey(e.dt)]??=[]).push(e),r),{});const countHigh=events.filter(e=>e.impact===3).length;const next=events.find(e=>e.dt>new Date()&&e.impact===3);const status=view.status==='fresh'?'محدثة':view.status==='stale'?'قديمة — يُرجى التحقق':'غير متاحة';const days=[...new Set(events.map(e=>eventDayKey(e.dt)))];const readings=new Map(events.map(e=>[e.id,window.ICTCalendarConsensus?.resultFor({...e,date:e.dt.toISOString()},officialEconomicFeed?.events||[])]));
 const peers=[...readings.values()].filter(Boolean);
 const currencies=[...new Set(events.map(e=>e.currency).filter(code=>/^[A-Z]{3}$/.test(code)))].sort();
 const numericEvents=peers.filter(row=>row.stage!=='upcoming'&&['high','medium'].includes(row.impact)&&!/speaks|speech|hearings|tentative|holiday/i.test(row.eventTitle));
 const covered=numericEvents.filter(row=>row.stage==='released').length;
-const rows=Object.entries(groups).sort(([a],[b])=>a.localeCompare(b)).map(([day,es])=>`<section class="calendar-day"><h2>${escapeHTML(showDate(es[0].dt,'date'))} <span class="micro en">${day}</span></h2><div class="event-table" tabindex="0" role="region" aria-label="قراءات أحداث ${escapeHTML(day)}"><div class="event-table-grid"><div class="event-head"><span>الوقت</span><span>العملة</span><span>الحدث الاقتصادي</span><span>التأثير</span><span>السابق</span><span>المتوقع</span><span>الفعلي</span></div>${es.map(e=>`<div class="event-row"><time dir="ltr">${showDate(e.dt)}</time><b class="en">${escapeHTML(e.currency)}</b><div class="event-name">${bilingualName(e.title,economicArabicName(e.title))}<small>${escapeHTML(showDate(e.dt,'date'))}</small>${relatedAssetLinks(assetsForCurrency(e.currency),'أصول مرتبطة بالعملة',true)}</div><div><span class="impact ${impactClass[e.impact]||''}">${impactLabel[e.impact]||'غير محدد'}</span></div><span class="numeric" dir="ltr">${escapeHTML(readings.get(e.id)?.previous??e.previous)}</span><span class="numeric" dir="ltr">${escapeHTML(readings.get(e.id)?.forecast??e.forecast)}</span><div class="numeric"><bdi dir="ltr">${escapeHTML(readings.get(e.id)?.actual??'—')}</bdi></div></div>${agendaReleaseDetails(e,readings.get(e.id),peers)}`).join('')}</div></div></section>`).join('');
+const rows=Object.entries(groups).sort(([a],[b])=>a.localeCompare(b)).map(([day,es])=>`<section class="calendar-day"><h2>${escapeHTML(showDate(es[0].dt,'date'))} <span class="micro en">${day}</span></h2><div class="event-table" tabindex="0" role="region" aria-label="قراءات أحداث ${escapeHTML(day)}"><div class="event-table-grid"><div class="event-head"><span>الوقت</span><span>العملة</span><span>الحدث الاقتصادي</span><span>التأثير</span><span>السابق</span><span>المتوقع</span><span>الفعلي</span></div>${es.map(e=>`<div class="event-row"><time dir="ltr">${showDate(e.dt)}</time><b class="en">${escapeHTML(e.currency)}</b><div class="event-name">${escapeHTML(e.title)}<small>${escapeHTML(showDate(e.dt,'date'))}</small>${relatedAssetLinks(assetsForCurrency(e.currency),'أصول مرتبطة بالعملة',true)}</div><div><span class="impact ${impactClass[e.impact]||''}">${impactLabel[e.impact]||'غير محدد'}</span></div><span class="numeric" dir="ltr">${escapeHTML(readings.get(e.id)?.previous??e.previous)}</span><span class="numeric" dir="ltr">${escapeHTML(readings.get(e.id)?.forecast??e.forecast)}</span><div class="numeric"><bdi dir="ltr">${escapeHTML(readings.get(e.id)?.actual??'—')}</bdi></div></div>${agendaReleaseDetails(e,readings.get(e.id),peers)}`).join('')}</div></div></section>`).join('');
 return `<section class="agenda-overview" aria-labelledby="agenda-title">
 <h1 id="agenda-title" class="page-title">الأجندة الاقتصادية</h1>
 <div class="calendar-week-switch agenda-week" role="group" aria-label="اختيار أسبوع الأجندة"><button type="button" class="chip ${S.calendarWeek==='current'?'active':''}" data-calendar-week="current" data-ict-icon="agenda" aria-pressed="${S.calendarWeek==='current'}">هذا الأسبوع</button><button type="button" class="chip ${S.calendarWeek==='next'?'active':''}" data-calendar-week="next" data-ict-icon="agenda" aria-pressed="${S.calendarWeek==='next'}">الأسبوع القادم</button></div>
@@ -635,7 +628,7 @@ ${numericEvents.length?`<p class="agenda-readings-count" data-ict-icon="checklis
 ${view.coverage==='partial'&&available?`<div class="notice" role="status">تغطية الأجندة جزئية لهذا الأسبوع. قد تغيب بعض الأحداث أو التوقعات. — راجع أجندة TradingView أدناه لبقية الأخبار.</div>`:''}
 ${view.updated?`<p class="data-caption">آخر تحديث ${escapeHTML(showDate(view.updated,'date'))}، ${showDate(view.updated)} (${escapeHTML(zoneLabel())}) · ${status}</p>`:''}
 ${view.status==='stale'?'<div class="notice">تحذير: هذه الأجندة لم تُحدّث مؤخرًا. تحقق من مواعيد الأحداث قبل التداول.</div>':''}
-${next?`<div class="notice">الحدث القادم مرتفع التأثير: <b>${bilingualName(next.title,economicArabicName(next.title))}</b> — ${escapeHTML(next.currency)} • ${escapeHTML(showDate(next.dt,'date'))} ${showDate(next.dt)}</div>`:''}
+${next?`<div class="notice">الحدث القادم مرتفع التأثير: <b>${escapeHTML(next.title)}</b> — ${escapeHTML(next.currency)} • ${escapeHTML(showDate(next.dt,'date'))} ${showDate(next.dt)}</div>`:''}
 ${available?(filtered?rows:empty('لا توجد أحداث مطابقة للفلاتر.')):empty(S.calendarWeek==='next'?'لم ينشر المصدر بيانات الأسبوع القادم بعد، أو لم ينجح التحديث التلقائي. يبدأ عرض الأسبوع المقبل من السبت بتوقيت غزة بمجرد توفر بيانات موثوقة.':'الأجندة غير متاحة حاليًا. يمكنك الاطلاع على التقويم الإضافي أدناه.')}
 <section class="section"><div class="section-heading"><h2>أجندة TradingView</h2><span class="subtle">مصدر مرئي إضافي — إعداد توقيتها مستقل عن اختيار الموقع</span></div><div class="tv-calendar"><tv-economic-calendar></tv-economic-calendar></div></section>
 <div class="notice">قد تتأخر مواعيد الأحداث أو النتائج عن المصدر. الشرطة (—) تعني عدم توفر القيمة، وليست صفرًا. أوقات الأحداث حسب المنطقة الزمنية المختارة.</div>`;}
@@ -673,7 +666,7 @@ function ictSessionPracticalGuide(){
  ];
  return `<section class="ict-practical-guides" aria-label="دليل التطبيق العملي لجلسات ICT"><div class="ict-practical-guides-head"><div><span class="eyebrow">SESSION PLAYBOOK</span><h2>دليل التطبيق خلال الجلسات</h2></div><span class="subtle">افتح النموذج الذي تريد مراجعته</span></div><p class="ict-guide-lead">الوقت يحدد نافذة مراقبة، لكنه لا يثبت نموذجًا أو يضمن اتجاهًا. استخدم هذه القوائم للتعلّم والتحقق اليدوي على الشارت.</p><div class="ict-guide-grid">${guides.map(g=>`<details class="ict-guide-card"><summary><strong dir="ltr">${escapeHTML(g.label)}</strong><span aria-hidden="true">⌄</span></summary><div class="ict-guide-details"><p>${escapeHTML(g.context)}</p><h3>قائمة التحقق</h3><ol>${g.checks.map(c=>`<li>${escapeHTML(c)}</li>`).join('')}</ol><p class="ict-guide-avoid"><strong>متى أتجنب الإشارة؟</strong> ${escapeHTML(g.avoid)}</p></div></details>`).join('')}</div><div class="ict-guide-links"><a href="#academy">راجع الدروس في الأكاديمية</a><a href="research.html">افتح مختبر الأبحاث</a><a href="#agenda">تحقق من الأجندة الاقتصادية</a></div><p class="ict-guide-disclaimer">قوائم تدريبية لا تُنشئ صفقات أو إشعارات، ولا تستبدل التحقق من ظروف السوق أو إدارة المخاطرة.</p></section>`;
 }
-function ictTools(){const ny=new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false});const mins=Number(ny.split(':')[0])*60+Number(ny.split(':')[1]);const z=ictZones.map(([name,start,end,desc])=>{const s=+start.slice(0,2)*60+ +start.slice(3),e=+end.slice(0,2)*60+ +end.slice(3),active=s<e?mins>=s&&mins<e:mins>=s||mins<e;return `<article class="zone-row"><div><h3>${bilingualName(name,sessionArabicNames.get(name))}</h3><p>${desc}</p></div><div class="zone-side"><strong class="en" dir="ltr">${sessionTimeLabel(start)} – ${sessionTimeLabel(end)} NY</strong><small class="local-zone">${convertNyWindow(start,end)}</small><span class="${active?'open-zone':'closed-zone'}">${active?'ضمن النافذة الآن':'خارج النافذة'}</span></div></article>`}).join('');return `${title('ICT TRADING TOOLS','أدوات ICT','مرجع سريع لجلسات التداول والنوافذ الزمنية حسب توقيت نيويورك، مع مراعاة تغير التوقيت الصيفي والشتوي.')}<div class="clock-banner"><div><small>الوقت الحالي في نيويورك</small><strong dir="ltr" class="en">${nyClock()}</strong></div><div><small>المنطقة الزمنية المرجعية</small><strong class="en">America/New_York</strong></div><button type="button" class="chip" id="refresh-clock">تحديث الوقت ↻</button></div><div class="card calendar-settings ict-session-settings"><div class="settings-grid"><div>${tzPicker()}</div><div><label class="tz-label">الوقت في منطقتك</label><strong class="en">${showDate(new Date())}</strong></div></div><p class="subtle">المواعيد في الجدول أدناه مرجعية بتوقيت نيويورك. سيظهر التوقيت المحلي لكل نافذة تحت موعد نيويورك.</p></div>${sessionTimeline()}${ictSessionPracticalGuide()}<div class="section-heading"><h2>تفاصيل جميع النوافذ</h2><span class="subtle">المواعيد وفق التعريفات الشائعة</span></div><div class="zones">${z}</div><div class="notice">هذه النوافذ الزمنية إرشادية وتعتمد على توقيت نيويورك المحلي، وليست توصيات تداول أو ضمانًا لتحقق نمط سعري. قد تختلف التسميات وحدود بعض الجلسات بين المدارس والمراجع.</div>${notificationCenter()}`}
+function ictTools(){const ny=new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false});const mins=Number(ny.split(':')[0])*60+Number(ny.split(':')[1]);const z=ictZones.map(([name,start,end,desc])=>{const s=+start.slice(0,2)*60+ +start.slice(3),e=+end.slice(0,2)*60+ +end.slice(3),active=s<e?mins>=s&&mins<e:mins>=s||mins<e;return `<article class="zone-row"><div><h3 dir="ltr">${name}</h3><p>${desc}</p></div><div class="zone-side"><strong class="en" dir="ltr">${sessionTimeLabel(start)} – ${sessionTimeLabel(end)} NY</strong><small class="local-zone">${convertNyWindow(start,end)}</small><span class="${active?'open-zone':'closed-zone'}">${active?'ضمن النافذة الآن':'خارج النافذة'}</span></div></article>`}).join('');return `${title('ICT TRADING TOOLS','أدوات ICT','مرجع سريع لجلسات التداول والنوافذ الزمنية حسب توقيت نيويورك، مع مراعاة تغير التوقيت الصيفي والشتوي.')}<div class="clock-banner"><div><small>الوقت الحالي في نيويورك</small><strong dir="ltr" class="en">${nyClock()}</strong></div><div><small>المنطقة الزمنية المرجعية</small><strong class="en">America/New_York</strong></div><button type="button" class="chip" id="refresh-clock">تحديث الوقت ↻</button></div><div class="card calendar-settings ict-session-settings"><div class="settings-grid"><div>${tzPicker()}</div><div><label class="tz-label">الوقت في منطقتك</label><strong class="en">${showDate(new Date())}</strong></div></div><p class="subtle">المواعيد في الجدول أدناه مرجعية بتوقيت نيويورك. سيظهر التوقيت المحلي لكل نافذة تحت موعد نيويورك.</p></div>${sessionTimeline()}${ictSessionPracticalGuide()}<div class="section-heading"><h2>تفاصيل جميع النوافذ</h2><span class="subtle">المواعيد وفق التعريفات الشائعة</span></div><div class="zones">${z}</div><div class="notice">هذه النوافذ الزمنية إرشادية وتعتمد على توقيت نيويورك المحلي، وليست توصيات تداول أو ضمانًا لتحقق نمط سعري. قد تختلف التسميات وحدود بعض الجلسات بين المدارس والمراجع.</div>${notificationCenter()}`}
 function hydrateMarketChart(){const target=document.querySelector('.chart-frame .tradingview-widget-container');if(!target)return;const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.async=true;script.text=JSON.stringify({autosize:true,symbol:'FOREXCOM:XAUUSD',interval:'60',timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,hide_top_toolbar:false,save_image:false,calendar:false,support_host:'https://www.tradingview.com'});target.appendChild(script)}
 function social(){return `${title('CONNECT WITH US','تابعنا','ابقَ قريبًا من أخبارنا وتوصياتنا ومحتوانا التعليمي عبر منصات التواصل.')}${linksGrid(S.links)}`}
 

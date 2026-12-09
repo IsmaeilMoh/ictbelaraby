@@ -83,11 +83,6 @@
  white-space:nowrap;
  min-width:0;
 }
-#app .home-brief-details .home-brief-full-name {
- color:var(--ict-text);
- font-weight:700;
- overflow-wrap:anywhere;
-}
 #app .home-brief-meta,
 #app .home-brief-card small {
  color:var(--ict-muted);
