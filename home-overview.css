@@ -61,6 +61,28 @@
  line-height:1.45;
  overflow-wrap:anywhere;
 }
+/* Keep the same title space as the original, even when a name wraps. */
+#app .home-brief-title:has(.home-brief-name-pair) {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+}
+#app .home-brief-title > :is(.home-brief-name-size,.home-brief-name-pair) {
+ grid-area:1 / 1;
+ min-width:0;
+}
+#app .home-brief-name-size {visibility:hidden}
+#app .home-brief-name-pair {
+ display:flex;
+ align-items:center;
+ gap:.35em;
+ font-size:.78em;
+}
+#app .home-brief-name-pair bdi {
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ min-width:0;
+}
 #app .home-brief-meta,
 #app .home-brief-card small {
  color:var(--ict-muted);
