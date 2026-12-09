@@ -618,6 +618,7 @@ const covered=numericEvents.filter(row=>row.stage==='released').length;
 const rows=Object.entries(groups).sort(([a],[b])=>a.localeCompare(b)).map(([day,es])=>`<section class="calendar-day"><h2>${escapeHTML(showDate(es[0].dt,'date'))} <span class="micro en">${day}</span></h2><div class="event-table" tabindex="0" role="region" aria-label="قراءات أحداث ${escapeHTML(day)}"><div class="event-table-grid"><div class="event-head"><span>الوقت</span><span>العملة</span><span>الحدث الاقتصادي</span><span>التأثير</span><span>السابق</span><span>المتوقع</span><span>الفعلي</span></div>${es.map(e=>`<div class="event-row" data-brief-event="${escapeHTML(e.id)}"><time dir="ltr">${showDate(e.dt)}</time><b class="en">${escapeHTML(e.currency)}</b><div class="event-name">${bilingualName(e.title,economicArabicName(e.title))}<small>${escapeHTML(showDate(e.dt,'date'))}</small>${relatedAssetLinks(assetsForCurrency(e.currency),'أصول مرتبطة بالعملة',true)}</div><div><span class="impact ${impactClass[e.impact]||''}">${impactLabel[e.impact]||'غير محدد'}</span></div><span class="numeric" dir="ltr">${escapeHTML(readings.get(e.id)?.previous??e.previous)}</span><span class="numeric" dir="ltr">${escapeHTML(readings.get(e.id)?.forecast??e.forecast)}</span><div class="numeric"><bdi dir="ltr">${escapeHTML(readings.get(e.id)?.actual??'—')}</bdi></div></div>${agendaReleaseDetails(e,readings.get(e.id),peers)}`).join('')}</div></div></section>`).join('');
 return `<section class="agenda-overview" aria-labelledby="agenda-title">
 <h1 id="agenda-title" class="page-title">الأجندة الاقتصادية</h1>
+${briefEventUnavailable()?'<p class="notice" role="status">الخبر المرتبط بهذا الرابط غير متاح في الأجندة الحالية. يمكنك تصفّح الأحداث المتوفرة أدناه.</p>':''}
 <div class="calendar-week-switch agenda-week" role="group" aria-label="اختيار أسبوع الأجندة"><button type="button" class="chip ${S.calendarWeek==='current'?'active':''}" data-calendar-week="current" data-ict-icon="agenda" aria-pressed="${S.calendarWeek==='current'}">هذا الأسبوع</button><button type="button" class="chip ${S.calendarWeek==='next'?'active':''}" data-calendar-week="next" data-ict-icon="agenda" aria-pressed="${S.calendarWeek==='next'}">الأسبوع القادم</button></div>
 <div class="agenda-quick-stats"><span data-ict-icon="agenda"><b class="en">${events.length}</b> حدث</span><span data-ict-icon="live"><b class="en">${countHigh}</b> عالي التأثير</span></div>
 <p class="agenda-overview-meta"><span>${escapeHTML(view.week)} · ${status}${isGazaWeekend()&&S.calendarWeek==='next'?' · عرض مبكر من السبت':''}</span><span>${escapeHTML(view.source||'Forex Factory')}</span></p>
@@ -963,6 +964,38 @@ function scrollToRouteSection(id){
 }
 
 let handledBriefRoute='';
+let briefArrival=null;
+let briefCalendarLoaded=false;
+
+function briefEventUnavailable(){
+ if(!briefCalendarLoaded||!location.hash.startsWith('#agenda/event/'))return '';
+ const token=location.hash.slice('#agenda/event/'.length);
+ if(!token)return '';
+ let id;
+ try{id=decodeURIComponent(token)}catch{return true}
+ return !['current','next'].some(week=>calendarView(week).events.some(event=>event.id===id));
+}
+
+document.addEventListener('click',event=>{
+ const link=event.target.closest('#home-brief .home-brief-actions a');
+ if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
+  !/^#(?:agenda\/event|ict\/session)\//.test(link.hash))return;
+ const card=link.closest('.home-brief-card');
+ const kind=card.classList.contains('home-brief-event')?'event':'session';
+ history.replaceState({...history.state,ictBriefReturn:{kind,offset:card.getBoundingClientRect().top}},'');
+});
+
+function restoreBriefCard(saved){
+ const selector=saved.kind==='event'?'.home-brief-event':'.home-brief-session';
+ const hash=location.hash;
+ requestAnimationFrame(()=>{
+  if(location.hash!==hash)return;
+  const card=$('home-brief')?.querySelector(selector);
+  if(!card)return;
+  card.querySelector('.home-brief-actions a')?.focus({preventScroll:true});
+  window.scrollBy({top:card.getBoundingClientRect().top-saved.offset,behavior:'instant'});
+ });
+}
 function prepareBriefRoute(page,section,encoded){
  const hash=location.hash;
  if(!encoded||hash===handledBriefRoute)return null;
@@ -982,18 +1015,34 @@ function prepareBriefRoute(page,section,encoded){
  }
  return null;
 }
+function briefRouteTarget(route){
+ return [...$('app').querySelectorAll(`[${route.attribute}]`)].find(node=>node.getAttribute(route.attribute)===route.id);
+}
+function paintBriefArrival(restoreFocus=false){
+ if(!briefArrival||location.hash!==briefArrival.hash)return;
+ const remaining=briefArrival.until-Date.now();
+ if(remaining<=0)return;
+ const target=briefRouteTarget(briefArrival);
+ if(target){
+  target.classList.add('brief-route-arrival');
+  if(restoreFocus){target.tabIndex=-1;target.focus({preventScroll:true});}
+  setTimeout(()=>target.classList.remove('brief-route-arrival'),remaining);
+ }
+}
 function revealBriefRoute(route){
- const target=[...$('app').querySelectorAll(`[${route.attribute}]`)].find(node=>node.getAttribute(route.attribute)===route.id);
+ const target=briefRouteTarget(route);
  if(!target)return;
  target.tabIndex=-1;
  requestAnimationFrame(()=>{
   if(location.hash!==route.hash||!target.isConnected)return;
   handledBriefRoute=route.hash;
+  briefArrival={...route,until:Date.now()+4000};
+  paintBriefArrival();
   target.focus({preventScroll:true});
   target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
  });
 }
-function render(preserveScroll=false){const scrollTop=preserveScroll===true?window.scrollY:0;const [p,target,encoded]=(location.hash.slice(1)||'home').split('/');if(p==='more'){location.replace('tools.html');return;}state.page=Object.hasOwn(navTitle,p)?p:'home';const briefRoute=prepareBriefRoute(state.page,target,encoded);$('app').innerHTML=({home,markets,news,recs:recommendations,agenda:calendar,ict:ictTools,links:social,intelligence:economicIntelligence,academy:ictAcademy,calculators:tradingCalculators})[state.page]();document.title=`${navTitle[state.page]} | ICT بالعربي`;loadRouteWidget(state.page);if(state.page==='markets')hydrateMarketChart();if(state.page==='calculators')updateCalculators();document.dispatchEvent(new Event('ict-view-rendered'));if(state.page==='home'){initPulseFallback();initHeroSlider()}else if(heroSlideTimer){clearInterval(heroSlideTimer);heroSlideTimer=null}window.scrollTo({top:scrollTop,behavior:'instant'});if(briefRoute)revealBriefRoute(briefRoute);else if(target&&(!preserveScroll||scrollTop===0))scrollToRouteSection(target)}
+function render(preserveScroll=false){const scrollTop=preserveScroll===true?window.scrollY:0;const [p,target,encoded]=(location.hash.slice(1)||'home').split('/');if(p==='more'){location.replace('tools.html');return;}state.page=Object.hasOwn(navTitle,p)?p:'home';const briefRoute=prepareBriefRoute(state.page,target,encoded);const hadBriefFocus=document.activeElement?.matches('.brief-route-arrival');$('app').innerHTML=({home,markets,news,recs:recommendations,agenda:calendar,ict:ictTools,links:social,intelligence:economicIntelligence,academy:ictAcademy,calculators:tradingCalculators})[state.page]();document.title=`${navTitle[state.page]} | ICT بالعربي`;loadRouteWidget(state.page);if(state.page==='markets')hydrateMarketChart();if(state.page==='calculators')updateCalculators();document.dispatchEvent(new Event('ict-view-rendered'));if(state.page==='home'){initPulseFallback();initHeroSlider()}else if(heroSlideTimer){clearInterval(heroSlideTimer);heroSlideTimer=null}window.scrollTo({top:scrollTop,behavior:'instant'});if(briefRoute)revealBriefRoute(briefRoute);else{paintBriefArrival(hadBriefFocus);if(target&&(!preserveScroll||scrollTop===0))scrollToRouteSection(target)}}
 
 
 document.addEventListener('click',e=>{const practiceBtn=e.target.closest('[data-practice-lesson]');if(practiceBtn){academyPracticeAnswer(practiceBtn.dataset.practiceLesson,Number(practiceBtn.dataset.practiceCaseIndex),Number(practiceBtn.dataset.practiceChoice));return}const priorityButton=e.target.closest('[data-economic-priority]');if(priorityButton){try{localStorage.setItem('ict-economic-news-priority-v1',priorityButton.dataset.economicPriority)}catch{}render();return}const track=e.target.closest('[data-academy-track]');if(track){academyTrack=track.dataset.academyTrack;render();return}const nextLesson=e.target.closest('[data-academy-next]');if(nextLesson){academyTrack='all';academySelected=nextLesson.dataset.academyNext;render();return}const revisit=e.target.closest('[data-academy-revisit]');if(revisit){const first=academyLessons.find(x=>academyDone().includes(x.id));academyTrack='all';academySelected=first?.id||academyLessons[0].id;render();return}const lesson=e.target.closest('[data-lesson]');if(lesson){academySelected=lesson.dataset.lesson;render();return}const quiz=e.target.closest('[data-quiz]');if(quiz){academyAnswer(quiz.dataset.lessonId,Number(quiz.dataset.quiz));return}const sessionButton=e.target.closest('[data-session-filter]');if(sessionButton){sessionCategory=sessionButton.dataset.sessionFilter;render();return}const tab=e.target.closest('[data-content-tab]');if(tab){state.contentTab=tab.dataset.contentTab;render();return}const heroDot=e.target.closest('[data-hero-index]');if(heroDot){showHeroSlide(Number(heroDot.dataset.heroIndex));return}const heroNav=e.target.closest('[data-hero-move]');if(heroNav){showHeroSlide(heroSlideIndex+Number(heroNav.dataset.heroMove));return}const heroPause=e.target.closest('[data-hero-pause]');if(heroPause){heroSlidePaused=!heroSlidePaused;heroPause.textContent=heroSlidePaused?'▶':'Ⅱ';heroPause.setAttribute('aria-label',heroSlidePaused?'تشغيل التبديل التلقائي':'إيقاف التبديل التلقائي');initHeroSlider();return}const weekButton=e.target.closest('[data-calendar-week]');if(weekButton){S.calendarWeek=weekButton.dataset.calendarWeek;S.calendarWeekManual=true;state.day='all';render();return}const chip=e.target.closest('[data-filter]');if(chip){state[chip.dataset.filter]=chip.dataset.value;render()}if(e.target.closest('#refresh-clock'))render();if(e.target.closest('#refresh-news'))fetchLiveNews();if(e.target.closest('#refresh-calendar')){render();Promise.all([fetchLiveCalendar(),fetchNextCalendar()]).then(()=>{render();futureAlerts()})}const heat=e.target.closest('[data-heat]');if(heat){document.querySelectorAll('[data-heat]').forEach(b=>b.classList.toggle('active',b===heat));const table=document.querySelector('#forex-heatmap tv-forex-table');if(table){if(heat.dataset.heat==='heatmap')table.setAttribute('heatmap','');else table.removeAttribute('heatmap')}}if(e.target.closest('#enable-alerts')){toggleAlerts()}if(e.target.closest('#reset-filters')){state.country='ALL';state.impact='all';state.day='all';state.search='';render()}});
@@ -1003,5 +1052,11 @@ function updateHeaderDate(){$('today').textContent=new Intl.DateTimeFormat('ar-u
 async function toggleAlerts(){if(localStorage.getItem('ict-alerts')==='enabled'){localStorage.setItem('ict-alerts','disabled');render();return}if(!('Notification' in window)){alert('هذا المتصفح لا يدعم إشعارات سطح المكتب.');return}if(!window.isSecureContext){alert('تحتاج الإشعارات إلى HTTPS.');return}const permission=await Notification.requestPermission();if(permission==='granted'){localStorage.setItem('ict-alerts','enabled');render();futureAlerts()}else alert('لم يتم منح الإذن للإشعارات. يمكن تغييره من إعدادات الموقع في المتصفح.')}
 
 let deferredInstall;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('install').hidden=true}});
-window.addEventListener('hashchange',()=>{handledBriefRoute='';render()});
-async function boot(){updateHeaderDate();render();const a=await Promise.all([load('news.json'),load('recs.json'),load('links.json'),load('agenda.json'),load('analyses.json')]);[S.newsArchive,S.recs,S.links,S.agenda,S.analyses]=[a[0]||[],a[1]||[],a[2]||[],a[3]||{days:[]},a[4]||[]];checkPublications();S.news=S.newsArchive;await Promise.all([fetchLiveCalendar(),fetchNextCalendar(),fetchLiveNews(false)]);render(true);refreshPulse();futureAlerts();sessionAlerts();fetchMovers();setInterval(updatePulseClocks,1000);setInterval(refreshPulse,60000);setInterval(fetchMovers,5*60*1000);setInterval(()=>{futureAlerts();sessionAlerts()},30000);setInterval(pollPublishedContent,120000);setInterval(async()=>{await Promise.all([fetchLiveCalendar(),fetchNextCalendar()]);if(state.page==='agenda'){if(!document.querySelector('.agenda-release[open]'))render(true)}else refreshPulse();futureAlerts()},10*60*1000);setInterval(()=>{updateHeaderDate();if(state.page==='ict')render()},60000);setInterval(fetchLiveNews,10*60*1000);fetchOfficialEconomicResults();setInterval(fetchOfficialEconomicResults,5*60*1000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)}boot();
+window.addEventListener('hashchange',()=>{
+ const saved=history.state?.ictBriefReturn;
+ handledBriefRoute='';
+ briefArrival=null;
+ render();
+ if(state.page==='home'&&saved&&Number.isFinite(saved.offset))restoreBriefCard(saved);
+});
+async function boot(){updateHeaderDate();render();const a=await Promise.all([load('news.json'),load('recs.json'),load('links.json'),load('agenda.json'),load('analyses.json')]);[S.newsArchive,S.recs,S.links,S.agenda,S.analyses]=[a[0]||[],a[1]||[],a[2]||[],a[3]||{days:[]},a[4]||[]];checkPublications();S.news=S.newsArchive;await Promise.all([fetchLiveCalendar(),fetchNextCalendar(),fetchLiveNews(false)]);briefCalendarLoaded=true;render(true);refreshPulse();futureAlerts();sessionAlerts();fetchMovers();setInterval(updatePulseClocks,1000);setInterval(refreshPulse,60000);setInterval(fetchMovers,5*60*1000);setInterval(()=>{futureAlerts();sessionAlerts()},30000);setInterval(pollPublishedContent,120000);setInterval(async()=>{await Promise.all([fetchLiveCalendar(),fetchNextCalendar()]);if(state.page==='agenda'){if(!document.querySelector('.agenda-release[open]'))render(true)}else refreshPulse();futureAlerts()},10*60*1000);setInterval(()=>{updateHeaderDate();if(state.page==='ict')render()},60000);setInterval(fetchLiveNews,10*60*1000);fetchOfficialEconomicResults();setInterval(fetchOfficialEconomicResults,5*60*1000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)}boot();

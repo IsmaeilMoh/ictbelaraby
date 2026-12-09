@@ -1,5 +1,5 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-09-brief-direct-links';
+const CACHE='ict-shell-2026-12-09-brief-navigation-polish';
 const PREFIX='ict-shell-';
 const CORE=[
  "./assets/candlestick-hero.webp",
@@ -19,7 +19,7 @@ const CORE=[
  "./analysis-lifecycle.css?v=6.8.61",
  "./analytics-config.js?v=6.4.0",
  "./analytics.js?v=6.4.0",
- "./app.js?v=brief-direct-links",
+ "./app.js?v=brief-navigation-polish",
  "./asset-choice-6918.css?v=dark-only",
  "./asset-choice-6918.js?v=12-hour",
  "./asset-config.js?v=7.0.79-journey",
@@ -54,7 +54,7 @@ const CORE=[
  "./editorial-forecasts.js?v=6.8.47",
  "./home-glass-cards-6919.css?v=dark-only",
  "./home-polish.css?v=6.7.0",
- "./home-overview.css?v=shared-bilingual-names",
+ "./home-overview.css?v=brief-navigation-polish",
  "./home-tools-compact.css?v=6.8.67",
  "./icon-192.png",
  "./icon-192.png?v=6.8.78",
