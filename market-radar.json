@@ -1,75 +1,138 @@
 {
-  "updatedAt": "2026-12-09T22:17:30.612505Z",
+  "updatedAt": "2026-12-09T23:34:19.722211Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
   "items": [
     {
+      "symbol": "EURUSD",
+      "label": "يورو / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-09T23:34:08Z",
+      "price": 1.08991826,
+      "5": 0.0,
+      "15": 0.0327,
+      "60": 0.0436
+    },
+    {
+      "symbol": "GBPUSD",
+      "label": "جنيه / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-09T23:34:08Z",
+      "price": 1.30539787,
+      "5": 0.00261,
+      "15": 0.0235,
+      "60": 0.0222
+    },
+    {
+      "symbol": "USDJPY",
+      "label": "دولار / ين",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-09T23:34:18Z",
+      "price": 161.04100037,
+      "5": 0.00187,
+      "15": -0.02235,
+      "60": 0.04286
+    },
+    {
+      "symbol": "USDCHF",
+      "label": "دولار / فرنك",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-09T23:34:18Z",
+      "price": 0.85284001,
+      "5": 0.0,
+      "15": -0.05274,
+      "60": 0.01994
+    },
+    {
       "symbol": "USDCAD",
       "label": "دولار / كندي",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-09T22:15:17Z",
-      "price": 1.42869997,
-      "5": 0.0,
-      "15": -0.06296,
-      "60": -0.01749
+      "quotedAt": "2026-12-09T23:34:18Z",
+      "price": 1.42870998,
+      "5": 0.0147,
+      "15": -0.02589,
+      "60": -0.03429
     },
     {
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-09T22:16:11Z",
-      "price": 0.6596306,
-      "5": -0.03299,
-      "15": 0.03298,
-      "60": -0.07916
+      "quotedAt": "2026-12-09T23:34:08Z",
+      "price": 0.66041476,
+      "5": 0.01981,
+      "15": 0.03303,
+      "60": 0.05944
     },
     {
       "symbol": "NZDUSD",
       "label": "نيوزيلندي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-09T22:16:11Z",
-      "price": 0.54294711,
-      "5": -0.09229,
-      "15": -0.09229,
-      "60": -0.14116
+      "quotedAt": "2026-12-09T23:34:08Z",
+      "price": 0.54401046,
+      "5": 0.00545,
+      "15": 0.05985,
+      "60": 0.09793
     },
     {
       "symbol": "XAUUSD",
       "label": "الذهب — عقود COMEX الآجلة",
       "category": "metals",
       "proxy": true,
-      "quotedAt": "2026-12-09T21:59:59Z",
-      "price": 3858.80004883,
-      "5": 0.0,
-      "15": -0.06215,
-      "60": -0.27394
+      "quotedAt": "2026-12-09T23:24:07Z",
+      "price": 3855.10009766,
+      "5": 0.04412,
+      "15": 0.33575
     },
     {
       "symbol": "XAGUSD",
       "label": "الفضة — عقود COMEX الآجلة",
       "category": "metals",
       "proxy": true,
-      "quotedAt": "2026-12-09T21:59:55Z",
-      "price": 47.15499878,
-      "5": 0.02121,
-      "15": -0.0424,
-      "60": -0.1588
+      "quotedAt": "2026-12-09T23:24:12Z",
+      "price": 47.08000183,
+      "5": 0.0425,
+      "15": 0.60905
     },
     {
       "symbol": "WTI",
       "label": "خام WTI — عقد آجل",
       "category": "energy",
       "proxy": true,
-      "quotedAt": "2026-12-09T21:59:57Z",
-      "price": 82.34999847,
-      "5": 0.0,
-      "15": 0.0486,
-      "60": 0.18248
+      "quotedAt": "2026-12-09T23:24:02Z",
+      "price": 82.33999634,
+      "5": 0.01214,
+      "15": 0.08509
+    },
+    {
+      "symbol": "BTCUSD",
+      "label": "Bitcoin",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-09T23:34:15Z",
+      "price": 50341.828125,
+      "5": -0.09963,
+      "15": -0.00159,
+      "60": 0.1384
+    },
+    {
+      "symbol": "ETHUSD",
+      "label": "Ethereum",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-09T23:34:14Z",
+      "price": 1507.07995605,
+      "5": -0.07095,
+      "15": -0.07691,
+      "60": -0.09877
     }
   ]
 }
