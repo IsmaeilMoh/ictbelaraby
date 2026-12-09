@@ -367,12 +367,65 @@ function mountTvTicker(root,symbols,theme,transparent=true){
    isTransparent:transparent,displayMode:'adaptive',colorTheme:theme,locale:'en'});
  root.appendChild(script);
 }
+const briefSessionNames=new Map([
+ ['Asian Session','الجلسة الآسيوية'],['London Kill Zone','نافذة لندن'],
+ ['New York Kill Zone','نافذة نيويورك'],['London Close','إغلاق لندن'],
+ ['London Silver Bullet','سيلفر بوليت لندن'],['New York AM Silver Bullet','سيلفر بوليت نيويورك صباحًا'],
+ ['New York PM Silver Bullet','سيلفر بوليت نيويورك مساءً']
+]);
+const briefEconomicNames=new Map([
+ ['cash rate','سعر الفائدة'],['official cash rate','سعر الفائدة الرسمي'],
+ ['overnight rate','فائدة ليلة واحدة'],['snb policy rate','سعر الفائدة السويسري'],
+ ['federal funds rate','سعر الفائدة الفيدرالي'],['main refinancing rate','سعر إعادة التمويل'],
+ ['bank rate','سعر فائدة بنك إنجلترا'],['interest rate decision','قرار الفائدة'],
+ ['cpi','أسعار المستهلك'],['core cpi','الأسعار الأساسية للمستهلك'],
+ ['ppi','أسعار المنتجين'],['ppi (producer price index)','أسعار المنتجين'],
+ ['core ppi','أسعار المنتجين الأساسية'],['gdp','الناتج المحلي الإجمالي'],
+ ['advance gdp','الناتج المحلي الأولي'],['prelim gdp','الناتج المحلي المبدئي'],
+ ['retail sales','مبيعات التجزئة'],['retail sales (advance)','مبيعات التجزئة الأولية'],
+ ['core retail sales','مبيعات التجزئة الأساسية'],['initial jobless claims','طلبات إعانة البطالة'],
+ ['unemployment claims','طلبات إعانة البطالة'],['unemployment rate','معدل البطالة'],
+ ['employment change','التغير في التوظيف'],['claimant count change','التغير في طالبي الإعانة'],
+ ['non-farm employment change','الوظائف غير الزراعية'],['nonfarm payrolls','الوظائف غير الزراعية'],
+ ['adp non-farm employment change','الوظائف غير الزراعية وفق ADP'],
+ ['average hourly earnings','متوسط الأجر بالساعة'],['core pce price index','أسعار نفقات الاستهلاك الأساسية'],
+ ['ism manufacturing pmi','مؤشر التصنيع ISM'],['ism services pmi','مؤشر الخدمات ISM'],
+ ['flash manufacturing pmi','مؤشر التصنيع الأولي'],['flash services pmi','مؤشر الخدمات الأولي'],
+ ['consumer confidence','ثقة المستهلك'],['cb consumer confidence','ثقة المستهلك'],
+ ['jolts job openings','الوظائف الشاغرة JOLTS'],['crude oil inventories','مخزونات النفط الخام'],
+ ['fomc economic projections','توقعات الفيدرالي الاقتصادية'],['fomc statement','بيان الفيدرالي'],
+ ['monetary policy statement','بيان السياسة النقدية'],
+ ['rba rate statement','بيان الفائدة الأسترالي'],['boc rate statement','بيان الفائدة الكندي'],
+ ['rbnz rate statement','بيان الفائدة النيوزيلندي'],['rbnz monetary policy statement','بيان السياسة النقدية النيوزيلندي'],
+ ['snb monetary policy assessment','تقييم السياسة النقدية السويسري']
+]);
+const briefCentralBanks=new Map([
+ ['fomc','الفيدرالي'],['ecb','المركزي الأوروبي'],['boc','المركزي الكندي'],
+ ['rba','المركزي الأسترالي'],['rbnz','المركزي النيوزيلندي'],
+ ['snb','المركزي السويسري'],['boj','المركزي الياباني'],['boe','بنك إنجلترا']
+]);
+function briefEconomicName(title){
+ const name=title.trim().toLowerCase().replace(/\s+/g,' ');
+ const frequency=name.match(/ ([myq])\/\1$/);
+ const base=frequency?name.slice(0,-4):name;
+ const known=briefEconomicNames.get(base);
+ if(known)return known+(frequency?({m:' شهريًا',y:' سنويًا',q:' ربع سنويًا'})[frequency[1]]:'');
+ const conference=name.match(/^(\w+) press conference$/);
+ if(conference&&briefCentralBanks.has(conference[1]))return 'مؤتمر '+briefCentralBanks.get(conference[1]);
+ if(name.startsWith('ecb president-designate hernandez de cos speaks'))return 'خطاب هيرنانديز دي كوس، الرئيس المعيّن للمركزي الأوروبي';
+ return '';
+}
+function homeBriefName(original,arabic){
+ if(!arabic||arabic===original)return escapeHTML(original);
+ const english=escapeHTML(original), translated=escapeHTML(arabic);
+ return `<span class="home-brief-name-size" aria-hidden="true"><bdi>${english}</bdi></span><span class="home-brief-name-pair" title="${translated} · ${english}"><bdi lang="ar" dir="rtl">${translated}</bdi><span aria-hidden="true">·</span><bdi lang="en" dir="ltr">${english}</bdi></span>`;
+}
 function homeBrief(){
  const next=upcomingHighImpact(),zone=currentIctWindow();
  const stale=calendarView('current').status==='stale'||calendarView('next').status==='stale';
  const moment=zone.active?zone.endDate:zone.next?.startDate;
- const sessionName=zone.active?zone.title:zone.next?.name;
- const eventTitle=next?escapeHTML(next.title):upcomingCalendarAvailable()?'لا يوجد خبر مرتفع التأثير قريبًا':'موعد الخبر غير متاح';
+ const sessionName=(zone.active?zone.title:zone.next?.name)||zone.title;
+ const eventTitle=next?homeBriefName(next.title,briefEconomicName(next.title)):upcomingCalendarAvailable()?'لا يوجد خبر مرتفع التأثير قريبًا':'موعد الخبر غير متاح';
  const eventTime=next
   ?`<span>${escapeHTML(showDate(next.dt,'date'))} · ${escapeHTML(showDate(next.dt))}</span>`
   :'<span>راجع حالة البيانات في الأجندة</span>';
@@ -392,7 +445,7 @@ function homeBrief(){
  </section>
  <section class="home-brief-card home-brief-session">
   <header><h2>نافذة ICT</h2>${moment?`<span class="home-brief-tag">${zone.active?'نشطة الآن':'قادمة'}</span>`:''}</header>
-  <p class="home-brief-title"><bdi>${escapeHTML(sessionName||zone.title)}</bdi></p>
+  <p class="home-brief-title">${homeBriefName(sessionName,briefSessionNames.get(sessionName))}</p>
   <div class="home-brief-meta">${moment?`<span>${zone.active?'تنتهي':'تبدأ'} ${escapeHTML(showDate(moment,'date'))} · ${escapeHTML(showDate(moment))}</span>${pulseClock(moment.getTime(),'pulse-zone-clock')}`:'<span>موعد الجلسة غير متاح</span>'}</div>
   <div class="home-brief-actions"><a data-ict-icon="clock" href="#ict">الجلسات</a>${sessionDetails}</div>
  </section>`;
