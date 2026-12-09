@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:05:01.294043Z",
+  "updatedAt": "2026-12-09T19:27:42.824472Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -591,7 +591,7 @@
       "date": "2026-12-09T15:00:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "3.65B",
+      "forecast": "3.65M",
       "previous": "3.75M",
       "actual": "—"
     },
