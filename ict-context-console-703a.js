@@ -6,7 +6,7 @@ const el=id=>document.getElementById(id),market=el('ict-3a-market'),symbol=el('i
 const roll=document.getElementById('ict-3a-roll');
 const CRYPTO=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT'];
 function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:7})}
-function when(t){return window.ICTMarketTimes?.format(t)||new Date(t).toISOString()}
+function when(t){return window.ICTMarketTimes?.format(t)||new Date(t).toLocaleString('ar-u-nu-latn',{timeZone:'UTC',dateStyle:'short',timeStyle:'short',hour12:true})+' UTC'}
 function text(s,level){state.textContent=s;state.dataset.level=level||'info'}
 function fill(){symbol.replaceChildren();const list=market.value==='crypto'?CRYPTO:pub.MARKETS[market.value]?.map(x=>x[0])||[];for(const s of list){const opt=document.createElement('option');opt.value=s;opt.textContent=s;symbol.append(opt)}stats.replaceChildren();detail.replaceChildren();text('اختر الأصل ثم اضغط «حساب السياق». لا تُرسل طلبات عند فتح الصفحة.')}
 function metric(label,value){const box=document.createElement('div');box.className='ict-3a-metric';const small=document.createElement('span');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value;box.append(small,strong);stats.append(box)}

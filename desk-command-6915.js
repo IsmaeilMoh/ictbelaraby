@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getDate=x=>{const d=new Date(x);return Number.isFinite(d.getTime())?d:null};
-const fmt=x=>{const d=getDate(x);return d?d.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'غير معروف'};
+const fmt=x=>{const d=getDate(x);return d?d.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short',hour12:true}):'غير معروف'};
 const amount=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
 const key='ict-desk-decision-note-6915',journalKey='ict-trader-dna-v53';
 const marketName={'XAUUSD':'الذهب','XAGUSD':'الفضة','EURUSD':'اليورو/دولار','GBPUSD':'الإسترليني/دولار','USDJPY':'دولار/ين','NAS100':'ناسداك','SP500':'S&P 500','DJ30':'داو جونز','BTCUSD':'بيتكوين','ETHUSD':'إيثيريوم','WTI':'النفط'};

@@ -4,7 +4,7 @@ function init(){const root=document.getElementById('ict-composite-4c2');if(!root
 const lists={crypto:['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT'],metals:['XAUUSD','XAGUSD'],forex:['EURUSD','GBPUSD','USDJPY','NZDUSD'],indices:['NAS100','US500','US30'],stocks:['TSLA','AAPL','NVDA'],energy:['USOIL','UKOIL']};
 const market=$('cm-market'),symbol=$('cm-symbol'),frame=$('cm-frame'),status=$('cm-status'),report=$('cm-results'),cost=$('cm-cost');let exportable=null;
 function choices(){symbol.replaceChildren();for(const s of lists[market.value]||[]){const o=document.createElement('option');o.value=s;o.textContent=s;symbol.appendChild(o)}}
-function dt(t,tz){if(t==null)return '—';try{return new Intl.DateTimeFormat('ar',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t))}catch(e){return '—'}}
+function dt(t,tz){if(t==null)return '—';try{return new Intl.DateTimeFormat('ar',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(t))}catch(e){return '—'}}
 function pct(v){return v==null?'—':v.toFixed(1)+'%'}function rnum(v){return v==null?'—':v.toFixed(2)+'R'}
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
 function infoCell(title,value){const d=el('div','cm-metric');d.append(el('small','',title),el('strong','',String(value)));return d}

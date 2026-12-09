@@ -19,7 +19,7 @@ function sessionStart(key,rollHour=0){
  // Adding 17 UTC hours to midnight is WRONG on DST transition days (23h/25h).
  const localDay=shiftDay(key,-1),[y,m,d]=localDay.split('-').map(Number),guess=Date.UTC(y,m-1,d,17);
  for(let t=guess-12*HOUR;t<=guess+12*HOUR;t+=HOUR){const p=nyParts(t);if(p.key===localDay&&p.hour===17)return t}
- throw Error('تعذّر تحديد بداية جلسة 17:00 نيويورك');
+ throw Error('تعذّر تحديد بداية جلسة 5:00 م بتوقيت نيويورك');
 }
 function normalize(rows,ms,now=Date.now()){
  if(!Array.isArray(rows))throw Error('لم تصل مصفوفة شموع');const seen=new Set(),out=[],issues={invalid:0,unconfirmed:0,duplicate:0};
@@ -85,7 +85,7 @@ function build(unusedDaily,hourly,opts={}){
  if(priorWeek)levels.push({name:'PWH قمة أسبوع نيويورك السابق',value:priorWeek.high},{name:'PWL قاع أسبوع نيويورك السابق',value:priorWeek.low});
  const above=price===null?null:levels.filter(x=>x.value>price).sort((a,b)=>a.value-b.value)[0]||null;
  const below=price===null?null:levels.filter(x=>x.value<price).sort((a,b)=>b.value-a.value)[0]||null;
- return {sourceDay:'America/New_York '+String(rollHour).padStart(2,'0')+':00',previousDay,priorWeek,weekWarning,price,priceAt:recent?.start??null,position,nearestAbove:above,nearestBelow:below,liveStatus:recent?'آخر إغلاق ساعة ضمن نافذة الحداثة':'آخر إغلاق ساعة متأخر/غير متاح',nyDate:currentDay,quality:{daily:{invalid:0,unconfirmed:0,duplicate:0},hourly:h.issues,dayBars:priorCandidates.length,hourBars:bars.length,source:'1h'},sources:opts.sources||null,disclaimer:'PDH/PDL وPWH/PWL محسوبة من شموع الساعة المكتملة حسب إغلاق يوم نيويورك '+String(rollHour).padStart(2,'0')+':00، مع مراعاة التوقيت الصيفي. للمطابقة مع TradingView يجب توحيد رمز ومصدر الشموع وإعداد الجلسة (17:00 شائع في الفوركس، و00:00 مستخدم لمراجع ICT). لا تضمن الساعة وحدها تطابق مزودين مختلفين.'};
+ return {sourceDay: 'America/New_York '+(rollHour%12||12)+':00 '+(rollHour<12?'ص':'م'),previousDay,priorWeek,weekWarning,price,priceAt:recent?.start??null,position,nearestAbove:above,nearestBelow:below,liveStatus:recent?'آخر إغلاق ساعة ضمن نافذة الحداثة':'آخر إغلاق ساعة متأخر/غير متاح',nyDate:currentDay,quality:{daily:{invalid:0,unconfirmed:0,duplicate:0},hourly:h.issues,dayBars:priorCandidates.length,hourBars:bars.length,source:'1h'},sources:opts.sources||null,disclaimer:'PDH/PDL وPWH/PWL محسوبة من شموع الساعة المكتملة حسب إغلاق يوم نيويورك '+String(rollHour).padStart(2,'0')+':00، مع مراعاة التوقيت الصيفي. للمطابقة مع TradingView يجب توحيد رمز ومصدر الشموع وإعداد الجلسة (17:00 شائع في الفوركس، و00:00 مستخدم لمراجع ICT). لا تضمن الساعة وحدها تطابق مزودين مختلفين.'};
 }
 return Object.freeze({DAY,HOUR,normalize,aggregate,nyParts,nyDay,nyMidnight,nyWeek,sessionStart,priorProviderWeek,build});
 });

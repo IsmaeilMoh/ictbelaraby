@@ -2,7 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id), escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asDate=s=>{const d=new Date(s);return Number.isFinite(d.getTime())?d:null};
-const fmt=s=>{const d=asDate(s);return d?d.toLocaleString('ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}):'غير متاح'};
+const fmt=s=>{const d=asDate(s);return d?d.toLocaleString('ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short',hour12:true}):'غير متاح'};
 const money=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const reviewMistakes={none:'لا أخطاء مسجلة','early-entry':'دخول مبكر','moved-stop':'تحريك الوقف','over-risk':'مخاطرة زائدة',news:'تجاهل خبر','early-exit':'خروج مبكر',revenge:'تداول انتقامي',other:'خطأ آخر'};
 const reviewAdherence={unreviewed:'غير مقيّم',yes:'ملتزم',partial:'التزام جزئي',no:'لم ألتزم'};

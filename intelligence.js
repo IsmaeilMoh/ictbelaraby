@@ -13,7 +13,7 @@ const checks=[['sweep','تأكدت من سحب السيولة على الشار�
 const stored=(key,fallback)=>{try{const x=JSON.parse(localStorage.getItem(key));return x??fallback}catch{return fallback}};
 const setStored=(key,x)=>{try{localStorage.setItem(key,JSON.stringify(x));return true}catch{return false}};
 const reviewKey='ict-phase2-radar-v1',historyKey='ict-phase2-reactions-v1';
-const when=x=>{const d=new Date(x);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ar-u-nu-latn',{dateStyle:'short',timeStyle:'short'}).format(d):'غير متاح'};
+const when=x=>{const d=new Date(x);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ar-u-nu-latn',{dateStyle:'short',timeStyle:'short',hour12:true}).format(d):'غير متاح'};
 const elapsed=x=>{const t=Date.parse(x);return Number.isFinite(t)?Date.now()-t:Infinity};
 const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:5}).format(n);
 const chart=s=>`https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s)}`;

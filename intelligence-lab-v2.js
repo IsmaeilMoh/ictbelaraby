@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
-const date=s=>{const d=Date.parse(s);return Number.isFinite(d)?new Date(d).toLocaleString('ar-PS',{dateStyle:'short',timeStyle:'short'}):'غير معروف'};
+const date=s=>{const d=Date.parse(s);return Number.isFinite(d)?new Date(d).toLocaleString('ar-PS',{dateStyle:'short',timeStyle:'short',hour12:true}):'غير معروف'};
 const age=s=>{const t=Date.parse(s);return Number.isFinite(t)?Math.max(0,Date.now()-t)/60000:Infinity};
 const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
 const same=(a,b)=>a&&b&&a.date===b.date;
