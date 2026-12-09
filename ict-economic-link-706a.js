@@ -18,7 +18,7 @@ function match(event,raw,frameMs){if(!event||!event.when)return {status:'unknown
  const before=byStart.get(eventStart-frameMs)||null,during=byStart.get(eventStart)||null,after=byStart.get(eventStart+frameMs)||null;
  return {status:before&&during&&after?'linked':completed.length?'gap':'insufficient-history',before,during,after};}
 
-function zone(ts,timezone){const d=new Date(ts);if(!Number.isFinite(d.getTime()))return 'وقت غير صالح';return new Intl.DateTimeFormat('ar-EG',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
+function zone(ts,timezone){const d=new Date(ts);if(!Number.isFinite(d.getTime()))return 'وقت غير صالح';return new Intl.DateTimeFormat('ar-EG',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}).format(d)}
 function timeLabel(ts){return 'نيويورك: '+zone(ts,'America/New_York')+' | فلسطين: '+zone(ts,'Asia/Gaza')}
 function meaningfulEvent(event){return !!event&&!!event.when&&!!event.title}
 // The calendar producer groups its weekly snapshots by Asia/Gaza dates.

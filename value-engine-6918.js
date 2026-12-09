@@ -6,7 +6,7 @@ const F=(n,d=2)=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumFracti
 const num=v=>v===''||v===null||v===undefined?NaN:Number(v);
 const now=()=>Date.now(),age=v=>{let t=Date.parse(v||'');return Number.isFinite(t)?(now()-t)/3600000:NaN};
 const ageLabel=(h)=>!Number.isFinite(h)?'وقت المصدر غير متاح':h<-.083?'توقيت المصدر غير صالح':h<1?'أقل من ساعة':h<24?`${F(h,1)} ساعة`:`${F(h/24,1)} يوم`;
-const dated=(v)=>{const t=Date.parse(v||'');return Number.isFinite(t)?new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'غير معروف'};
+const dated=(v)=>{const t=Date.parse(v||'');return Number.isFinite(t)?new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short',hour12:true}):'غير معروف'};
 const key='ict-value-6918';
 const defaultState={watch:['XAUUSD','EURUSD','NAS100'],newsAsset:'XAUUSD',newsHorizon:72,studyDraft:'',studyAsset:'XAUUSD',studyRule:'',studyInvalidation:'',studyEvidence:'',studyOutcome:'',studyUpdated:''};
 const watchSymbol=/^[A-Z0-9][A-Z0-9._-]{0,34}$/;

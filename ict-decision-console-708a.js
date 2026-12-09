@@ -82,7 +82,7 @@ function showReferenceQuotes(res){
   clearTimeout(expires);
   res.updateCardQuotes(quote);
   streamStatus.textContent=quote?label:unavailable;
-  streamPrice.textContent=quote?res.symbol+' · Bid '+money(quote.bid)+' | Ask '+money(quote.ask)+' · '+new Date(quote.at).toISOString():'';
+  streamPrice.textContent=quote?res.symbol+' · Bid '+money(quote.bid)+' | Ask '+money(quote.ask)+' · '+labelTime(quote.at,'UTC')+' UTC':'';
   if(quote)expires=setTimeout(()=>{
    streamPrice.textContent='';
    streamStatus.textContent=unavailable;
@@ -128,7 +128,7 @@ function showEntryStream(res,news){
     if(now-lastPaint>=250){
      lastPaint=now;
      res.updateCardQuotes(quote);
-     streamPrice.textContent=res.symbol+' · Bid '+money(quote.bid)+' | Ask '+money(quote.ask)+' · '+new Date(quote.at).toISOString();
+     streamPrice.textContent=res.symbol+' · Bid '+money(quote.bid)+' | Ask '+money(quote.ask)+' · '+labelTime(quote.at,'UTC')+' UTC';
     }
     const message='تدفق '+feedLabel+' متصل. '+ready+' القراءة مرجعية ولا تؤكد تنفيذ أمر.';
     if(streamStatus.textContent!==message)streamStatus.textContent=message;
@@ -146,7 +146,7 @@ function showEntryStream(res,news){
      const row=document.createElement('li');
      row.textContent=[label,res.symbol,res.frame+' د',event.plan.side,'السعر '+money(event.price),
       'الدخول '+money(event.plan.entry),'الوقف '+money(event.plan.stop),'الهدف '+money(event.plan.target),
-      new Date(event.quote.at).toISOString()].join(' · ');
+      labelTime(event.quote.at,'UTC')+' UTC'].join(' · ');
      streamEvents.prepend(row);
      if(streamEvents.children.length>6)streamEvents.lastElementChild.remove();
     }
@@ -156,7 +156,7 @@ function showEntryStream(res,news){
   if(!stream)closeStream('التدفق اللحظي غير متاح في هذا المتصفح.');
  }catch{closeStream('تعذّر بدء تدفق الأسعار؛ أعد الفحص لاحقًا.')}
 }
-function labelTime(ts,zone){return new Intl.DateTimeFormat('ar-EG',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ts))}
+function labelTime(ts,zone){return new Intl.DateTimeFormat('ar-EG',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(ts))}
 function dual(t){return 'نيويورك: '+labelTime(t,'America/New_York')+' | فلسطين: '+labelTime(t,'Asia/Gaza')}
 function money(n){return Number.isFinite(n)?n.toLocaleString('en-US',Math.abs(n)<0.01?{maximumSignificantDigits:10}:{maximumFractionDigits:6}):'غير متاح'}
 function node(tag,value,parent,cls){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=value;parent.append(e);return e}
@@ -482,7 +482,7 @@ function writeCardQuote({element,plan,risk},market,quote){
  element.textContent=[
   'المسافة الحالية إلى الدخول · '+distance.toFixed(2)+'R '+relative,
   (buy?'Ask ':'Bid ')+money(price),market==='crypto'?'Bybit':'Biquote',
-  new Date(quote.at).toISOString().slice(0,19).replace('T',' ')+' UTC'
+  labelTime(quote.at,'UTC')+' UTC'
  ].join(' · ');
 }
 function updateCardQuoteRows(rows,market,quote){

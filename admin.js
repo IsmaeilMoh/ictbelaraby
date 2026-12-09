@@ -1,3 +1,8 @@
+function publicationDate(value){
+ if(!value || /^\d{4}-\d{2}-\d{2}$/.test(value))return value||'';
+ const date=new Date(value);
+ return Number.isFinite(date.getTime())?date.toLocaleString('ar-u-nu-latn',{dateStyle:'short',timeStyle:'short',hour12:true}):'';
+}
 "use strict";
 const $=id=>document.getElementById(id);
 const OWNER='IsmaeilMoh',REPO='ictbelaraby',BRANCH='main';
@@ -18,7 +23,7 @@ function renderExisting(){
  const all=[...posts.analysis.map((x,i)=>({...x,kind:'analysis',index:i})),...posts.signal.map((x,i)=>({...x,kind:'signal',index:i}))]
    .sort((a,b)=>(Date.parse(b.published_at||b.date||0)||0)-(Date.parse(a.published_at||a.date||0)||0))
    .filter(p=>(filter==='all'||p.kind===filter)&&(!query||[p.title,p.asset,p.pair,p.entry,p.summary].some(v=>String(v||'').toLocaleLowerCase().includes(query))));
- $('existing-posts').innerHTML=all.map(p=>`<div class="admin-post"><div class="admin-post-main"><b>${escape(p.title||p.pair||p.asset||'منشور')}</b><small>${p.kind==='analysis'?'تحليل':'توصية'} • ${escape((p.published_at||p.date||'').slice(0,16))}${p.sample?' • نموذج':''}</small></div><div class="admin-post-buttons"><button type="button" class="secondary" data-edit="${p.kind}:${p.index}" ${deleting?'disabled':''}>تحرير</button><button type="button" class="admin-danger" data-delete="${p.kind}:${p.index}" ${deleting?'disabled':''} aria-label="حذف ${p.kind==='analysis'?'تحليل':'توصية'} ${escape(p.title||p.pair||p.asset||'')}">حذف</button></div></div>`).join('')||'<p class="admin-help">لا توجد منشورات مطابقة.</p>';
+ $('existing-posts').innerHTML=all.map(p=>`<div class="admin-post"><div class="admin-post-main"><b>${escape(p.title||p.pair||p.asset||'منشور')}</b><small>${p.kind==='analysis'?'تحليل':'توصية'} • ${escape(publicationDate(p.published_at||p.date))}${p.sample?' • نموذج':''}</small></div><div class="admin-post-buttons"><button type="button" class="secondary" data-edit="${p.kind}:${p.index}" ${deleting?'disabled':''}>تحرير</button><button type="button" class="admin-danger" data-delete="${p.kind}:${p.index}" ${deleting?'disabled':''} aria-label="حذف ${p.kind==='analysis'?'تحليل':'توصية'} ${escape(p.title||p.pair||p.asset||'')}">حذف</button></div></div>`).join('')||'<p class="admin-help">لا توجد منشورات مطابقة.</p>';
 }
 async function deletePost(kind,index){
  if(deleting)return;
@@ -145,7 +150,7 @@ async function studioHealth(){
     const data=await response.json();if(!data||typeof data!=='object'||Array.isArray(data))throw Error('بنية JSON غير متوقعة');
     const timestamp=safeDate(data.updatedAt||data.updated_at||data.generatedAt||data.generated_at);
     let code='unknown',summary='وقت التحديث غير متاح';
-    if(timestamp!==null){const age=(Date.now()-timestamp)/3600000;code=age>feed.hours?'stale':'fresh';summary='آخر تحديث: '+new Date(timestamp).toLocaleString('ar-u-nu-latn',{dateStyle:'short',timeStyle:'short'});if(age< -1){code='unknown';summary+=' (وقت مستقبلي يحتاج مراجعة)'}}
+    if(timestamp!==null){const age=(Date.now()-timestamp)/3600000;code=age>feed.hours?'stale':'fresh';summary='آخر تحديث: '+new Date(timestamp).toLocaleString('ar-u-nu-latn',{dateStyle:'short',timeStyle:'short',hour12:true});if(age< -1){code='unknown';summary+=' (وقت مستقبلي يحتاج مراجعة)'}}
     if(feed.items&&Array.isArray(data[feed.items]))summary+=' · عناصر: '+data[feed.items].length;
     if(data.status==='pending_first_update')code='unknown';
     return {...feed,code,summary};

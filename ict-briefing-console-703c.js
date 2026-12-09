@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),market=$('ict-3c-market'),symbol=$('ict-3c-symbol'),roll=$('ict-3c-roll'),run=$('ict-3c-run'),monitor=$('ict-3c-monitor'),permission=$('ict-3c-permission'),exportBtn=$('ict-3c-export'),status=$('ict-3c-status'),output=$('ict-3c-output'),historyEl=$('ict-3c-history');
 const CRYPTO=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT'],KEY='ict-briefing-3c-archive-v1';let busy=false,timer=null,current=null,records=[];
 const engine=window.ICTBriefingEngine,ctxEngine=window.ICTContextEngine,scenarioEngine=window.ICTScenarioEngine,structureEngine=window.ICTStructureEngine,publicMarkets=window.ICTPublicMarkets,bybit=window.ICTLiveFeed;
-function when(t){return window.ICTMarketTimes?.format(t)||new Intl.DateTimeFormat('ar',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'}).format(new Date(t))}
+function when(t){return window.ICTMarketTimes?.format(t)||new Intl.DateTimeFormat('ar',{dateStyle:'medium',timeStyle:'short',hour12:true,timeZone:'America/New_York'}).format(new Date(t))}
 function number(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:6})}
 function line(parent,tag,txt,cls){const element=document.createElement(tag);if(cls)element.className=cls;element.textContent=txt;parent.append(element);return element}
 function state(message,level='info'){status.textContent=message;status.dataset.level=level}

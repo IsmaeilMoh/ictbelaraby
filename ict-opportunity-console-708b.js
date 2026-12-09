@@ -2,7 +2,7 @@
 (function(){'use strict';const root=document.getElementById('ict-decision-8a'),area=document.getElementById('dc-lifecycle');if(!root||!area)return;
 const engine=window.ICTOpportunityLifecycle708B,storeKey='ict-8b-opportunities-v1',cap=80;const $=id=>document.getElementById(id),status=$('dc-tracker-status'),candidates=$('dc-tracker-candidates'),records=$('dc-tracker-records'),statsEl=$('dc-tracker-stats'),exportBtn=$('dc-tracker-export'),clearBtn=$('dc-tracker-clear');
 function elem(tag,text,parent,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.append(e);return e}
-function local(t){if(!Number.isFinite(t))return '—';const f=zone=>new Intl.DateTimeFormat('ar-EG',{timeZone:zone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t));return 'نيويورك '+f('America/New_York')+' · فلسطين '+f('Asia/Gaza')}
+function local(t){if(!Number.isFinite(t))return '—';const f=zone=>new Intl.DateTimeFormat('ar-EG',{timeZone:zone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(t));return 'نيويورك '+f('America/New_York')+' · فلسطين '+f('Asia/Gaza')}
 function number(x){return Number.isFinite(x)?Number(x).toLocaleString('en-US',{maximumFractionDigits:6}):'—'}
 function stored(){try{const arr=JSON.parse(localStorage.getItem(storeKey)||'[]');return Array.isArray(arr)?arr:[]}catch{return []}}
 const traditional=window.ICTPublicMarkets;

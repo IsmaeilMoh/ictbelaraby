@@ -4,7 +4,7 @@ const el=id=>document.getElementById(id),market=el('ict-3b-market'),symbol=el('i
 const deps=()=>({c:window.ICTContextEngine,s:window.ICTStructureEngine,e:window.ICTScenarioEngine,p:window.ICTPublicMarkets,b:window.ICTLiveFeed});
 const roll=document.getElementById('ict-3b-roll');
 let busy=false;const crypto=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT'];
-function when(x){return window.ICTMarketTimes?.format(x)||new Date(x).toLocaleString('ar',{timeZone:'Asia/Gaza'})}
+function when(x){return window.ICTMarketTimes?.format(x)||new Date(x).toLocaleString('ar',{timeZone:'Asia/Gaza',hour12:true})}
 function fmt(x){return Number(x).toLocaleString('en-US',{maximumFractionDigits:6})}
 function notice(t,kind='info'){status.textContent=t;status.dataset.level=kind}
 function fill(){symbol.replaceChildren();const {p}=deps();const list=market.value==='crypto'?crypto:p?.MARKETS?.[market.value]?.map(v=>v[0])||[];for(const s of list){const o=document.createElement('option');o.value=s;o.textContent=s;symbol.append(o)}result.replaceChildren();notice('اختر الأصل واضغط «تكوين السيناريوهات»؛ لا يوجد جلب تلقائي.');}

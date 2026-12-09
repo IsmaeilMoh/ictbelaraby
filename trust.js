@@ -10,7 +10,7 @@ const definitions=[
  {file:'agenda.json',name:'الأجندة المرجعية',kind:'agenda',ttl:null,source:'بيانات مرجعية ثابتة؛ لا تمثل تحديثًا لحظيًا'}
 ];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=t=>{if(!Number.isFinite(t))return 'غير متاح';return new Intl.DateTimeFormat('ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}).format(new Date(t))};
+const fmt=t=>{if(!Number.isFinite(t))return 'غير متاح';return new Intl.DateTimeFormat('ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short',hour12:true}).format(new Date(t))};
 const human=ms=>!Number.isFinite(ms)?'غير معروف':ms<60000?`${Math.max(0,Math.floor(ms/1000))} ثانية`:ms<3600000?`${Math.round(ms/60000)} دقيقة`:`${Math.round(ms/3600000)} ساعة`;
 function inspect(config,payload,received){const result={name:config.name,file:config.file,source:config.source,ok:false,status:'error',count:null,updated:null,ms:received,error:''};let items=[];
  if(config.kind==='movers'){items=Array.isArray(payload?.items)?payload.items:[];result.updated=Date.parse(payload?.updatedAt||'');const valid=items.filter(x=>x&&typeof x.symbol==='string'&&Number.isFinite(Number(x.change))&&x.quotedAt&&Number.isFinite(Date.parse(x.quotedAt)));if(!valid.length){result.error='لا توجد صفوف أسعار صالحة';return result}result.count=valid.length;}

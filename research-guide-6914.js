@@ -6,7 +6,7 @@
  if(!bridge){console.warn('Research bridge unavailable');return;}
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const metric=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
- const iso=t=>Number.isFinite(Date.parse(t))?new Date(t).toISOString().replace('T',' ').slice(0,16)+' UTC':'غير محدد';
+ const iso=t=>Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('ar-u-nu-latn',{timeZone:'UTC',dateStyle:'short',timeStyle:'short',hour12:true})+' UTC':'غير محدد';
  const REVIEW_KEY='ict-research-replay-audit-v2';
  let copyText='', lastSignature='', lastAuditKey='', auditResults=null, storedNotes=readNotes();
  function readNotes(){try{const d=JSON.parse(localStorage.getItem(REVIEW_KEY)||'[]');return Array.isArray(d)?d.filter(x=>x&&typeof x.asset==='string'&&typeof x.time==='string'&&typeof x.view==='string').slice(0,150):[];}catch{return [];}}

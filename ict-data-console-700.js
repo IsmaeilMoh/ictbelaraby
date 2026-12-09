@@ -13,11 +13,11 @@ for(const [k,label] of [['usable','سليم بشروط'],['limited','بحاجة 
 for(const r of last){const card=node('article','ict-df-card'),head=node('div','ict-df-card-head');head.append(node('strong','',r.label||r.id));const badge=node('span','ict-df-badge ict-df-'+r.quality,ar[r.quality]||r.quality);head.append(badge);card.append(head);
 line(card,'عدد السجلات',r.count??0);line(card,'سجلات غير صالحة',r.invalidCount??0);if(r.staleCount)line(card,'سجلات متأخرة',r.staleCount);
 if(r.duplicateCount)line(card,'مكررة',r.duplicateCount);
-line(card,'آخر تحديث للملف',r.updatedAt?new Date(r.updatedAt).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'}):'غير موثق');
+line(card,'آخر تحديث للملف',r.updatedAt?new Date(r.updatedAt).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short',hour12:true}):'غير موثق');
 line(card,'المصدر',r.origin||'غير محدد');
 const problems=[...(r.issues||[])];for(const rec of r.records||[]){if(rec.invalid||rec.issues?.length)for(const i of rec.issues||[])if(!problems.some(p=>p.code===i.code))problems.push(i)}
 const details=node('details','ict-df-details');details.append(node('summary','',`ملاحظات الجودة (${problems.length})`));const list=node('ul');if(!problems.length)list.append(node('li','','لا توجد ملاحظات بنيوية في العينة المتاحة. هذا لا يضمن صحة المصدر أو ملاءمة التداول.'));else for(const p of problems.slice(0,16))list.append(node('li','',p.detail));if(problems.length>16)list.append(node('li','',`+ ${problems.length-16} ملاحظات أخرى في التقرير`));details.append(list);card.append(details);results.append(card)}
-status.textContent=`اكتمل فحص ${last.length} مصدرًا • ${new Date().toLocaleString('ar')}. التصنيف يعتمد على أوقات البيانات المنشورة وليس أسعار التنفيذ.`;
+status.textContent=`اكتمل فحص ${last.length} مصدرًا • ${new Date().toLocaleString('ar',{hour12:true})}. التصنيف يعتمد على أوقات البيانات المنشورة وليس أسعار التنفيذ.`;
 }
 const refresh=document.getElementById('ict-df-refresh'),exportBtn=document.getElementById('ict-df-export');
 refresh?.addEventListener('click',async()=>{refresh.disabled=true;status.textContent='جارٍ فحص مصادر البيانات المنشورة…';try{last=await api.checkAll({timeout:9000});render();exportBtn.disabled=false}catch(e){status.textContent='تعذر إكمال الفحص: '+(e.message||'خطأ غير معروف')}finally{refresh.disabled=false}});

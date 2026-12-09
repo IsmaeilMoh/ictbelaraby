@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const root=document.getElementById('asset-app'),assets=window.ICT_ASSETS||[],sym=document.body.dataset.asset;
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D=v=>{const d=new Date(v);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}).format(d):'غير متاح'};
+const D=v=>{const d=new Date(v);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short',hour12:true}).format(d):'غير متاح'};
 const H=v=>/^https:\/\/[^\s<>"']+$/i.test(String(v||''))?v:'#';
 const L= sym==='catalog'?'':'../';
 const URLS={prices:L+'market-movers.json',analyses:L+'analyses.json',recs:L+'recs.json',news:L+'news-live.json',calendar:L+'calendar-live.json'};

@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 const key='ict-asset-compare-6918';let selected=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))selected=saved.filter(valid).slice(0,4)}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(selected))}catch{}};
 const fresh=(s,max=6)=>{const t=Date.parse(s||'');const h=(Date.now()-t)/3600000;return Number.isFinite(h)&&h>=-.083&&h<max};
-const dt=s=>{const t=Date.parse(s||'');return Number.isFinite(t)?new Date(t).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}):'غير معروف'};
+const dt=s=>{const t=Date.parse(s||'');return Number.isFinite(t)?new Date(t).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short',hour12:true}):'غير معروف'};
 const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumFractionDigits:5}).format(n):'—';
 const list=v=>Array.isArray(v)?v:Array.isArray(v?.items)?v.items:[];
 const fetchJSON=async s=>{try{const r=await fetch('./'+s,{cache:'no-store'});if(!r.ok)throw Error(r.status);return await r.json()}catch{return null}};

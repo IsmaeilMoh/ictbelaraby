@@ -1,7 +1,7 @@
 /* ICT Academy 5B — interactive historical candles replay, client-only. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tz=new Intl.DateTimeFormat('ar-EG',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const tz=new Intl.DateTimeFormat('ar-EG',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true});
 let state=null,loading=false,loadSeq=0,currentKey='';
 const groups={crypto:[['BTCUSDT','BTCUSDT'],['ETHUSDT','ETHUSDT'],['SOLUSDT','SOLUSDT'],['XRPUSDT','XRPUSDT']],forex:[['EURUSD','EURUSD'],['GBPUSD','GBPUSD'],['USDJPY','USDJPY'],['NZDUSD','NZDUSD']],metals:[['XAUUSD','XAUUSD'],['XAGUSD','XAGUSD']],indices:[['NAS100','NAS100'],['US500','US500'],['US30','US30']],stocks:[['TSLA','TSLA'],['AAPL','AAPL'],['NVDA','NVDA']],energy:[['USOIL','USOIL'],['UKOIL','UKOIL']]};
 const frameOptions=[['1','1 دقيقة'],['5','5 دقائق'],['15','15 دقيقة'],['60','ساعة'],['240','4 ساعات']];

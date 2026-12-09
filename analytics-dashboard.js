@@ -44,7 +44,7 @@
   showBars('assets-chart',rec.ok||analyses.ok?count([...(rec.ok?recs:[]).map(x=>x.pair||x.asset),...(analyses.ok?analysis:[]).map(x=>x.asset)]):[]);
   showBars('analyses-chart',analyses.ok?count(analysis.map(x=>x.asset)):[]);
   showBars('news-chart',news.ok?count(articles.map(x=>x.tag||'اقتصاد')):[]);
-  $('content-time').textContent='آخر محاولة قراءة: '+new Intl.DateTimeFormat('ar',{dateStyle:'medium',timeStyle:'short'}).format(new Date())+' • البيانات المنشورة فقط';
+  $('content-time').textContent='آخر محاولة قراءة: '+new Intl.DateTimeFormat('ar',{dateStyle:'medium',timeStyle:'short',hour12:true}).format(new Date())+' • البيانات المنشورة فقط';
  }
  $('refresh').addEventListener('click',refresh);
  $('reset-consent').addEventListener('click',()=>{try{localStorage.removeItem(consentKey)}catch{}renderStatus();alert('تمت إعادة تعيين القرار المحلي. افتح صفحة أخرى أو أعد تحميل الموقع لتظهر خيارات الموافقة من جديد. إذا كانت أداة القياس قد بدأت في هذه الصفحة، أعد التحميل لإيقافها.');});
