@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-09T14:05:01.226277Z",
+  "checkedAt": "2026-12-09T16:58:14.551786Z",
   "thisWeek": {
-    "ok": true,
-    "count": 105,
-    "coverage": "full"
+    "ok": false,
+    "error": "HTTP Error 429: Too Many Requests"
   },
   "nextWeek": {
     "ok": true,
