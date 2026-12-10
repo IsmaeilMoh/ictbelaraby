@@ -535,12 +535,14 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
   if(!evidence||evidence.alignment[1]==='unavailable')missing.push('الأربع ساعات');
   if(!evidence||evidence.alignment[2]==='unavailable'){
    const reason={missing:'لا توجد شموع مكتملة',stale:'آخر شمعة متأخرة',insufficient:'السجل المتصل غير كافٍ'}[evidence?.dailyUnavailableReason];
-   missing.push(reason?'اليومي ('+reason+')':'اليومي');
+   const count=Number.isInteger(evidence?.dailyUsableBars)?' · '+evidence.dailyUsableBars+' من '+evidence.dailyMinimum+' شمعة':'';
+   missing.push(reason?'اليومي ('+reason+count+')':'اليومي');
   }
   if(!evidence||evidence.hourlyLocation==='unavailable')missing.push('موقع السعر على الساعة');
   const reasons=[];
   if(evidence&&evidence.alignment[1]==='aligned')reasons.push('الأربع ساعات داعمة');
   if(evidence&&evidence.alignment[2]==='aligned')reasons.push('اليومي داعم');
+  if(evidence?.dailySource==='hourly-ny')reasons.push('اليومي من شموع الساعة · إغلاق نيويورك');
   if(evidence&&evidence.hourlyLocation===(o.side==='BUY'?'discount':'premium'))reasons.push('موقع الساعة مناسب');
   if(evidence?.fourHourZone)reasons.push('السعر داخل فجوة داعمة على الأربع ساعات');
   if(evidence?.alignment[1]==='opposed')reasons.push('الأربع ساعات معاكسة');
