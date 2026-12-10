@@ -79,7 +79,8 @@ function topDown(candidate, snapshots, price, dollar, news, now) {
   const hourNY=Number(nyHour.format(now));
   const external=daily.previousRange?.[buy?'high':'low'];
   return {alignment,dailyUnavailableReason:daily.reason||null,dailySource:daily.source||null,
-    dailyUsableBars:daily.usableBars??null,dailyMinimum:daily.minimum??null,hourlyLocation,fourHourZone:fourHourZone||null,score,
+    dailyUsableBars:daily.usableBars??null,dailyMinimum:daily.minimum??null,
+    dailyFallback:daily.fallback||null,hourlyLocation,fourHourZone:fourHourZone||null,score,
     dailyExternal:Number.isFinite(external)?{level:external,ahead:buy?external>price:external<price}:null,
     dollar, calendar:news.covered?(rules.nearNews(news.events,candidate.market,candidate.symbol,now).length?'near-event':'clear'):'unavailable',
     killZone:hourNY>=2&&hourNY<5?'London':hourNY>=7&&hourNY<10?'New York':null,
@@ -110,7 +111,10 @@ function forexDailyFromHourly(hourly,now){
   const {open,high,low,close}=context.aggregate(bars);
   daily.push({start:stamp,open,high,low,close,confirmed:true});
  }
- if(daily.at(-1)?.start!==latestCompleted)return {direction:'unavailable',reason:'stale'};
+ if(daily.at(-1)?.start!==latestCompleted){
+  const key=new Date(latestCompleted).toISOString().slice(0,10);
+  return {direction:'unavailable',reason:'incomplete-session',hours:groups.get(key)?.length??0};
+ }
  return directionReader(daily,'D','forex')(latestCompleted+day);
 }
 
@@ -126,6 +130,8 @@ function scanContext(data,now,market){
  else if(market==='forex'&&context){
   const fallback=forexDailyFromHourly(hourly,now);
   if(fallback.direction!=='unavailable')snapshots[2]={...fallback,source:'hourly-ny'};
+  else snapshots[2]={...nativeDaily,fallback:{reason:fallback.reason,hours:fallback.hours,
+    usableBars:fallback.usableBars,minimum:fallback.minimum}};
  }
  return {entry,snapshots};
 }

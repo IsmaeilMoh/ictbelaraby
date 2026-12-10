@@ -549,6 +549,12 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
   const coverage=window.ICTTopDownContext?.coverage(evidence);
   const score=coverage==='complete'?'قوة السياق '+evidence.score+'/5':coverage==='partial'?'سياق جزئي':'قوة السياق غير متاحة';
   node('small',[score,...reasons,...(missing.length?['بيانات غير متاحة: '+missing.join('، ')]:[])].join(' · '),reasonValue,'dc-context-score');
+  const fallback=evidence?.dailyFallback;
+  if(fallback){
+   const detail=fallback.reason==='incomplete-session'?'آخر جلسة مكتملة زمنيًا غير قابلة للتجميع ('+fallback.hours+' من 24 شمعة ساعة)':
+    Number.isInteger(fallback.usableBars)?fallback.usableBars+' من '+fallback.minimum+' جلسة يومية متصلة':'تعذّر بناء سجل يومي صالح';
+   node('small','البديل من شموع الساعة: '+detail,reasonValue);
+  }
  }
  if(o.smt?.status==='matched'){
   const peers=(o.smt.matches||[o.smt]).map(item=>item.symbol).join('، ');
@@ -964,8 +970,9 @@ async function scanBatch(){
  const visibleAssets=new Map();
  const updateAssetCards=(asset,cards)=>{
   const [visible]=api.latestByAsset(cards.filter(matchesFilter).map(item=>item.opportunity));
-  for(const item of cards)item.element.hidden=item.opportunity!==visible;
-  if(visible)visibleAssets.set(asset,visible);
+  const displayed=cards.find(item=>item.opportunity===visible);
+  for(const item of cards)item.element.hidden=item!==displayed;
+  if(displayed)visibleAssets.set(asset,displayed);
   else visibleAssets.delete(asset);
  };
  const updateFilterStatus=()=>{
@@ -980,19 +987,19 @@ async function scanBatch(){
   let order=[...cardsByAsset.keys()];
   if(values)order=live.rankByTradingActivity(order,values);
   if(sortFilter.value==='newest'){
-   const formedAt=asset=>visibleAssets.get(asset)?.formedAt??0;
+   const formedAt=asset=>visibleAssets.get(asset)?.opportunity.formedAt??0;
    order.sort((a,b)=>formedAt(b)-formedAt(a));
   }
   if(metric==='context'&&window.ICTTopDownContext){
-   order.sort((a,b)=>window.ICTTopDownContext.compare(visibleAssets.get(a)?.topDown,visibleAssets.get(b)?.topDown));
+   order.sort((a,b)=>window.ICTTopDownContext.compare(visibleAssets.get(a)?.opportunity.topDown,visibleAssets.get(b)?.opportunity.topDown));
   }
   for(const asset of order)for(const item of cardsByAsset.get(asset))results.append(item.element);
   if(metric==='context'){
    const assess=window.ICTTopDownContext?.coverage;
    const visible=[...visibleAssets.values()];
    const eligible=visible.filter(plan=>plan.frame==='15');
-   const complete=eligible.filter(plan=>assess?.(plan.topDown)==='complete').length;
-   const partial=eligible.filter(plan=>assess?.(plan.topDown)==='partial').length;
+   const complete=eligible.filter(item=>assess?.(item.opportunity.topDown)==='complete').length;
+   const partial=eligible.filter(item=>assess?.(item.opportunity.topDown)==='partial').length;
    sortStatus.textContent='السياق المكتمل: '+complete+' · الجزئي: '+partial+' · غير متاح: '+(eligible.length-complete-partial)+
     (visible.length>eligible.length?' · أطر أخرى: '+(visible.length-eligible.length):'')+' · درجة السياق تُحسب على 15 دقيقة.';
    return;
