@@ -4,7 +4,7 @@
 'use strict';
 const FRAME_MS=Object.freeze({'1':60000,'5':300000,'15':900000,'60':3600000,'240':14400000,D:86400000,'1min':60000,'5min':300000,'15min':900000,'1h':3600000,'4h':14400000,'1day':86400000});
 const EPS=1e-10;
-function normalize(candles,frame,now=Date.now()){
+function normalize(candles,frame,now=Date.now(),connected){
  const ms=FRAME_MS[String(frame)];if(!ms)throw Error('إطار زمني غير مدعوم');if(!Array.isArray(candles))throw Error('بيانات الشموع غير صالحة');
  const rows=[];let rejected=0,unconfirmed=0,duplicates=0;const seen=new Set();
  for(const r of candles){const t=Number(r?.start),o=Number(r?.open),h=Number(r?.high),l=Number(r?.low),c=Number(r?.close);
@@ -14,13 +14,13 @@ function normalize(candles,frame,now=Date.now()){
  }
  rows.sort((a,b)=>a.start-b.start);
  const gaps=[];const segments=[];let offset=0;
- for(let i=1;i<rows.length;i++)if(rows[i].start-rows[i-1].start!==ms){const diff=rows[i].start-rows[i-1].start;gaps.push({before:rows[i-1].start,after:rows[i].start,intervals:diff>ms?Math.floor(diff/ms)-1:0});segments.push(rows.slice(offset,i));offset=i}
+ for(let i=1;i<rows.length;i++)if(rows[i].start-rows[i-1].start!==ms&&!connected?.(rows[i-1].start,rows[i].start)){const diff=rows[i].start-rows[i-1].start;gaps.push({before:rows[i-1].start,after:rows[i].start,intervals:diff>ms?Math.floor(diff/ms)-1:0});segments.push(rows.slice(offset,i));offset=i}
  if(rows.length)segments.push(rows.slice(offset));
  return {rows,segments,gaps,rejected,unconfirmed,duplicates,intervalMs:ms};
 }
 function analyze(candles,frame,opts={}){
  const pivot=Number(opts.pivot??2),now=Number.isFinite(opts.now)?opts.now:Date.now();if(!Number.isInteger(pivot)||pivot<2||pivot>5)throw Error('نافذة القمم غير صالحة');
- const input=normalize(candles,frame,now),minBars=Math.max(18,pivot*4+7);
+ const input=normalize(candles,frame,now,opts.connected),minBars=Math.max(18,pivot*4+7);
  if(input.rows.length<minBars&&!opts.allowInsufficient)throw Error('بيانات غير كافية: نحتاج '+minBars+' شمعة مكتملة على الأقل');
  const latest=input.segments.at(-1)||[],events=[],zones=[],pivots=[];
  // A break must be decided against a previously confirmed pivot (never future candles).

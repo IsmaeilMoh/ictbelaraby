@@ -533,7 +533,10 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
   const evidence=o.topDown;
   const missing=[];
   if(!evidence||evidence.alignment[1]==='unavailable')missing.push('الأربع ساعات');
-  if(!evidence||evidence.alignment[2]==='unavailable')missing.push('اليومي');
+  if(!evidence||evidence.alignment[2]==='unavailable'){
+   const reason={missing:'لا توجد شموع مكتملة',stale:'آخر شمعة متأخرة',insufficient:'السجل المتصل غير كافٍ'}[evidence?.dailyUnavailableReason];
+   missing.push(reason?'اليومي ('+reason+')':'اليومي');
+  }
   if(!evidence||evidence.hourlyLocation==='unavailable')missing.push('موقع السعر على الساعة');
   const reasons=[];
   if(evidence&&evidence.alignment[1]==='aligned')reasons.push('الأربع ساعات داعمة');
@@ -837,7 +840,7 @@ async function inspectContract(market,contract,tf,{entryBars,hourly,higherCandle
    const core=window.ICTTopDownContext;
    if(loadDaily)weeklyDaily=await loadDaily();
    const data={entryBars,hourly,weeklyDaily};
-   const snapshot=core?.scanContext(data,now);
+   const snapshot=core?.scanContext(data,now,market);
    if(snapshot){
     const calendar={events:news.events,covered:econ.scheduleCovers(news.parts||[],now)};
     for(const plan of res.opportunities)plan.topDown=core.topDown(plan,snapshot.snapshots,snapshot.entry.close,'unavailable',calendar,now);
@@ -982,10 +985,11 @@ async function scanBatch(){
   if(metric==='context'){
    const assess=window.ICTTopDownContext?.coverage;
    const visible=[...visibleAssets.values()];
-   const complete=visible.filter(plan=>assess?.(plan.topDown)==='complete').length;
-   const partial=visible.filter(plan=>assess?.(plan.topDown)==='partial').length;
-   sortStatus.textContent='السياق المكتمل: '+complete+' · الجزئي: '+partial+' · غير متاح: '+(visible.length-complete-partial)+
-    ' · الدرجة للفرص ذات السياق المكتمل.';
+   const eligible=visible.filter(plan=>plan.frame==='15');
+   const complete=eligible.filter(plan=>assess?.(plan.topDown)==='complete').length;
+   const partial=eligible.filter(plan=>assess?.(plan.topDown)==='partial').length;
+   sortStatus.textContent='السياق المكتمل: '+complete+' · الجزئي: '+partial+' · غير متاح: '+(eligible.length-complete-partial)+
+    (visible.length>eligible.length?' · أطر أخرى: '+(visible.length-eligible.length):'')+' · درجة السياق تُحسب على 15 دقيقة.';
    return;
   }
   if(!label){sortStatus.textContent='';return;}

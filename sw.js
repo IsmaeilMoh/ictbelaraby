@@ -1,9 +1,9 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-10-complete-context';
+const CACHE='ict-shell-2026-12-10-daily-continuity';
 const PREFIX='ict-shell-';
 const CORE=[
- "./ict-top-down-context.js?v=complete-context",
- "./ict-top-down-observation.js?v=context-sort",
+ "./ict-top-down-context.js?v=daily-continuity",
+ "./ict-top-down-observation.js?v=daily-continuity",
  "./ict-top-down-report.js?v=1",
  "./assets/candlestick-hero.webp",
  "./chime-neumorphism-preview.css?v=dark-only",
@@ -87,7 +87,7 @@ const CORE=[
  "./ict-context-engine-703a.js?v=12-hour",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=dark-only",
- "./ict-decision-console-708a.js?v=complete-context",
+ "./ict-decision-console-708a.js?v=daily-continuity",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=crypto-smt-both-references",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",
@@ -142,7 +142,7 @@ const CORE=[
  "./ict-signal-engine-702e.js?v=7.0.53-audit",
  "./ict-structure-console-702d.css",
  "./ict-structure-console-702d.js",
- "./ict-structure-engine-702d.js?v=7.0.43-model-results",
+ "./ict-structure-engine-702d.js?v=daily-continuity",
  "./ict-tools-deeplink-7011.js",
  "./ict-tools-directory.js?v=7.0.59-short-directory",
  "./ict-tools-entry-7011.css",

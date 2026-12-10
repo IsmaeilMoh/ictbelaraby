@@ -20,24 +20,39 @@ function fourHourCandles(hourly) {
   return result;
 }
 
-function directionReader(series, frame) {
+function forexDailyConnected(previous,current){
+ const day=structure.FRAME_MS.D;
+ const gap=current-previous;
+ if(gap<=day||gap>3*day||gap%day!==0)return false;
+ for(let time=previous+day;time<current;time+=day){
+  const weekday=new Date(time).getUTCDay();
+  if(weekday!==0&&weekday!==6)return false;
+ }
+ return true;
+}
+
+function directionReader(series, frame, market) {
   const width = structure.FRAME_MS[frame];
+  const connected=frame==='D'&&market==='forex'?forexDailyConnected:undefined;
   let end = 0;
   let analyzedEnd = -1;
   let snapshot;
   return now => {
     while (end < series.length && series[end].start + width <= now) end++;
     const latest = series[end - 1];
-    if (!latest || now - (latest.start + width) >= width) return {direction:'unavailable'};
+    if(!latest)return {direction:'unavailable',reason:'missing'};
+    const expected=Math.floor((now-latest.start)/width)*width+latest.start-width;
+    if(expected>latest.start && !connected?.(latest.start,expected+width))
+      return {direction:'unavailable',reason:'stale'};
     if (end !== analyzedEnd) {
-      const analysis = structure.analyze(series.slice(Math.max(0, end - 120), end), frame,
-        {now, allowInsufficient: true});
-      const event = analysis.events.findLast(item => item.type === 'BOS' || item.type === 'MSS');
-      const direction = !analysis.eligible ? 'unavailable' :
-        event && latest.start - event.at < 24 * width ? event.direction : 'neutral';
-      snapshot={direction, range:analysis.eligible?analysis.range:null, zones:analysis.eligible?analysis.zones:[],
-        previousRange:{high:latest.high,low:latest.low}};
-      analyzedEnd = end;
+      const sample=series.slice(Math.max(0,end-120),end);
+      const analysis=structure.analyze(sample,frame,{now,allowInsufficient:true,connected});
+      const event=analysis.events.findLast(item=>item.type==='BOS'||item.type==='MSS');
+      const firstRecent=sample.at(-24)?.start??sample[0].start;
+      const direction=!analysis.eligible?'unavailable':event&&event.at>=firstRecent?event.direction:'neutral';
+      snapshot={direction,reason:analysis.eligible?null:'insufficient',range:analysis.eligible?analysis.range:null,
+        zones:analysis.eligible?analysis.zones:[],previousRange:{high:latest.high,low:latest.low}};
+      analyzedEnd=end;
     }
     return snapshot;
   };
@@ -63,7 +78,7 @@ function topDown(candidate, snapshots, price, dollar, news, now) {
     (hourlyLocation===(buy?'discount':'premium'))+Boolean(fourHourZone);
   const hourNY=Number(nyHour.format(now));
   const external=daily.previousRange?.[buy?'high':'low'];
-  return {alignment,hourlyLocation,fourHourZone:fourHourZone||null,score,
+  return {alignment,dailyUnavailableReason:daily.reason||null,hourlyLocation,fourHourZone:fourHourZone||null,score,
     dailyExternal:Number.isFinite(external)?{level:external,ahead:buy?external>price:external<price}:null,
     dollar, calendar:news.covered?(rules.nearNews(news.events,candidate.market,candidate.symbol,now).length?'near-event':'clear'):'unavailable',
     killZone:hourNY>=2&&hourNY<5?'London':hourNY>=7&&hourNY<10?'New York':null,
@@ -71,13 +86,13 @@ function topDown(candidate, snapshots, price, dollar, news, now) {
       fvgAt:candidate.modelType?null:candidate.modelEvidence[2]??null, formedAt:now}};
 }
 
-function scanContext(data,now){
+function scanContext(data,now,market){
  const clean=(rows,frame)=>structure.normalize(rows||[],frame,now).rows.map(bar=>({...bar,confirmed:true}));
  const entry=clean(data.entryBars,'15').at(-1);
  if(!entry||now>=entry.start+2*structure.FRAME_MS['15'])return null;
  const hourly=clean(data.hourly,'60');
  const snapshots=[hourly,fourHourCandles(hourly),clean(data.weeklyDaily,'D')]
-  .map((rows,i)=>directionReader(rows,['60','240','D'][i])(now));
+  .map((rows,i)=>directionReader(rows,['60','240','D'][i],market)(now));
  return {entry,snapshots};
 }
 
