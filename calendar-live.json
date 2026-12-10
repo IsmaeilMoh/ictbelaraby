@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:28:20.215309Z",
+  "updatedAt": "2026-12-10T10:59:16.165692Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -756,26 +756,6 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-10T09:03:00+00:00-CNY-M2 Money Supply y/y",
-      "title": "M2 Money Supply y/y",
-      "date": "2026-12-10T09:03:00Z",
-      "country": "CNY",
-      "impact": "Low",
-      "forecast": "7.1%",
-      "previous": "7.1%",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-10T09:03:00+00:00-CNY-New Loans",
-      "title": "New Loans",
-      "date": "2026-12-10T09:03:00Z",
-      "country": "CNY",
-      "impact": "Low",
-      "forecast": "220B",
-      "previous": "-100B",
-      "actual": "—"
-    },
-    {
       "id": "2026-12-10T10:15:00+00:00-EUR-Eurogroup Meetings",
       "title": "Eurogroup Meetings",
       "date": "2026-12-10T10:15:00Z",
@@ -963,6 +943,26 @@
       "impact": "Low",
       "forecast": "-0.2%",
       "previous": "1.2%",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-11T09:03:00+00:00-CNY-M2 Money Supply y/y",
+      "title": "M2 Money Supply y/y",
+      "date": "2026-12-11T09:03:00Z",
+      "country": "CNY",
+      "impact": "Low",
+      "forecast": "7.1%",
+      "previous": "7.1%",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-11T09:03:00+00:00-CNY-New Loans",
+      "title": "New Loans",
+      "date": "2026-12-11T09:03:00Z",
+      "country": "CNY",
+      "impact": "Low",
+      "forecast": "220B",
+      "previous": "-100B",
       "actual": "—"
     },
     {
