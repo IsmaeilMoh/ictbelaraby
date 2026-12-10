@@ -18,7 +18,7 @@
     return structure.normalize(raw||[],frame,now).rows.map(bar=>({...bar,confirmed:true}));
   }
 
-  function capture(result,data,news,snapshot=core.scanContext(data,result.checkedAt)){
+  function capture(result,data,news,snapshot=core.scanContext(data,result.checkedAt,result.market)){
     if(result.frame!=='15'||!result.opportunities.length)return;
     const now=result.checkedAt;
     if(!snapshot)return;
