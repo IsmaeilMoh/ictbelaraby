@@ -529,6 +529,21 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
  const why=node('div','',summary);
  node('dt','سبب الظهور',why);
  const reasonValue=node('dd',reason,why);
+ if(o.frame==='15'){
+  const evidence=o.topDown;
+  const missing=[];
+  if(!evidence||evidence.alignment[1]==='unavailable')missing.push('الأربع ساعات');
+  if(!evidence||evidence.alignment[2]==='unavailable')missing.push('اليومي');
+  if(!evidence||evidence.hourlyLocation==='unavailable')missing.push('موقع السعر على الساعة');
+  const reasons=[];
+  if(evidence&&evidence.alignment[1]==='aligned')reasons.push('الأربع ساعات داعمة');
+  if(evidence&&evidence.alignment[2]==='aligned')reasons.push('اليومي داعم');
+  if(evidence&&evidence.hourlyLocation===(o.side==='BUY'?'discount':'premium'))reasons.push('موقع الساعة مناسب');
+  if(evidence?.fourHourZone)reasons.push('السعر داخل فجوة داعمة على الأربع ساعات');
+  if(evidence?.alignment[1]==='opposed')reasons.push('الأربع ساعات معاكسة');
+  const score=evidence&&evidence.alignment[1]!=='unavailable'?'قوة السياق '+evidence.score+'/5':'قوة السياق غير متاحة';
+  node('small',[score,...reasons,...(missing.length?['بيانات غير متاحة: '+missing.join('، ')]:[])].join(' · '),reasonValue,'dc-context-score');
+ }
  if(o.smt?.status==='matched'){
   const peers=(o.smt.matches||[o.smt]).map(item=>item.symbol).join('، ');
   node('small','SMT '+(o.side==='BUY'?'صعودي':'هبوطي')+' مع '+peers,reasonValue);
@@ -817,9 +832,17 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
   structureEngine:structure,signalEngine:signal,contextEngine:context,scenarioEngine:scenario,advancedEngine:window.ICTAdvancedValidation4C4});
  if(weeklyDaily?.length&&!res.context?.priorWeek)res.providerWeek=context.priorProviderWeek(weeklyDaily,now,market);
  if(news.failures?.length)res.warnings.push('تعذر تحميل بعض الأجندات: '+news.failures.join('؛ '));
- if(!allModels){
-  try{window.ICTTopDownObservations?.capture(res,{entryBars,hourly,weeklyDaily},news)}
-  catch(error){console.info('Top-Down observation unavailable',error.message)}
+ if(!allModels&&tf==='15'&&res.opportunities.length){
+  try{
+   const core=window.ICTTopDownContext;
+   const data={entryBars,hourly,weeklyDaily};
+   const snapshot=core?.scanContext(data,now);
+   if(snapshot){
+    const calendar={events:news.events,covered:econ.scheduleCovers(news.parts||[],now)};
+    for(const plan of res.opportunities)plan.topDown=core.topDown(plan,snapshot.snapshots,snapshot.entry.close,'unavailable',calendar,now);
+   }
+   window.ICTTopDownObservations?.capture(res,data,news,snapshot);
+  }catch(error){console.info('Top-Down context unavailable',error.message)}
  }
  const selectedPhase=allModels?'':modelPhase.value;
  res.opportunities=res.opportunities.filter(plan=>{
@@ -898,7 +921,7 @@ async function scanBatch(){
   {value:'SELL',textContent:'بيع (SELL)'}
  ]);
  const smtFilter=makeSmtFilter(filters);
- const sortOptions=[{value:'newest',textContent:'أحدث نموذج أولًا'}];
+ const sortOptions=[{value:'context',textContent:'الأقوى حسب السياق (15 دقيقة)'},{value:'newest',textContent:'أحدث نموذج أولًا'}];
  const activityLabels={
   turnover:isCrypto?'قيمة التداول خلال 24 ساعة بالـ USDT':'قيمة التداول',
   volume:isCrypto?'حجم التداول خلال 24 ساعة بوحدات العملة الأساسية لكل عقد':'حجم التداول الفعلي في شموع الساعة المتاحة خلال آخر 24 ساعة',
@@ -950,7 +973,16 @@ async function scanBatch(){
    const formedAt=asset=>visibleAssets.get(asset)?.formedAt??0;
    order.sort((a,b)=>formedAt(b)-formedAt(a));
   }
+  if(metric==='context'&&window.ICTTopDownContext){
+   order.sort((a,b)=>window.ICTTopDownContext.compare(visibleAssets.get(a)?.topDown,visibleAssets.get(b)?.topDown));
+  }
   for(const asset of order)for(const item of cardsByAsset.get(asset))results.append(item.element);
+  if(metric==='context'){
+   const covered=[...visibleAssets.values()].filter(plan=>plan.topDown&&plan.topDown.alignment[1]!=='unavailable').length;
+   sortStatus.textContent=covered?'ترتيب بحثي حسب قوة السياق · التغطية '+covered+' من '+visibleAssets.size+' · النتائج دون درجة تظهر أخيرًا.'
+    :'درجة السياق تحتاج فرصة على إطار 15 دقيقة وبيانات الأربع ساعات. تُعرض النتائج بترتيب الفحص.';
+   return;
+  }
   if(!label){sortStatus.textContent='';return;}
   if(!activity){sortStatus.textContent='جارٍ جلب بيانات التداول من Bybit…';return;}
   const covered=[...visibleAssets.keys()].filter(asset=>values?.has(asset)).length;

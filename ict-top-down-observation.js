@@ -18,24 +18,20 @@
     return structure.normalize(raw||[],frame,now).rows.map(bar=>({...bar,confirmed:true}));
   }
 
-  function capture(result,data,news){
+  function capture(result,data,news,snapshot=core.scanContext(data,result.checkedAt)){
     if(result.frame!=='15'||!result.opportunities.length)return;
-    const now=result.checkedAt, closes=clean(data.entryBars,'15',now);
-    const last=closes.at(-1);
-    if(!last||now>=last.start+2*interval)return;
-    const formedAt=last.start+interval;
+    const now=result.checkedAt;
+    if(!snapshot)return;
+    const formedAt=snapshot.entry.start+interval;
     const fresh=result.opportunities.filter(plan=>plan.formedAt===formedAt&&plan.research?.phase==='observed'&&lifecycle.valid({...plan,frame:'15'}));
     if(!fresh.length)return;
     const rows=read(), keys=new Set(rows.map(row=>row.plan.key));
-    const hourly=clean(data.hourly,'60',now);
-    const snapshots=[hourly,core.fourHourCandles(hourly),clean(data.weeklyDaily,'D',now)]
-      .map((series,i)=>core.directionReader(series,['60','240','D'][i])(now));
     const calendar={events:news.events,covered:econ.scheduleCovers(news.parts||[],now)};
     for(const opportunity of fresh){
       const plan=lifecycle.create({...opportunity,frame:'15'},now,{researchOnly:true,maxBars:96,source:result.source});
       if(keys.has(plan.key))continue;
-      const evidence=core.topDown(opportunity,snapshots,last.close,'unavailable',calendar,now);
-      rows.unshift({plan,evidence,priority:evidence.alignment[1]==='aligned'&&evidence.score>=3,
+      const evidence=opportunity.topDown||core.topDown(opportunity,snapshot.snapshots,snapshot.entry.close,'unavailable',calendar,now);
+      rows.unshift({plan,evidence,priority:core.priority(evidence),
         rewardRisk:Math.abs((plan.target-plan.entry)/(plan.entry-plan.stop)),fine:{status:'pending'}});
       keys.add(plan.key);
     }
