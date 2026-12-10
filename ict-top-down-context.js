@@ -1,8 +1,8 @@
 (function(root,factory){
  'use strict';
- if(typeof module==='object'&&module.exports)module.exports=factory(require('./ict-structure-engine-702d.js'),require('./ict-decision-engine-708a.js'),require('./ict-opportunity-lifecycle-708b.js'));
- else root.ICTTopDownContext=factory(root.ICTStructureEngine,root.ICTDecisionEngine708A,root.ICTOpportunityLifecycle708B);
-})(globalThis,function(structure,rules,lifecycle){
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./ict-structure-engine-702d.js'),require('./ict-decision-engine-708a.js'),require('./ict-opportunity-lifecycle-708b.js'),require('./ict-context-engine-703a.js'));
+ else root.ICTTopDownContext=factory(root.ICTStructureEngine,root.ICTDecisionEngine708A,root.ICTOpportunityLifecycle708B,root.ICTContextEngine);
+})(globalThis,function(structure,rules,lifecycle,context){
 'use strict';
 const HOUR = 3600000;
 
@@ -50,7 +50,7 @@ function directionReader(series, frame, market) {
       const event=analysis.events.findLast(item=>item.type==='BOS'||item.type==='MSS');
       const firstRecent=sample.at(-24)?.start??sample[0].start;
       const direction=!analysis.eligible?'unavailable':event&&event.at>=firstRecent?event.direction:'neutral';
-      snapshot={direction,reason:analysis.eligible?null:'insufficient',range:analysis.eligible?analysis.range:null,
+      snapshot={direction,reason:analysis.eligible?null:'insufficient',usableBars:analysis.usableBars,minimum:analysis.minimum,range:analysis.eligible?analysis.range:null,
         zones:analysis.eligible?analysis.zones:[],previousRange:{high:latest.high,low:latest.low}};
       analyzedEnd=end;
     }
@@ -78,12 +78,40 @@ function topDown(candidate, snapshots, price, dollar, news, now) {
     (hourlyLocation===(buy?'discount':'premium'))+Boolean(fourHourZone);
   const hourNY=Number(nyHour.format(now));
   const external=daily.previousRange?.[buy?'high':'low'];
-  return {alignment,dailyUnavailableReason:daily.reason||null,hourlyLocation,fourHourZone:fourHourZone||null,score,
+  return {alignment,dailyUnavailableReason:daily.reason||null,dailySource:daily.source||null,
+    dailyUsableBars:daily.usableBars??null,dailyMinimum:daily.minimum??null,hourlyLocation,fourHourZone:fourHourZone||null,score,
     dailyExternal:Number.isFinite(external)?{level:external,ahead:buy?external>price:external<price}:null,
     dollar, calendar:news.covered?(rules.nearNews(news.events,candidate.market,candidate.symbol,now).length?'near-event':'clear'):'unavailable',
     killZone:hourNY>=2&&hourNY<5?'London':hourNY>=7&&hourNY<10?'New York':null,
     m15:{sweepAt:candidate.modelEvidence[0]??null,shiftAt:candidate.modelEvidence[1]??null,
       fvgAt:candidate.modelType?null:candidate.modelEvidence[2]??null, formedAt:now}};
+}
+
+// Label each fully observed 17:00 New York session by its trading date.
+function forexDailyFromHourly(hourly,now){
+ const day=structure.FRAME_MS.D;
+ const groups=new Map();
+ for(const bar of hourly){
+  const key=context.nyDay(bar.start,17);
+  const stamp=Date.parse(key+'T00:00:00Z');
+  if([0,6].includes(new Date(stamp).getUTCDay()))continue;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(bar);
+ }
+ const daily=[];
+ let latestCompleted=Date.parse(context.nyDay(now,17)+'T00:00:00Z')-day;
+ while([0,6].includes(new Date(latestCompleted).getUTCDay()))latestCompleted-=day;
+ for(const [key,bars] of groups){
+  const start=context.sessionStart(key,17);
+  const stamp=Date.parse(key+'T00:00:00Z');
+  const tomorrow=new Date(stamp+day).toISOString().slice(0,10);
+  const end=context.sessionStart(tomorrow,17);
+  if(end>now||bars.length!==(end-start)/HOUR||bars.some((bar,i)=>bar.start!==start+i*HOUR))continue;
+  const {open,high,low,close}=context.aggregate(bars);
+  daily.push({start:stamp,open,high,low,close,confirmed:true});
+ }
+ if(daily.at(-1)?.start!==latestCompleted)return {direction:'unavailable',reason:'stale'};
+ return directionReader(daily,'D','forex')(latestCompleted+day);
 }
 
 function scanContext(data,now,market){
@@ -93,6 +121,12 @@ function scanContext(data,now,market){
  const hourly=clean(data.hourly,'60');
  const snapshots=[hourly,fourHourCandles(hourly),clean(data.weeklyDaily,'D')]
   .map((rows,i)=>directionReader(rows,['60','240','D'][i],market)(now));
+ const nativeDaily=snapshots[2];
+ if(nativeDaily.direction!=='unavailable')nativeDaily.source='provider';
+ else if(market==='forex'&&context){
+  const fallback=forexDailyFromHourly(hourly,now);
+  if(fallback.direction!=='unavailable')snapshots[2]={...fallback,source:'hourly-ny'};
+ }
  return {entry,snapshots};
 }
 
