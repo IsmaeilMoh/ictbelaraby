@@ -805,7 +805,7 @@ async function getCandles(market,contract,tf,signal,requests=new Map(),weeklyRef
  const [hourly,entryBars,higherCandles,weeklyDaily]=await Promise.all([
   hourlyRequest.catch(()=>[]),tf==='60'?hourlyRequest:cached(tf,250),
   (higher==='60'?hourlyRequest:cached(higher,120)).catch(()=>[]),
-  weeklyReference?cached('D',higher==='D'?120:15).catch(()=>[]):[]
+  (weeklyReference||tf==='15'&&market==='forex'&&['EURUSD','GBPUSD'].includes(contract))?cached('D',higher==='D'||tf==='15'?120:15).catch(()=>[]):[]
  ]);
  return {hourly,entryBars,higherCandles,weeklyDaily};
 }
@@ -817,6 +817,10 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
   structureEngine:structure,signalEngine:signal,contextEngine:context,scenarioEngine:scenario,advancedEngine:window.ICTAdvancedValidation4C4});
  if(weeklyDaily?.length&&!res.context?.priorWeek)res.providerWeek=context.priorProviderWeek(weeklyDaily,now,market);
  if(news.failures?.length)res.warnings.push('تعذر تحميل بعض الأجندات: '+news.failures.join('؛ '));
+ if(!allModels){
+  try{window.ICTTopDownObservations?.capture(res,{entryBars,hourly,weeklyDaily},news)}
+  catch(error){console.info('Top-Down observation unavailable',error.message)}
+ }
  const selectedPhase=allModels?'':modelPhase.value;
  res.opportunities=res.opportunities.filter(plan=>{
   const phase=plan.research?.phase;

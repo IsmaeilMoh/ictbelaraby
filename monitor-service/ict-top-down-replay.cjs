@@ -23,51 +23,8 @@ function barsFrom(rows = [], frame, end) {
   return result.rows.map(bar => ({...bar, confirmed: true}));
 }
 
-const HOUR = 3600000;
-const FRAMES = ['60', '240', 'D'];
-
-function fourHourCandles(hourly) {
-  const width = 4 * HOUR;
-  const result = [];
-  for (let i = 0; i + 3 < hourly.length; i++) {
-    const first = hourly[i];
-    if (first.start % width || hourly[i + 3].start !== first.start + 3 * HOUR) continue;
-    const group = hourly.slice(i, i + 4);
-    if (group.some((bar, offset) => bar.start !== first.start + offset * HOUR)) continue;
-    result.push({start: first.start, open: first.open, high: Math.max(...group.map(bar => bar.high)),
-      low: Math.min(...group.map(bar => bar.low)), close: group.at(-1).close, confirmed: true});
-  }
-  return result;
-}
-
-function directionReader(series, frame) {
-  const width = structure.FRAME_MS[frame];
-  let end = 0;
-  let analyzedEnd = -1;
-  let snapshot;
-  return now => {
-    while (end < series.length && series[end].start + width <= now) end++;
-    const latest = series[end - 1];
-    if (!latest || now - (latest.start + width) >= width) return {direction:'unavailable'};
-    if (end !== analyzedEnd) {
-      const analysis = structure.analyze(series.slice(Math.max(0, end - 120), end), frame,
-        {now, allowInsufficient: true});
-      const event = analysis.events.findLast(item => item.type === 'BOS' || item.type === 'MSS');
-      const direction = !analysis.eligible ? 'unavailable' :
-        event && latest.start - event.at < 24 * width ? event.direction : 'neutral';
-      snapshot={direction, range:analysis.eligible?analysis.range:null, zones:analysis.eligible?analysis.zones:[],
-        previousRange:{high:latest.high,low:latest.low}};
-      analyzedEnd = end;
-    }
-    return snapshot;
-  };
-}
-
-function agreement(direction, side) {
-  if (direction === 'bull' || direction === 'bear') return (side === 'BUY') === (direction === 'bull') ? 'aligned' : 'opposed';
-  return direction;
-}
-
+const FRAMES = ['60','240','D'];
+const {fourHourCandles,directionReader,agreement,topDown,fiveMinuteStudy}=require('../ict-top-down-context.js');
 function settle(candidate, symbol, market, at, future) {
   const record = lifecycle.create({...candidate, symbol, market, frame: '15',
     id: [candidate.model, candidate.side, at, candidate.entry].join('|'), formedAt: at}, at,
@@ -86,50 +43,6 @@ function summary(rows) {
     invalidated: rows.filter(row => row.state === 'invalidated').length,
     winRate: settled.length ? won / settled.length : null,
     meanNetR: settled.length ? settled.reduce((sum, row) => sum + row.r - 0.1, 0) / settled.length : null};
-}
-
-const FIVE=300000;
-const nyHour=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'});
-
-function topDown(candidate, snapshots, price, dollar, news, now) {
-  const [hour,four,daily]=snapshots;
-  const alignment=snapshots.map(snapshot=>agreement(snapshot.direction,candidate.side));
-  const buy=candidate.side==='BUY';
-  const midpoint=hour.range?.equilibrium;
-  const hourlyLocation=Number.isFinite(midpoint)?(price<midpoint?'discount':price>midpoint?'premium':'midpoint'):'unavailable';
-  const zones=four.zones||[];
-  const fourHourZone=zones.findLast(zone=>!zone.mitigated && zone.direction===(buy?'bull':'bear') && price>=zone.low && price<=zone.high);
-  const score=2*(alignment[1]==='aligned')+(alignment[2]==='aligned')+
-    (hourlyLocation===(buy?'discount':'premium'))+Boolean(fourHourZone);
-  const hourNY=Number(nyHour.format(now));
-  const external=daily.previousRange?.[buy?'high':'low'];
-  return {alignment,hourlyLocation,fourHourZone:fourHourZone||null,score,
-    dailyExternal:Number.isFinite(external)?{level:external,ahead:buy?external>price:external<price}:null,
-    dollar, calendar:news.covered?(rules.nearNews(news.events,candidate.market,candidate.symbol,now).length?'near-event':'clear'):'unavailable',
-    killZone:hourNY>=2&&hourNY<5?'London':hourNY>=7&&hourNY<10?'New York':null,
-    m15:{sweepAt:candidate.modelEvidence[0]??null,shiftAt:candidate.modelEvidence[1]??null,
-      fvgAt:candidate.modelType?null:candidate.modelEvidence[2]??null, formedAt:now}};
-}
-
-function fiveMinuteStudy(candidate, all, now) {
-  const bars=all.slice(all.findIndex(bar=>bar.start>=now)).slice(0,288);
-  if(bars.length!==288||bars.some((bar,i)=>bar.start!==now+i*FIVE))return {status:'unavailable'};
-  const make=(plan,at,maxBars)=>lifecycle.create({...plan,frame:'5'},at,{researchOnly:true,maxBars});
-  const end=now+288*FIVE;
-  const baseline=lifecycle.advance(make(candidate,now,288),bars,end);
-  const buy=candidate.side==='BUY';
-  let retested=false;
-  for(const [i,bar] of bars.slice(0,12).entries()){
-    if(buy?(bar.low<=candidate.stop||bar.high>=candidate.target):(bar.high>=candidate.stop||bar.low<=candidate.target))
-      return {status:'invalidated-before-confirmation',baseline};
-    retested ||= bar.low<=candidate.entry&&bar.high>=candidate.entry;
-    if(!retested||!(buy?bar.close>candidate.entry&&bar.close>bar.open:bar.close<candidate.entry&&bar.close<bar.open))continue;
-    const at=bar.start+FIVE;
-    // The confirming close is the reference entry; lifecycle checks fills starting with the next candle.
-    const outcome=lifecycle.advance(make({...candidate,entry:bar.close},at,287-i),bars.slice(i+1),end);
-    return {status:'confirmed',baseline,outcome};
-  }
-  return {status:'no-confirmation',baseline};
 }
 
 function replay(dataset, symbols, window, archives) {
