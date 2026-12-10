@@ -1,8 +1,8 @@
 /* ICT بالعربي 6.8.74: prioritize the home offline shell; other pages cache when visited. */
-const CACHE='ict-shell-2026-12-10-context-sort';
+const CACHE='ict-shell-2026-12-10-complete-context';
 const PREFIX='ict-shell-';
 const CORE=[
- "./ict-top-down-context.js?v=context-sort",
+ "./ict-top-down-context.js?v=complete-context",
  "./ict-top-down-observation.js?v=context-sort",
  "./ict-top-down-report.js?v=1",
  "./assets/candlestick-hero.webp",
@@ -87,7 +87,7 @@ const CORE=[
  "./ict-context-engine-703a.js?v=12-hour",
  "./ict-data-core-700.js",
  "./ict-decision-center-708a.css?v=dark-only",
- "./ict-decision-console-708a.js?v=context-sort",
+ "./ict-decision-console-708a.js?v=complete-context",
  "./ict-saved-opportunities.js?v=1",
  "./ict-decision-engine-708a.js?v=crypto-smt-both-references",
  "./ict-economic-compare-706c.js?v=7.0.6c.1",

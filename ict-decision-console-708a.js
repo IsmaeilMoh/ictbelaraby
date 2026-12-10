@@ -541,7 +541,8 @@ function card(parent,o,origin,{quoteRows,batchQuote=false,freshUntil}={}){
   if(evidence&&evidence.hourlyLocation===(o.side==='BUY'?'discount':'premium'))reasons.push('موقع الساعة مناسب');
   if(evidence?.fourHourZone)reasons.push('السعر داخل فجوة داعمة على الأربع ساعات');
   if(evidence?.alignment[1]==='opposed')reasons.push('الأربع ساعات معاكسة');
-  const score=evidence&&evidence.alignment[1]!=='unavailable'?'قوة السياق '+evidence.score+'/5':'قوة السياق غير متاحة';
+  const coverage=window.ICTTopDownContext?.coverage(evidence);
+  const score=coverage==='complete'?'قوة السياق '+evidence.score+'/5':coverage==='partial'?'سياق جزئي':'قوة السياق غير متاحة';
   node('small',[score,...reasons,...(missing.length?['بيانات غير متاحة: '+missing.join('، ')]:[])].join(' · '),reasonValue,'dc-context-score');
  }
  if(o.smt?.status==='matched'){
@@ -820,21 +821,21 @@ async function getCandles(market,contract,tf,signal,requests=new Map(),weeklyRef
  const [hourly,entryBars,higherCandles,weeklyDaily]=await Promise.all([
   hourlyRequest.catch(()=>[]),tf==='60'?hourlyRequest:cached(tf,250),
   (higher==='60'?hourlyRequest:cached(higher,120)).catch(()=>[]),
-  (weeklyReference||tf==='15'&&market==='forex'&&['EURUSD','GBPUSD'].includes(contract))?cached('D',higher==='D'||tf==='15'?120:15).catch(()=>[]):[]
+  weeklyReference&&tf!=='15'?cached('D',higher==='D'?120:15).catch(()=>[]):[]
  ]);
- return {hourly,entryBars,higherCandles,weeklyDaily};
+ return {hourly,entryBars,higherCandles,weeklyDaily,loadDaily:()=>cached('D',120).catch(()=>[])};
 }
-function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,weeklyDaily},news,batch=false,allModels=false){
+async function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,weeklyDaily,loadDaily},news,batch=false,allModels=false){
  const now=Date.now();
  const res=api.inspect({market,symbol:contract,frame:tf,candles15:entryBars,candles60:hourly,higherCandles,
   rollHour:Number(roll.value),displayCompleteModels:true,includeTurtleSoup:true,includeIfvg:true,newsChecked:news.feedsLoaded>0,
   newsCovered:econ.scheduleCovers(news.parts||[],now),eventFeedsLoaded:news.feedsLoaded,events:news.events,now,
   structureEngine:structure,signalEngine:signal,contextEngine:context,scenarioEngine:scenario,advancedEngine:window.ICTAdvancedValidation4C4});
- if(weeklyDaily?.length&&!res.context?.priorWeek)res.providerWeek=context.priorProviderWeek(weeklyDaily,now,market);
  if(news.failures?.length)res.warnings.push('تعذر تحميل بعض الأجندات: '+news.failures.join('؛ '));
  if(!allModels&&tf==='15'&&res.opportunities.length){
   try{
    const core=window.ICTTopDownContext;
+   if(loadDaily)weeklyDaily=await loadDaily();
    const data={entryBars,hourly,weeklyDaily};
    const snapshot=core?.scanContext(data,now);
    if(snapshot){
@@ -844,6 +845,7 @@ function inspectContract(market,contract,tf,{entryBars,hourly,higherCandles,week
    window.ICTTopDownObservations?.capture(res,data,news,snapshot);
   }catch(error){console.info('Top-Down context unavailable',error.message)}
  }
+ if(weeklyDaily?.length&&!res.context?.priorWeek)res.providerWeek=context.priorProviderWeek(weeklyDaily,now,market);
  const selectedPhase=allModels?'':modelPhase.value;
  res.opportunities=res.opportunities.filter(plan=>{
   const phase=plan.research?.phase;
@@ -978,9 +980,12 @@ async function scanBatch(){
   }
   for(const asset of order)for(const item of cardsByAsset.get(asset))results.append(item.element);
   if(metric==='context'){
-   const covered=[...visibleAssets.values()].filter(plan=>plan.topDown&&plan.topDown.alignment[1]!=='unavailable').length;
-   sortStatus.textContent=covered?'ترتيب بحثي حسب قوة السياق · التغطية '+covered+' من '+visibleAssets.size+' · النتائج دون درجة تظهر أخيرًا.'
-    :'درجة السياق تحتاج فرصة على إطار 15 دقيقة وبيانات الأربع ساعات. تُعرض النتائج بترتيب الفحص.';
+   const assess=window.ICTTopDownContext?.coverage;
+   const visible=[...visibleAssets.values()];
+   const complete=visible.filter(plan=>assess?.(plan.topDown)==='complete').length;
+   const partial=visible.filter(plan=>assess?.(plan.topDown)==='partial').length;
+   sortStatus.textContent='السياق المكتمل: '+complete+' · الجزئي: '+partial+' · غير متاح: '+(visible.length-complete-partial)+
+    ' · الدرجة للفرص ذات السياق المكتمل.';
    return;
   }
   if(!label){sortStatus.textContent='';return;}
@@ -1019,7 +1024,8 @@ async function scanBatch(){
     try{
      const data=await getCandles(market,asset,tf,signal,requests);
      if(signal.aborted)break;
-     const res=inspectContract(market,asset,tf,data,news,true);
+     const res=await inspectContract(market,asset,tf,data,news,true);
+     if(signal.aborted)break;
      await addSmtEvidence(res,data.entryBars,smtRequests,signal);
      if(signal.aborted)break;
      checked++;
@@ -1079,7 +1085,7 @@ async function scan(auto=false){if(busy||(symbol.value==='all'||frame.value==='a
    getCandles(market,contract,frame.value,undefined,new Map(),true),loadNews(),bookRequest.catch(()=>null)
   ]);
   if(id!==generation||selection!==[symbol.value,frame.value,roll.value].join('|'))return;
-  const res=inspectContract(market,contract,frame.value,data,news);
+  const res=await inspectContract(market,contract,frame.value,data,news);
   const {entryBars}=data,now=res.checkedAt;
   await addSmtEvidence(res,entryBars,new Map());
   if(id!==generation||selection!==[symbol.value,frame.value,roll.value].join('|'))return;
@@ -1121,7 +1127,7 @@ root.addEventListener('ict:rescan-saved-opportunity',async event=>{
    await catalog.loadTraditional();
   }
   const [data,news]=await Promise.all([getCandles(market,contract,tf),loadNews()]);
-  const result=inspectContract(market,contract,tf,data,news,false,true);
+  const result=await inspectContract(market,contract,tf,data,news,false,true);
   root.dispatchEvent(new CustomEvent('ict:saved-opportunity-check',{detail:{...scope,result,bars:data.entryBars}}));
   complete();
  }catch(error){

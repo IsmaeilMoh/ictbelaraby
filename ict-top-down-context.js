@@ -85,9 +85,18 @@ function priority(evidence){
  return evidence?.alignment[1]==='aligned'&&evidence.score>=3;
 }
 
+function coverage(evidence){
+ if(!evidence)return 'unavailable';
+ const [hour,four,daily]=evidence.alignment;
+ if(hour!=='unavailable'&&four!=='unavailable'&&daily!=='unavailable'&&evidence.hourlyLocation!=='unavailable')return 'complete';
+ return [hour,four,daily].some(status=>status!=='unavailable')?'partial':'unavailable';
+}
+
 function compare(a,b){
- const score=evidence=>evidence&&evidence.alignment[1]!=='unavailable'?evidence.score:-1;
- return Number(Boolean(priority(b)))-Number(Boolean(priority(a))) || score(b)-score(a);
+ const ranks={complete:2,partial:1,unavailable:0};
+ const left=coverage(a),right=coverage(b);
+ return ranks[right]-ranks[left] || (left==='complete'?
+  Number(priority(b))-Number(priority(a)) || b.score-a.score:0);
 }
 
 function fiveMinuteStudy(candidate, all, now) {
@@ -113,5 +122,5 @@ function fiveMinuteStudy(candidate, all, now) {
 }
 
 
-return Object.freeze({fourHourCandles,directionReader,agreement,topDown,scanContext,priority,compare,fiveMinuteStudy});
+return Object.freeze({fourHourCandles,directionReader,agreement,topDown,scanContext,priority,coverage,compare,fiveMinuteStudy});
 });
