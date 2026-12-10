@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-10T20:04:44Z",
+  "updated_at": "2026-12-10T21:24:01Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "ffbf7e7ec2967b98c7f7",
+      "title": "فرنسا تستهدف خفض الإنفاق 58 مليار يورو في موازنة 2027",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-10T20:29:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154257/%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%AE%D9%81%D8%B6-%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82-58-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D9%8A%D9%88%D8%B1%D9%88-%D9%81%D9%8A-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-2027",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/10/1714062.webp"
+    },
     {
       "id": "b14127b6e878a64bab72",
       "title": "هوانغ يتعهد بتشديد الرقابة على رقائق إنفيديا بالتنسيق مع الحكومة الأميركية",
@@ -375,17 +386,6 @@
       "priority": 4,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/07/1713761.webp"
-    },
-    {
-      "id": "d7dc2126c0fbf09d29aa",
-      "title": "خلف أناقة العالم صناعة بتريليونات الدولارات.. من يربح اقتصاد الموضة؟",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-06T14:54:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154010/%D8%AE%D9%84%D9%81-%D8%A3%D9%86%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A8%D8%AA%D8%B1%D9%8A%D9%84%D9%8A%D9%88%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D9%86-%D9%8A%D8%B1%D8%A8%D8%AD-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%B6%D8%A9",
-      "priority": 4,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/06/1713731.webp"
     }
   ],
   "source_count": 1,
