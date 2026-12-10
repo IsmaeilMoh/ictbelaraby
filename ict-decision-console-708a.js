@@ -767,9 +767,11 @@ function show(res,visible){
   quoteExpiry=setTimeout(()=>{quote.textContent='انتهت حداثة قراءة Bid/Ask؛ أعد الفحص للحصول على تسعير جديد.'},Math.max(0,res.book.at+15000-Date.now()));
  }
 node('p','آخر إغلاق ساعة مرجعي: '+(res.price==null?'غير متاح':money(res.price))+' | '+(res.priceAt?dual(res.priceAt+3600000):'بيانات الساعة متأخرة'),info);
- const ctx=block('السياق بنيويورك');const day=res.context?.previousDay||{};node('p','PDH: '+money(day.high)+' | PDL: '+money(day.low),ctx);const weekly=res.context?.priorWeek||res.providerWeek;
- node('p',weekly?'PWH: '+money(weekly.high)+' | PWL: '+money(weekly.low):'بيانات الأسبوع السابق غير كافية لحساب PWH/PWL',ctx);
- if(!res.context?.priorWeek&&res.providerWeek)node('p','مرجع الأسبوع السابق من الشموع اليومية لـ '+(res.market==='crypto'?'Bybit':'Biquote')+' بتواريخ UTC · '+res.providerWeek.key,ctx);
+ const ctx=block('السياق بنيويورك');const day=res.context?.previousDay||{};node('p','PDH: '+money(day.high)+' | PDL: '+money(day.low),ctx);const weekly=res.context?.priorWeek||res.forexWeek?.week||res.providerWeek;
+ const missingWeek=res.forexWeek?' · شموع الساعة: '+res.forexWeek.received+' من '+res.forexWeek.expected:'';
+ node('p',weekly?'PWH: '+money(weekly.high)+' | PWL: '+money(weekly.low):'بيانات الأسبوع السابق غير كافية لحساب PWH/PWL'+missingWeek,ctx);
+ if(!res.context?.priorWeek&&res.forexWeek?.week)node('p','مرجع الأسبوع السابق من شموع الساعة المكتملة · الأحد إلى الجمعة، 5:00 م بتوقيت نيويورك · '+res.forexWeek.week.key,ctx);
+ else if(!res.context?.priorWeek&&res.providerWeek)node('p','مرجع الأسبوع السابق من الشموع اليومية لـ '+(res.market==='crypto'?'Bybit':'Biquote')+' بتواريخ UTC · '+res.providerWeek.key,ctx);
  node('p','نظام اليوم: '+(res.context?.sourceDay||'غير متاح'),ctx);
  const safety=block('بوابات جودة البيانات والأخبار');const checks=[...res.blocks,...res.warnings];node('p',checks.length?'ملاحظات توقف اعتماد الخطة أو تحد من الوثوق:':'الفحوص العامة متاحة؛ كل نموذج يخضع أيضًا لشروطه الخاصة.',safety);if(checks.length){const ul=document.createElement('ul');safety.append(ul);checks.forEach(x=>node('li',x,ul))}if(res.nearbyNews.length){const ul=document.createElement('ul');safety.append(ul);res.nearbyNews.forEach(x=>node('li',x.title+' · '+dual(x.when),ul))}
  const quoteRows=[];
@@ -851,6 +853,7 @@ async function inspectContract(market,contract,tf,{entryBars,hourly,higherCandle
   }catch(error){console.info('Top-Down context unavailable',error.message)}
  }
  if(weeklyDaily?.length&&!res.context?.priorWeek)res.providerWeek=context.priorProviderWeek(weeklyDaily,now,market);
+ if(market==='forex'&&!batch&&!res.context?.priorWeek)res.forexWeek=context.priorForexWeekFromHourly(hourly,now);
  const selectedPhase=allModels?'':modelPhase.value;
  res.opportunities=res.opportunities.filter(plan=>{
   const phase=plan.research?.phase;

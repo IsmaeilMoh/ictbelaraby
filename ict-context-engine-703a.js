@@ -46,6 +46,19 @@ function priorProviderWeek(daily,now,market){
  if(week.some(bar=>bar.start%DAY!==0)||!dates.every(date=>week.some(bar=>bar.start===date)))return null;
  return {...aggregate(week),key,start:week[0].start,days:week.length};
 }
+// Forex trading week runs from Sunday 17:00 to Friday 17:00 New York.
+function priorForexWeekFromHourly(hourly,now){
+ const currentWeek=nyWeek(nyDay(now,17));
+ const key=shiftDay(currentWeek,-7);
+ const start=sessionStart(key,17);
+ const end=sessionStart(shiftDay(key,5),17);
+ const {rows,issues}=normalize(hourly,HOUR,now);
+ const week=rows.filter(bar=>bar.start>=start&&bar.start<end);
+ const expected=(end-start)/HOUR;
+ const complete=end<=now&&!issues.duplicate&&week.length===expected&&
+  week.every((bar,index)=>bar.start===start+index*HOUR);
+ return {received:week.length,expected,week:complete?{...aggregate(week),key,start}:null};
+}
 function build(unusedDaily,hourly,opts={}){
  const now=Number.isFinite(opts.now)?opts.now:Date.now(),market=opts.market||'forex',crypto=market==='crypto',rollHour=opts.rollHour===17?17:0;
  const h=normalize(hourly,HOUR,now),bars=h.rows; if(!bars.length){
@@ -87,5 +100,5 @@ function build(unusedDaily,hourly,opts={}){
  const below=price===null?null:levels.filter(x=>x.value<price).sort((a,b)=>b.value-a.value)[0]||null;
  return {sourceDay: 'America/New_York '+(rollHour%12||12)+':00 '+(rollHour<12?'ص':'م'),previousDay,priorWeek,weekWarning,price,priceAt:recent?.start??null,position,nearestAbove:above,nearestBelow:below,liveStatus:recent?'آخر إغلاق ساعة ضمن نافذة الحداثة':'آخر إغلاق ساعة متأخر/غير متاح',nyDate:currentDay,quality:{daily:{invalid:0,unconfirmed:0,duplicate:0},hourly:h.issues,dayBars:priorCandidates.length,hourBars:bars.length,source:'1h'},sources:opts.sources||null,disclaimer:'PDH/PDL وPWH/PWL محسوبة من شموع الساعة المكتملة حسب إغلاق يوم نيويورك '+String(rollHour).padStart(2,'0')+':00، مع مراعاة التوقيت الصيفي. للمطابقة مع TradingView يجب توحيد رمز ومصدر الشموع وإعداد الجلسة (17:00 شائع في الفوركس، و00:00 مستخدم لمراجع ICT). لا تضمن الساعة وحدها تطابق مزودين مختلفين.'};
 }
-return Object.freeze({DAY,HOUR,normalize,aggregate,nyParts,nyDay,nyMidnight,nyWeek,sessionStart,priorProviderWeek,build});
+return Object.freeze({DAY,HOUR,normalize,aggregate,nyParts,nyDay,nyMidnight,nyWeek,sessionStart,priorProviderWeek,priorForexWeekFromHourly,build});
 });
