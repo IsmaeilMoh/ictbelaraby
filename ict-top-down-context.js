@@ -71,6 +71,25 @@ function topDown(candidate, snapshots, price, dollar, news, now) {
       fvgAt:candidate.modelType?null:candidate.modelEvidence[2]??null, formedAt:now}};
 }
 
+function scanContext(data,now){
+ const clean=(rows,frame)=>structure.normalize(rows||[],frame,now).rows.map(bar=>({...bar,confirmed:true}));
+ const entry=clean(data.entryBars,'15').at(-1);
+ if(!entry||now>=entry.start+2*structure.FRAME_MS['15'])return null;
+ const hourly=clean(data.hourly,'60');
+ const snapshots=[hourly,fourHourCandles(hourly),clean(data.weeklyDaily,'D')]
+  .map((rows,i)=>directionReader(rows,['60','240','D'][i])(now));
+ return {entry,snapshots};
+}
+
+function priority(evidence){
+ return evidence?.alignment[1]==='aligned'&&evidence.score>=3;
+}
+
+function compare(a,b){
+ const score=evidence=>evidence&&evidence.alignment[1]!=='unavailable'?evidence.score:-1;
+ return Number(Boolean(priority(b)))-Number(Boolean(priority(a))) || score(b)-score(a);
+}
+
 function fiveMinuteStudy(candidate, all, now) {
   const start=all.findIndex(bar=>bar.start>=now);
   const bars=start<0?[]:all.slice(start,start+288);
@@ -94,5 +113,5 @@ function fiveMinuteStudy(candidate, all, now) {
 }
 
 
-return Object.freeze({fourHourCandles,directionReader,agreement,topDown,fiveMinuteStudy});
+return Object.freeze({fourHourCandles,directionReader,agreement,topDown,scanContext,priority,compare,fiveMinuteStudy});
 });
