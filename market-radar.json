@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T06:52:04.493758Z",
+  "updatedAt": "2026-12-10T09:17:05.958699Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
@@ -10,55 +10,44 @@
       "label": "يورو / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-10T06:51:07Z",
-      "price": 1.08861303,
-      "5": -0.01089,
-      "15": 0.01088,
-      "60": 0.03265
+      "quotedAt": "2026-12-10T09:16:10Z",
+      "price": 1.08613014,
+      "5": 0.0,
+      "15": 0.0543,
+      "60": 0.09776
     },
     {
       "symbol": "GBPUSD",
       "label": "جنيه / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-10T06:51:07Z",
-      "price": 1.30393398,
-      "5": -0.00913,
-      "15": 0.01174,
-      "60": 0.04043
+      "quotedAt": "2026-12-10T09:16:10Z",
+      "price": 1.30279589,
+      "5": 0.00782,
+      "15": 0.03518,
+      "60": 0.15113
     },
     {
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-10T06:50:07Z",
-      "price": 0.65906543,
-      "5": -0.00659,
-      "15": -0.00659,
-      "60": -0.05932
+      "quotedAt": "2026-12-10T09:16:10Z",
+      "price": 0.65776491,
+      "5": 0.01973,
+      "15": 0.0,
+      "60": 0.12497
     },
     {
       "symbol": "NZDUSD",
       "label": "نيوزيلندي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-10T06:50:07Z",
-      "price": 0.54229933,
+      "quotedAt": "2026-12-10T09:16:10Z",
+      "price": 0.54083288,
       "5": 0.0,
-      "15": 0.00542,
-      "60": -0.02169
-    },
-    {
-      "symbol": "XAUUSD",
-      "label": "الذهب — عقود COMEX الآجلة",
-      "category": "metals",
-      "proxy": true,
-      "quotedAt": "2026-12-10T06:41:29Z",
-      "price": 3797.19995117,
-      "5": 0.00263,
-      "15": -0.06054,
-      "60": -0.2417
+      "15": 0.03245,
+      "60": 0.20011
     }
   ]
 }
