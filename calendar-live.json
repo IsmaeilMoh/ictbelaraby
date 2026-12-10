@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:54:51.829183Z",
+  "updatedAt": "2026-12-10T19:50:39.970043Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -836,9 +836,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-10T19:00:00+00:00-USD-Federal Budget Balance",
+      "id": "2026-12-10T18:58:00+00:00-USD-Federal Budget Balance",
       "title": "Federal Budget Balance",
-      "date": "2026-12-10T19:00:00Z",
+      "date": "2026-12-10T18:58:00Z",
       "country": "USD",
       "impact": "Low",
       "forecast": "-264.7B",
