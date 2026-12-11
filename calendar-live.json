@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:36:04.674810Z",
+  "updatedAt": "2026-12-11T02:02:02.935827Z",
   "weekStart": "2026-12-07",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -846,6 +846,16 @@
       "actual": "—"
     },
     {
+      "id": "2026-12-10T21:30:00+00:00-AUD-Mid-Year Economic and Fiscal Outlook",
+      "title": "Mid-Year Economic and Fiscal Outlook",
+      "date": "2026-12-10T21:30:00Z",
+      "country": "AUD",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "—",
+      "actual": "—"
+    },
+    {
       "id": "2026-12-10T21:30:00+00:00-NZD-BusinessNZ Manufacturing Index",
       "title": "BusinessNZ Manufacturing Index",
       "date": "2026-12-10T21:30:00Z",
@@ -853,16 +863,6 @@
       "impact": "Low",
       "forecast": "—",
       "previous": "54.9",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-11T00:03:00+00:00-AUD-Mid-Year Economic and Fiscal Outlook",
-      "title": "Mid-Year Economic and Fiscal Outlook",
-      "date": "2026-12-11T00:03:00Z",
-      "country": "AUD",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "—",
       "actual": "—"
     },
     {
