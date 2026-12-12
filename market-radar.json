@@ -1,8 +1,31 @@
 {
-  "updatedAt": "2026-12-12T09:51:41.759329Z",
+  "updatedAt": "2026-12-12T11:10:35.243128Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
-  "items": []
+  "items": [
+    {
+      "symbol": "BTCUSD",
+      "label": "Bitcoin",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-12T11:10:32Z",
+      "price": 47712.9609375,
+      "5": -0.03287,
+      "15": 0.04035,
+      "60": 0.17512
+    },
+    {
+      "symbol": "ETHUSD",
+      "label": "Ethereum",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-12T11:10:31Z",
+      "price": 1462.82995605,
+      "5": -0.04032,
+      "15": -0.00479,
+      "60": 0.05814
+    }
+  ]
 }
