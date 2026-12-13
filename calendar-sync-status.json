@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-13T19:33:56.675460Z",
+  "checkedAt": "2026-12-13T22:28:05.737417Z",
   "thisWeek": {
     "ok": true,
-    "count": 1,
+    "count": 131,
     "coverage": "full"
   },
   "nextWeek": {
     "ok": true,
-    "count": 131,
-    "coverage": "full",
-    "via": "current-week rollover"
+    "count": 2,
+    "coverage": "partial",
+    "primaryError": "403 Client Error: Forbidden for url: https://www.forexfactory.com/calendar?week=dec21.2026"
   }
 }
