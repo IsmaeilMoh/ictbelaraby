@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-13T14:48:59Z",
+  "updated_at": "2026-12-13T16:10:35Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "6885f8bc484418cfc435",
+      "title": "غرير: فيتنام تلغي الرسوم على السلع الصناعية ومعظم المنتجات الزراعية الأميركية",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-13T15:52:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154387/%D8%BA%D8%B1%D9%8A%D8%B1-%D9%81%D9%8A%D8%AA%D9%86%D8%A7%D9%85-%D8%AA%D9%84%D8%BA%D9%8A-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%84%D8%B9-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9-%D9%88%D9%85%D8%B9%D8%B8%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/13/1714268.webp"
+    },
     {
       "id": "1b887640a8450281b6f6",
       "title": "الفائدة في مصر.. رفع جديد أم تثبيت رغم عودة التضخم؟",
@@ -375,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/10/1714032.webp"
-    },
-    {
-      "id": "e653b67ae7b0f015912c",
-      "title": "التضخم الأميركي يتراجع في نوفمبر.. لكن خطر رفع الفائدة لا يزال قائماً",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-10T14:36:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154239/%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-%D9%84%D9%83%D9%86-%D8%AE%D8%B7%D8%B1-%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D9%84%D8%A7-%D9%8A%D8%B2%D8%A7%D9%84-%D9%82%D8%A7%D8%A6%D9%85%D8%A7",
-      "priority": 4,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/10/1714031.webp"
     }
   ],
   "source_count": 1,
