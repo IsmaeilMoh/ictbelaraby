@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:41:51Z",
+  "updated_at": "2026-12-14T19:28:52Z",
   "mode": "rss-attributed",
   "items": [
     {
@@ -388,6 +388,6 @@
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/10/1714036.webp"
     }
   ],
-  "source_count": 1,
-  "fetch_errors": 10
+  "source_count": 2,
+  "fetch_errors": 9
 }
