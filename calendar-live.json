@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:52:21.004983Z",
+  "updatedAt": "2026-12-14T11:16:19.425487Z",
   "weekStart": "2026-12-14",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -56,9 +56,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-14T09:03:00+00:00-CNY-M2 Money Supply y/y",
+      "id": "2026-12-14T09:02:00+00:00-CNY-M2 Money Supply y/y",
       "title": "M2 Money Supply y/y",
-      "date": "2026-12-14T09:03:00Z",
+      "date": "2026-12-14T09:02:00Z",
       "country": "CNY",
       "impact": "Low",
       "forecast": "7.1%",
@@ -66,9 +66,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-14T09:03:00+00:00-CNY-New Loans",
+      "id": "2026-12-14T09:02:00+00:00-CNY-New Loans",
       "title": "New Loans",
-      "date": "2026-12-14T09:03:00Z",
+      "date": "2026-12-14T09:02:00Z",
       "country": "CNY",
       "impact": "Low",
       "forecast": "220B",
