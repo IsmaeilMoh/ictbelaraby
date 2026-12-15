@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T14:02:33.555305Z",
+  "updatedAt": "2026-12-15T16:55:06.793239Z",
   "weekStart": "2026-12-14",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -396,6 +396,16 @@
       "actual": "—"
     },
     {
+      "id": "2026-12-15T14:13:00+00:00-NZD-GDT Price Index",
+      "title": "GDT Price Index",
+      "date": "2026-12-15T14:13:00Z",
+      "country": "NZD",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "-3.6%",
+      "actual": "—"
+    },
+    {
       "id": "2026-12-15T15:00:00+00:00-USD-FOMC Member Bowman Speaks",
       "title": "FOMC Member Bowman Speaks",
       "date": "2026-12-15T15:00:00Z",
@@ -403,16 +413,6 @@
       "impact": "Low",
       "forecast": "—",
       "previous": "—",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-15T15:50:00+00:00-NZD-GDT Price Index",
-      "title": "GDT Price Index",
-      "date": "2026-12-15T15:50:00Z",
-      "country": "NZD",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "-3.6%",
       "actual": "—"
     },
     {
@@ -821,7 +821,7 @@
       "date": "2026-12-16T15:30:00Z",
       "country": "USD",
       "impact": "Low",
-      "forecast": "—",
+      "forecast": "2.1M",
       "previous": "2.4M",
       "actual": "—"
     },
