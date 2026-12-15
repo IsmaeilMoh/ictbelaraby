@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-15T10:02:31Z",
+  "updated_at": "2026-12-15T11:44:31Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "d1aab7da2ce0ae3ba881",
+      "title": "التجارة والطاقة والذكاء الاصطناعي.. 7 ملفات تتصدر قمة العشرين",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-15T11:01:00Z",
+      "url": "https://cnnbusinessarabic.com/economic-stories/1154499/%D8%A3%D8%A8%D8%B1%D8%B2-%D9%85%D8%A7-%D8%AC%D8%A7%D8%A1-%D9%81%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/15/1714387.webp"
+    },
     {
       "id": "9938f0368ad60b845430",
       "title": "إعفاءات تصل إلى 10 سنوات.. سلطنة عُمان تعزز جاذبية مناطقها الاقتصادية",
@@ -375,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/10/1714054.webp"
-    },
-    {
-      "id": "6cf537ea787d74906c4c",
-      "title": "مات ديمون: أبوظبي نقطة انطلاق لتحرك دولي لحل أزمة المياه",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-10T16:55:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154249/%D9%85%D8%A7%D8%AA-%D8%AF%D9%8A%D9%85%D9%88%D9%86-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-%D9%86%D9%82%D8%B7%D8%A9-%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D9%84%D8%AA%D8%AD%D8%B1%D9%83-%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D8%AD%D9%84-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/10/1714053.webp"
     }
   ],
   "source_count": 2,
