@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-16T09:54:45Z",
+  "updated_at": "2026-12-16T10:53:04Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "08863b119dff0a331b85",
+      "title": "صندوق «برو ميريتوم» البريطاني يؤسس أول مكتب خارجي له في عُمان",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-16T10:10:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154572/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A8%D8%B1%D9%88-%D9%85%D9%8A%D8%B1%D9%8A%D8%AA%D9%88%D9%85-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A-%D9%8A%D8%A4%D8%B3%D8%B3-%D8%A3%D9%88%D9%84-%D9%85%D9%83%D8%AA%D8%A8-%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A-%D9%84%D9%87-%D9%81%D9%8A-%D8%B9%D9%85%D8%A7%D9%86",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/16/1714475.webp"
+    },
     {
       "id": "5ca350b9839a66de9c37",
       "title": "القطاع الخاص الفرنسي يسجل أسرع وتيرة انكماش منذ مايو مع اقتراب الانتخابات الرئاسية",
@@ -375,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/11/1714127.webp"
-    },
-    {
-      "id": "e5e4331473cb69b58105",
-      "title": "إصدار أول تصريح وسجل صناعي في الإمارات بالذكاء الاصطناعي عبر «ميره»",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-11T14:23:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154303/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A3%D9%88%D9%84-%D8%AA%D8%B5%D8%B1%D9%8A%D8%AD-%D9%88%D8%B3%D8%AC%D9%84-%D8%B5%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D8%A8%D8%B1-%D9%85%D9%8A%D8%B1%D9%87",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/11/1714125.webp"
     }
   ],
   "source_count": 2,
