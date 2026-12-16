@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-16T10:53:04Z",
+  "updated_at": "2026-12-16T11:49:14Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "cd55b98f8eb28fc3d6ad",
+      "title": "خطة مصر 2030.. مستهدفات النمو ومستقبل بنك الاستثمار القومي",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-16T11:29:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154577/%D8%AE%D8%B7%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9-%D8%AD%D8%AA%D9%89-2030-%D9%85%D8%B3%D8%AA%D9%87%D8%AF%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%85%D9%88-%D9%88%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/16/1714478.webp"
+    },
     {
       "id": "08863b119dff0a331b85",
       "title": "صندوق «برو ميريتوم» البريطاني يؤسس أول مكتب خارجي له في عُمان",
@@ -375,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/11/1714128.webp"
-    },
-    {
-      "id": "bbea112c546a6de659f4",
-      "title": "حكومة فرنسا تنجو من تصويتين لحجب الثقة.. ومعركة موازنة 2027 مستمرة",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-11T14:29:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154304/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D9%86%D8%AC%D9%88-%D9%85%D9%86-%D8%AA%D8%B5%D9%88%D9%8A%D8%AA%D9%8A-%D8%AD%D8%AC%D8%A8-%D8%A7%D9%84%D8%AB%D9%82%D8%A9-%D9%88%D9%85%D8%B9%D8%B1%D9%83%D8%A9-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-2027-%D9%85%D8%B3%D8%AA%D9%85%D8%B1%D8%A9",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/11/1714127.webp"
     }
   ],
   "source_count": 2,
