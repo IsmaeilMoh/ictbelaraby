@@ -1,8 +1,168 @@
 {
-  "updatedAt": "2026-12-16T13:32:10.673958Z",
+  "updatedAt": "2026-12-16T14:34:18.343297Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
-  "items": []
+  "items": [
+    {
+      "symbol": "EURUSD",
+      "label": "يورو / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:33:42Z",
+      "price": 1.07112253,
+      "5": 0.01071,
+      "15": 0.03213,
+      "60": 0.06427
+    },
+    {
+      "symbol": "GBPUSD",
+      "label": "جنيه / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:33:42Z",
+      "price": 1.27769399,
+      "5": 0.02299,
+      "15": 0.03577,
+      "60": 0.12777
+    },
+    {
+      "symbol": "USDJPY",
+      "label": "دولار / ين",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:17Z",
+      "price": 161.96200562,
+      "5": 0.00556,
+      "15": 0.00432,
+      "60": -0.07589
+    },
+    {
+      "symbol": "USDCHF",
+      "label": "دولار / فرنك",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:17Z",
+      "price": 0.87063998,
+      "5": 0.00344,
+      "15": -0.08263,
+      "60": -0.14108
+    },
+    {
+      "symbol": "USDCAD",
+      "label": "دولار / كندي",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:16Z",
+      "price": 1.44322002,
+      "5": -0.00346,
+      "15": -0.09345,
+      "60": -0.11281
+    },
+    {
+      "symbol": "AUDUSD",
+      "label": "أسترالي / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:33:42Z",
+      "price": 0.64069712,
+      "5": 0.01282,
+      "15": 0.03846,
+      "60": 0.10251
+    },
+    {
+      "symbol": "NZDUSD",
+      "label": "نيوزيلندي / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:33:42Z",
+      "price": 0.53390282,
+      "5": 0.00534,
+      "15": 0.02669,
+      "60": 0.07474
+    },
+    {
+      "symbol": "XAUUSD",
+      "label": "الذهب — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-16T14:24:13Z",
+      "price": 3663.39990234,
+      "5": 0.01092,
+      "15": 0.21885,
+      "60": 0.09289
+    },
+    {
+      "symbol": "XAGUSD",
+      "label": "الفضة — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-16T14:24:12Z",
+      "price": 42.31000137,
+      "5": 0.02365,
+      "15": 0.30821,
+      "60": 0.34389
+    },
+    {
+      "symbol": "NAS100",
+      "label": "NASDAQ 100",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:11Z",
+      "price": 26102.86523438,
+      "5": -0.01261
+    },
+    {
+      "symbol": "SP500",
+      "label": "S&P 500",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:17Z",
+      "price": 6925.33984375,
+      "5": -0.00578
+    },
+    {
+      "symbol": "DJ30",
+      "label": "Dow Jones",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:17Z",
+      "price": 47606.078125,
+      "5": 0.05357
+    },
+    {
+      "symbol": "WTI",
+      "label": "خام WTI — عقد آجل",
+      "category": "energy",
+      "proxy": true,
+      "quotedAt": "2026-12-16T14:24:16Z",
+      "price": 77.98999786,
+      "5": 0.03848,
+      "15": -0.24303,
+      "60": 0.05132
+    },
+    {
+      "symbol": "BTCUSD",
+      "label": "Bitcoin",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:16Z",
+      "price": 43499.98828125,
+      "5": 0.02838,
+      "15": 0.36973,
+      "60": -0.66892
+    },
+    {
+      "symbol": "ETHUSD",
+      "label": "Ethereum",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-16T14:34:15Z",
+      "price": 1346.2199707,
+      "5": 0.02228,
+      "15": -0.00817,
+      "60": -1.61225
+    }
+  ]
 }
