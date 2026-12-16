@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:37:28.965351Z",
+  "updatedAt": "2026-12-16T01:29:49.417854Z",
   "weekStart": "2026-12-14",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -506,16 +506,6 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-15T23:30:00+00:00-AUD-MI Leading Index m/m",
-      "title": "MI Leading Index m/m",
-      "date": "2026-12-15T23:30:00Z",
-      "country": "AUD",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "0.0%",
-      "actual": "—"
-    },
-    {
       "id": "2026-12-15T23:50:00+00:00-JPY-Core Machinery Orders m/m",
       "title": "Core Machinery Orders m/m",
       "date": "2026-12-15T23:50:00Z",
@@ -533,6 +523,16 @@
       "impact": "Low",
       "forecast": "-0.78T",
       "previous": "-0.77T",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-16T00:02:00+00:00-AUD-MI Leading Index m/m",
+      "title": "MI Leading Index m/m",
+      "date": "2026-12-16T00:02:00Z",
+      "country": "AUD",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "0.0%",
       "actual": "—"
     },
     {
