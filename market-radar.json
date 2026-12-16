@@ -1,31 +1,174 @@
 {
-  "updatedAt": "2026-12-16T15:27:21.219288Z",
+  "updatedAt": "2026-12-16T16:10:36.403376Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
   "items": [
     {
+      "symbol": "EURUSD",
+      "label": "يورو / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:09:44Z",
+      "price": 1.06940436,
+      "5": 0.01069,
+      "15": 0.07487,
+      "60": -0.02139
+    },
+    {
+      "symbol": "GBPUSD",
+      "label": "جنيه / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:09:44Z",
+      "price": 1.274616,
+      "5": 0.0,
+      "15": 0.04206,
+      "60": -0.11344
+    },
+    {
+      "symbol": "USDJPY",
+      "label": "دولار / ين",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:35Z",
+      "price": 162.04699707,
+      "5": 0.00123,
+      "15": -0.04318,
+      "60": 0.0358
+    },
+    {
+      "symbol": "USDCHF",
+      "label": "دولار / فرنك",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:34Z",
+      "price": 0.87129003,
+      "5": 0.01607,
+      "15": -0.07455,
+      "60": -0.08028
+    },
+    {
+      "symbol": "USDCAD",
+      "label": "دولار / كندي",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:34Z",
+      "price": 1.44669998,
+      "5": 0.00622,
+      "15": -0.03593,
+      "60": 0.01659
+    },
+    {
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-16T15:25:43Z",
-      "price": 0.63954979,
-      "5": -0.03198,
-      "15": 0.0,
-      "60": -0.16628
+      "quotedAt": "2026-12-16T16:09:44Z",
+      "price": 0.63897759,
+      "5": -0.01279,
+      "15": 0.08306,
+      "60": -0.08947
     },
     {
       "symbol": "NZDUSD",
       "label": "نيوزيلندي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-16T15:25:43Z",
-      "price": 0.53302062,
-      "5": -0.01066,
-      "15": -0.01599,
-      "60": -0.15991
+      "quotedAt": "2026-12-16T16:09:44Z",
+      "price": 0.53256643,
+      "5": -0.00533,
+      "15": 0.05326,
+      "60": -0.10118
+    },
+    {
+      "symbol": "XAUUSD",
+      "label": "الذهب — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-16T16:00:35Z",
+      "price": 3637.10009766,
+      "5": -0.01375,
+      "15": -0.25778,
+      "60": -0.4189
+    },
+    {
+      "symbol": "XAGUSD",
+      "label": "الفضة — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-16T16:00:35Z",
+      "price": 41.70000076,
+      "5": 0.02399,
+      "15": -0.4298,
+      "60": -0.71428
+    },
+    {
+      "symbol": "NAS100",
+      "label": "NASDAQ 100",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:30Z",
+      "price": 25810.90625,
+      "5": -0.05798,
+      "15": -0.47767,
+      "60": -1.08898
+    },
+    {
+      "symbol": "SP500",
+      "label": "S&P 500",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:35Z",
+      "price": 6890.68017578,
+      "5": -0.05685,
+      "15": -0.26184,
+      "60": -0.48568
+    },
+    {
+      "symbol": "DJ30",
+      "label": "Dow Jones",
+      "category": "index",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:35Z",
+      "price": 47639.03125,
+      "5": -0.05717,
+      "15": -0.11479,
+      "60": -0.06975
+    },
+    {
+      "symbol": "WTI",
+      "label": "خام WTI — عقد آجل",
+      "category": "energy",
+      "proxy": true,
+      "quotedAt": "2026-12-16T16:00:35Z",
+      "price": 77.87999725,
+      "5": -0.05134,
+      "15": -0.19224,
+      "60": 0.27037
+    },
+    {
+      "symbol": "BTCUSD",
+      "label": "Bitcoin",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:33Z",
+      "price": 42686.91015625,
+      "5": -0.03066,
+      "15": -0.25125,
+      "60": -1.31604
+    },
+    {
+      "symbol": "ETHUSD",
+      "label": "Ethereum",
+      "category": "crypto",
+      "proxy": false,
+      "quotedAt": "2026-12-16T16:10:30Z",
+      "price": 1311.58996582,
+      "5": -0.04649,
+      "15": -0.12717,
+      "60": -1.47977
     }
   ]
 }
