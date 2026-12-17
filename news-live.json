@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-17T00:58:17Z",
+  "updated_at": "2026-12-17T07:10:07Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "fee596bd81717be224d9",
+      "title": "الشيوخ الأميركي يقر بالإجماع حظر السيارات الصينية حتى 2042",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-17T06:57:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154619/%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%AE-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%82%D8%B1-%D8%A8%D8%A7%D9%84%D8%A5%D8%AC%D9%85%D8%A7%D8%B9-%D8%AD%D8%B8%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D8%AD%D8%AA%D9%89-2042",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/17/1714536.webp"
+    },
     {
       "id": "ea64b565070c3fec4316",
       "title": "الصين تتفوق في المواجهة التجارية مع أميركا.. وملفات شائكة في 2027",
@@ -331,28 +342,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/12/1714186.webp"
-    },
-    {
-      "id": "5cfd73750d9623aecbeb",
-      "title": "مجلس الشيوخ الأميركي يقر تمويل الحكومة لتجنب إغلاقها خلال الأعياد",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-12T06:13:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154330/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%AE-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%82%D8%B1-%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D9%84%D8%AA%D8%AC%D9%86%D8%A8-%D8%A5%D8%BA%D9%84%D8%A7%D9%82%D9%87%D8%A7-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/12/1714169.webp"
-    },
-    {
-      "id": "98250508944b85f113de",
-      "title": "مصر تحصل على 2.3 مليار دولار بعد استكمال مراجعات صندوق النقد",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-12T05:59:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154329/%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%B5%D9%84-%D8%B9%D9%84%D9%89-23-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B3%D8%AA%D9%83%D9%85%D8%A7%D9%84-%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A7%D8%AA-%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/12/1714168.webp"
     }
   ],
   "source_count": 2,
