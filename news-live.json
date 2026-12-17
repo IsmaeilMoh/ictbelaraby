@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-17T14:35:49Z",
+  "updated_at": "2026-12-17T19:18:56Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "e7854de7f5b15648361c",
+      "title": "هجوم سيبراني «كبير» يستهدف «أرديان» الفرنسية لإدارة الاستثمارات",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-17T16:11:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154655/%D9%87%D8%AC%D9%88%D9%85-%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A-%D9%83%D8%A8%D9%8A%D8%B1-%D9%8A%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A3%D8%B1%D8%AF%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/17/1714579.webp"
+    },
     {
       "id": "5837c28358a8d3697223",
       "title": "مطار زايد الدولي يحصد لقب أفضل المطارات في آسيا لعام 2027",
@@ -276,28 +287,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/12/1714228.webp"
-    },
-    {
-      "id": "d50ad466e42fea101527",
-      "title": "ترامب يوقّع قانوناً لتجنب الإغلاق الحكومي في الولايات المتحدة حتى مارس 2027",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-12T18:59:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154359/%D8%B9%D8%A7%D8%AC%D9%84-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D9%88%D9%82%D8%B9-%D9%82%D8%A7%D9%86%D9%88%D9%86%D8%A7-%D9%84%D8%AA%D8%AC%D9%86%D8%A8-%D8%A7%D9%84%D8%A5%D8%BA%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%AD%D8%AA%D9%89-%D9%85%D8%A7%D8%B1%D8%B3-2027",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/12/1714227.webp"
-    },
-    {
-      "id": "c37b437f9cee7aa7d191",
-      "title": "العالم يريد السفر.. ارتفاع التكاليف لا يوقف عطلات نهاية العام",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-12T15:36:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154354/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%84%D9%8A%D9%81-%D9%84%D8%A7-%D9%8A%D9%88%D9%82%D9%81-%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/12/1714211.webp"
     }
   ],
   "source_count": 2,
