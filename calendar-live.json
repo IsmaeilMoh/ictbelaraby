@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:13:35.027664Z",
+  "updatedAt": "2026-12-18T05:33:03.681331Z",
   "weekStart": "2026-12-14",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -1146,9 +1146,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-18T03:30:00+00:00-JPY-BOJ Policy Rate",
+      "id": "2026-12-18T02:53:00+00:00-JPY-BOJ Policy Rate",
       "title": "BOJ Policy Rate",
-      "date": "2026-12-18T03:30:00Z",
+      "date": "2026-12-18T02:53:00Z",
       "country": "JPY",
       "impact": "High",
       "forecast": "<1.50%",
@@ -1156,9 +1156,9 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-18T03:30:00+00:00-JPY-Monetary Policy Statement",
+      "id": "2026-12-18T02:53:00+00:00-JPY-Monetary Policy Statement",
       "title": "Monetary Policy Statement",
-      "date": "2026-12-18T03:30:00Z",
+      "date": "2026-12-18T02:53:00Z",
       "country": "JPY",
       "impact": "High",
       "forecast": "—",
