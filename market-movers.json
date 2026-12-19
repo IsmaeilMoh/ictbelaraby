@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T17:46:01.486667Z",
+  "updatedAt": "2026-12-19T20:36:29.231267Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -9,7 +9,7 @@
       "category": "forex",
       "change": -1.0756,
       "price": 1.0669,
-      "quotedAt": "2026-12-19T05:34:42Z",
+      "quotedAt": "2026-12-19T05:35:08Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/EURUSD/"
     },
@@ -19,7 +19,7 @@
       "category": "forex",
       "change": -1.1226,
       "price": 1.2772,
-      "quotedAt": "2026-12-19T05:34:42Z",
+      "quotedAt": "2026-12-19T05:35:09Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/GBPUSD/"
     },
@@ -59,7 +59,7 @@
       "category": "forex",
       "change": -0.9352,
       "price": 0.6462,
-      "quotedAt": "2026-12-19T14:33:42Z",
+      "quotedAt": "2026-12-19T14:32:12Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/AUDUSD/"
     },
@@ -69,7 +69,7 @@
       "category": "forex",
       "change": -0.7238,
       "price": 0.5349,
-      "quotedAt": "2026-12-19T14:33:42Z",
+      "quotedAt": "2026-12-19T19:28:12Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/NZDUSD/"
     },
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": 6.6138,
-      "price": 47159.99,
-      "quotedAt": "2026-12-19T17:45:45Z",
+      "change": 6.2531,
+      "price": 47000.42,
+      "quotedAt": "2026-12-19T20:36:26Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": 13.1601,
-      "price": 1561.14,
-      "quotedAt": "2026-12-19T17:45:38Z",
+      "change": 12.1301,
+      "price": 1546.93,
+      "quotedAt": "2026-12-19T20:36:26Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
