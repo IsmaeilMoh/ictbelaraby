@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T02:26:07.471385Z",
+  "updatedAt": "2026-12-20T08:39:34.821367Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -49,7 +49,7 @@
       "category": "forex",
       "change": 0.299,
       "price": 1.4423,
-      "quotedAt": "2026-12-19T22:00:41Z",
+      "quotedAt": "2026-12-20T05:20:19Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/USDCAD/"
     },
@@ -59,7 +59,7 @@
       "category": "forex",
       "change": -0.9352,
       "price": 0.6462,
-      "quotedAt": "2026-12-19T22:30:09Z",
+      "quotedAt": "2026-12-20T05:50:12Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/AUDUSD/"
     },
@@ -69,7 +69,7 @@
       "category": "forex",
       "change": -0.7238,
       "price": 0.5349,
-      "quotedAt": "2026-12-19T22:30:09Z",
+      "quotedAt": "2026-12-20T05:50:12Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/NZDUSD/"
     },
@@ -77,7 +77,7 @@
       "symbol": "XAUUSD",
       "label": "الذهب — عقود COMEX الآجلة",
       "category": "metals",
-      "change": -0.3171,
+      "change": -1.6104,
       "price": 3677.9,
       "quotedAt": "2026-12-18T21:59:56Z",
       "proxy": true,
@@ -87,7 +87,7 @@
       "symbol": "XAGUSD",
       "label": "الفضة — عقود COMEX الآجلة",
       "category": "metals",
-      "change": 3.3765,
+      "change": 0.4681,
       "price": 43.139,
       "quotedAt": "2026-12-18T21:59:56Z",
       "proxy": true,
@@ -127,7 +127,7 @@
       "symbol": "WTI",
       "label": "خام WTI — عقد آجل",
       "category": "energy",
-      "change": 4.0893,
+      "change": 6.0594,
       "price": 80.69,
       "quotedAt": "2026-12-18T21:59:53Z",
       "proxy": true,
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": 6.1913,
-      "price": 46711.99,
-      "quotedAt": "2026-12-20T02:26:03Z",
+      "change": 5.9082,
+      "price": 46587.48,
+      "quotedAt": "2026-12-20T08:39:30Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": 14.3601,
-      "price": 1553.97,
-      "quotedAt": "2026-12-20T02:26:00Z",
+      "change": 14.129,
+      "price": 1550.83,
+      "quotedAt": "2026-12-20T08:39:29Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
