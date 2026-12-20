@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-20T07:57:43Z",
+  "updated_at": "2026-12-20T14:24:40Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "7c544823e98367bb4715",
+      "title": "مطار القليعات في لبنان يشهد انطلاق أول رحلة دولية تجريبية",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-20T10:37:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154773/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A3%D9%88%D9%84-%D8%B1%D8%AD%D9%84%D8%A9-%D8%AF%D9%88%D9%84%D9%8A%D8%A9-%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9-%D9%85%D9%86-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D9%84%D9%8A%D8%B9%D8%A7%D8%AA-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/20/1714745.webp"
+    },
     {
       "id": "a0b076bdb0a915e4de35",
       "title": "لماذا لا تتاجر إفريقيا مع نفسها؟.. 60% من التكلفة تنشأ داخل الحدود",
@@ -287,50 +298,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/15/1714416.webp"
-    },
-    {
-      "id": "9e85821b188bb2d9f915",
-      "title": "مؤشر أسعار المنتجين الأساسي السنوي في أميركا يرتفع 4.9% في نوفمبر",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-15T13:35:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154515/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-49-%D9%81%D9%8A-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-%D8%B9%D9%84%D9%89-%D8%A3%D8%B3%D8%A7%D8%B3-%D8%B3%D9%86%D9%88%D9%8A",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/15/1714410.webp"
-    },
-    {
-      "id": "ec080d3f8f4d96b39f1e",
-      "title": "سوريا تمنح «سبيس إكس» ترخيصاً لتشغيل خدمة ستارلينك",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-15T12:37:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154512/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D9%85%D9%86%D8%AD-%D8%B3%D8%A8%D9%8A%D8%B3-%D8%A5%D9%83%D8%B3-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%D8%A7-%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D8%AE%D8%AF%D9%85%D8%A9-%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%D9%8A%D9%86%D9%83",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/15/1714405.webp"
-    },
-    {
-      "id": "d1aab7da2ce0ae3ba881",
-      "title": "التجارة والطاقة والذكاء الاصطناعي.. 7 ملفات تتصدر قمة العشرين",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-15T11:01:00Z",
-      "url": "https://cnnbusinessarabic.com/economic-stories/1154499/%D8%A3%D8%A8%D8%B1%D8%B2-%D9%85%D8%A7-%D8%AC%D8%A7%D8%A1-%D9%81%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/15/1714387.webp"
-    },
-    {
-      "id": "9938f0368ad60b845430",
-      "title": "إعفاءات تصل إلى 10 سنوات.. سلطنة عُمان تعزز جاذبية مناطقها الاقتصادية",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-15T09:27:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154496/%D8%A5%D8%B9%D9%81%D8%A7%D8%A1%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-10-%D8%B3%D9%86%D9%88%D8%A7%D8%AA-%D8%B3%D9%84%D8%B7%D9%86%D8%A9-%D8%B9%D9%85%D8%A7%D9%86-%D8%AA%D8%B9%D8%B2%D8%B2-%D8%AC%D8%A7%D8%B0%D8%A8%D9%8A%D8%A9-%D9%85%D9%86%D8%A7%D8%B7%D9%82%D9%87%D8%A7-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/15/1714385.webp"
     }
   ],
   "source_count": 2,
