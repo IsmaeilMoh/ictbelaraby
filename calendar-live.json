@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:27:46.455673Z",
+  "updatedAt": "2026-12-23T10:20:35.148847Z",
   "weekStart": "2026-12-21",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -216,16 +216,6 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-23T07:02:00+00:00-CNY-Foreign Direct Investment ytd/y",
-      "title": "Foreign Direct Investment ytd/y",
-      "date": "2026-12-23T07:02:00Z",
-      "country": "CNY",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "-2.4%",
-      "actual": "—"
-    },
-    {
       "id": "2026-12-23T09:00:00+00:00-CHF-UBS Economic Expectations",
       "title": "UBS Economic Expectations",
       "date": "2026-12-23T09:00:00Z",
@@ -373,6 +363,16 @@
       "impact": "High",
       "forecast": "—",
       "previous": "—",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-24T07:02:00+00:00-CNY-Foreign Direct Investment ytd/y",
+      "title": "Foreign Direct Investment ytd/y",
+      "date": "2026-12-24T07:02:00Z",
+      "country": "CNY",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "-2.4%",
       "actual": "—"
     },
     {
