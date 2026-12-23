@@ -1,31 +1,64 @@
 {
-  "updatedAt": "2026-12-23T01:17:15.145377Z",
+  "updatedAt": "2026-12-23T07:36:49.744053Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
   "items": [
     {
+      "symbol": "EURUSD",
+      "label": "يورو / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-23T07:36:08Z",
+      "price": 1.06849027,
+      "5": 0.0,
+      "15": -0.03205,
+      "60": 0.04274
+    },
+    {
+      "symbol": "GBPUSD",
+      "label": "جنيه / دولار",
+      "category": "forex",
+      "proxy": false,
+      "quotedAt": "2026-12-23T07:36:08Z",
+      "price": 1.2764219,
+      "5": -0.01914,
+      "15": -0.04468,
+      "60": 0.01149
+    },
+    {
       "symbol": "AUDUSD",
       "label": "أسترالي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-23T01:16:11Z",
-      "price": 0.65070277,
-      "5": -0.02603,
-      "15": -0.03254,
-      "60": -0.0065
+      "quotedAt": "2026-12-23T07:36:08Z",
+      "price": 0.64922416,
+      "5": 0.0,
+      "15": -0.04544,
+      "60": 0.00649
     },
     {
       "symbol": "NZDUSD",
       "label": "نيوزيلندي / دولار",
       "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-23T01:16:11Z",
-      "price": 0.53879315,
-      "5": -0.04309,
-      "15": -0.05387,
-      "60": -0.05926
+      "quotedAt": "2026-12-23T07:36:08Z",
+      "price": 0.53668225,
+      "5": -0.00536,
+      "15": -0.03757,
+      "60": 0.00536
+    },
+    {
+      "symbol": "XAGUSD",
+      "label": "الفضة — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-23T07:26:12Z",
+      "price": 41.46500015,
+      "5": 0.02412,
+      "15": 0.48467,
+      "60": 0.98636
     }
   ]
 }
