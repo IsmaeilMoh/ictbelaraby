@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:31:59.602150Z",
+  "updatedAt": "2026-12-24T10:35:55.401547Z",
   "weekStart": "2026-12-21",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -366,23 +366,13 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-24T01:05:00+00:00-JPY-BOJ Gov Ueda Speaks",
+      "id": "2026-12-24T03:44:00+00:00-JPY-BOJ Gov Ueda Speaks",
       "title": "BOJ Gov Ueda Speaks",
-      "date": "2026-12-24T01:05:00Z",
+      "date": "2026-12-24T03:44:00Z",
       "country": "JPY",
       "impact": "High",
       "forecast": "—",
       "previous": "—",
-      "actual": "—"
-    },
-    {
-      "id": "2026-12-24T07:02:00+00:00-CNY-Foreign Direct Investment ytd/y",
-      "title": "Foreign Direct Investment ytd/y",
-      "date": "2026-12-24T07:02:00Z",
-      "country": "CNY",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "-2.4%",
       "actual": "—"
     },
     {
@@ -463,6 +453,16 @@
       "impact": "Holiday",
       "forecast": "—",
       "previous": "—",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-25T07:02:00+00:00-CNY-Foreign Direct Investment ytd/y",
+      "title": "Foreign Direct Investment ytd/y",
+      "date": "2026-12-25T07:02:00Z",
+      "country": "CNY",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "-2.4%",
       "actual": "—"
     },
     {
