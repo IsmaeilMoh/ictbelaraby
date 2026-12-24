@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-24T08:43:54Z",
+  "updated_at": "2026-12-24T16:24:13Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "e37f78f0e0d3cf3d14d8",
+      "title": "مصر مركز لوجستي للنفط والحبوب الروسية.. مكاسب التجارة أم مخاطر العقوبات؟",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-24T12:57:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154981/%D9%85%D8%B5%D8%B1-%D9%85%D8%B1%D9%83%D8%B2-%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A-%D9%84%D9%84%D9%86%D9%81%D8%B7-%D9%88%D8%A7%D9%84%D8%AD%D8%A8%D9%88%D8%A8-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A3%D9%85-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/24/1715064.webp"
+    },
+    {
+      "id": "f08376aa36a218571dc1",
+      "title": "تركيا والعراق يستهدفان بدء تنفيذ مشروع «طريق التنمية» مطلع 2027",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-24T10:25:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1154975/%D8%B9%D9%86%D9%88%D8%A7%D9%86",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/24/1715057.webp"
+    },
     {
       "id": "38cdd5341b2b23d072ac",
       "title": "صادرات النفط السعودية تقفز 49% في أكتوبر إلى أعلى مستوى منذ 4 سنوات",
@@ -232,17 +254,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/19/1714731.webp"
-    },
-    {
-      "id": "b5fe7eec534e4b13455e",
-      "title": "التضخم في سلطنة عُمان يسجل 2.5% خلال نوفمبر 2026",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-19T09:31:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154740/%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%81%D9%8A-%D8%B3%D9%84%D8%B7%D9%86%D8%A9-%D8%B9%D9%85%D8%A7%D9%86-%D9%8A%D8%B3%D8%AC%D9%84-25-%D8%AE%D9%84%D8%A7%D9%84-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026",
-      "priority": 4,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/19/1714689.webp"
     }
   ],
   "source_count": 2,
