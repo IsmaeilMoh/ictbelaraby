@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T10:44:39.633384Z",
+  "updatedAt": "2026-12-25T18:47:57.883675Z",
   "weekStart": "2026-12-21",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -456,16 +456,6 @@
       "actual": "—"
     },
     {
-      "id": "2026-12-25T07:02:00+00:00-CNY-Foreign Direct Investment ytd/y",
-      "title": "Foreign Direct Investment ytd/y",
-      "date": "2026-12-25T07:02:00Z",
-      "country": "CNY",
-      "impact": "Low",
-      "forecast": "—",
-      "previous": "-2.4%",
-      "actual": "—"
-    },
-    {
       "id": "2026-12-25T07:02:00+00:00-EUR-German Bank Holiday",
       "title": "German Bank Holiday",
       "date": "2026-12-25T07:02:00Z",
@@ -493,6 +483,16 @@
       "impact": "Holiday",
       "forecast": "—",
       "previous": "—",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-25T09:00:00+00:00-CNY-Foreign Direct Investment ytd/y",
+      "title": "Foreign Direct Investment ytd/y",
+      "date": "2026-12-25T09:00:00Z",
+      "country": "CNY",
+      "impact": "Low",
+      "forecast": "—",
+      "previous": "-2.4%",
       "actual": "—"
     },
     {
