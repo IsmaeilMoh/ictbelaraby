@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T18:47:45.265857Z",
+  "updatedAt": "2026-12-26T22:29:57.876603Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -19,7 +19,7 @@
       "category": "forex",
       "change": 0.1017,
       "price": 1.2796,
-      "quotedAt": "2026-12-25T22:29:44Z",
+      "quotedAt": "2026-12-26T22:15:42Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/GBPUSD/"
     },
@@ -127,8 +127,8 @@
       "symbol": "WTI",
       "label": "خام WTI — عقد آجل",
       "category": "energy",
-      "change": -1.2326,
-      "price": 80.93,
+      "change": -1.5987,
+      "price": 80.63,
       "quotedAt": "2026-12-24T18:44:59Z",
       "proxy": true,
       "url": "https://www.tradingview.com/symbols/USOIL/"
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": 3.3627,
-      "price": 49597.07,
-      "quotedAt": "2026-12-26T18:47:41Z",
+      "change": 2.3389,
+      "price": 49105.83,
+      "quotedAt": "2026-12-26T22:29:54Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": 2.3223,
-      "price": 1580.89,
-      "quotedAt": "2026-12-26T18:47:39Z",
+      "change": 1.6686,
+      "price": 1570.79,
+      "quotedAt": "2026-12-26T22:29:52Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
