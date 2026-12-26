@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-26T08:32:49Z",
+  "updated_at": "2026-12-26T15:14:21Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "cac428793c42efdd3e9a",
+      "title": "الحكومة العراقية تستكمل مناقشة موازنة 2027 تمهيداً لإحالتها إلى البرلمان",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-26T10:17:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1155035/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D9%83%D9%85%D9%84-%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-2027-%D8%AA%D9%85%D9%87%D9%8A%D8%AF%D8%A7-%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%AA%D9%87%D8%A7-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/26/1715154.webp"
+    },
     {
       "id": "8ae3fd5b74451c8da7a9",
       "title": "الاستثمار الأجنبي يبدّل بوصلته في الصين.. التكنولوجيا أولاً",
@@ -243,50 +254,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/22/1714877.webp"
-    },
-    {
-      "id": "b54639c37c49ca484d82",
-      "title": "اقتصاد إيطاليا يقترب من الركود.. والتضخم يهدد آفاق النمو في 2027",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-21T13:28:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154828/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A7-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%8A%D9%87%D8%AF%D8%AF-%D8%A2%D9%81%D8%A7%D9%82-%D8%A7%D9%84%D9%86%D9%85%D9%88-%D9%81%D9%8A-2027",
-      "priority": 4,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/21/1714832.webp"
-    },
-    {
-      "id": "c0795756c517bb622b23",
-      "title": "مبيعات التجزئة في بريطانيا تتراجع خلال ديسمبر.. والأسوأ قادم في يناير",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-21T12:24:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154824/%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9-%D9%81%D9%8A-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%AE%D9%84%D8%A7%D9%84-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A3-%D9%82%D8%A7%D8%AF%D9%85-%D9%81%D9%8A-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/21/1714823.webp"
-    },
-    {
-      "id": "9245ce47dbe3a0521f6c",
-      "title": "التضخم السنوي في المغرب يتسارع إلى أعلى مستوى منذ ديسمبر 2023",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-21T11:17:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154819/%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%AA%D8%B3%D8%A7%D8%B1%D8%B9-%D8%A5%D9%84%D9%89-%D8%A3%D8%B9%D9%84%D9%89-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D9%85%D9%86%D8%B0-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2023",
-      "priority": 4,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/21/1714824.webp"
-    },
-    {
-      "id": "da6f194c1f337142522f",
-      "title": "التضخم في قطر يتباطأ إلى 2.67% خلال نوفمبر 2026",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-21T10:25:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1154816/%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%81%D9%8A-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AA%D8%A8%D8%A7%D8%B7%D8%A3-%D8%A5%D9%84%D9%89-267-%D8%AE%D9%84%D8%A7%D9%84-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026",
-      "priority": 4,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/21/1714820.webp"
     }
   ],
   "source_count": 2,
