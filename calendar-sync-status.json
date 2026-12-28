@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-27T19:51:20.079105Z",
+  "checkedAt": "2026-12-28T01:18:01.122269Z",
   "thisWeek": {
     "ok": true,
-    "count": 2,
+    "count": 35,
     "coverage": "full"
   },
   "nextWeek": {
     "ok": true,
-    "count": 35,
-    "coverage": "full",
-    "via": "current-week rollover"
+    "count": 2,
+    "coverage": "partial",
+    "primaryError": "403 Client Error: Forbidden for url: https://www.forexfactory.com/calendar?week=jan4.2027"
   }
 }
