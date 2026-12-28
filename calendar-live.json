@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:46:58.302940Z",
+  "updatedAt": "2026-12-28T22:37:51.920937Z",
   "weekStart": "2026-12-28",
   "source": "Forex Factory",
   "sourceUrl": "https://www.forexfactory.com/calendar",
@@ -73,6 +73,16 @@
       "impact": "Low",
       "forecast": "0.5%",
       "previous": "0.9%",
+      "actual": "—"
+    },
+    {
+      "id": "2026-12-28T14:30:00+00:00-USD-President Trump Speaks",
+      "title": "President Trump Speaks",
+      "date": "2026-12-28T14:30:00Z",
+      "country": "USD",
+      "impact": "Medium",
+      "forecast": "—",
+      "previous": "—",
       "actual": "—"
     },
     {
