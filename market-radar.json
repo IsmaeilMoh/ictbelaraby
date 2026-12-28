@@ -1,31 +1,37 @@
 {
-  "updatedAt": "2026-12-27T20:09:13.360376Z",
+  "updatedAt": "2026-12-28T00:07:10.914692Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "intervalMinutes": 5,
   "windowBasis": "5-minute chart close comparisons",
   "isRealtime": false,
   "items": [
     {
-      "symbol": "BTCUSD",
-      "label": "Bitcoin",
-      "category": "crypto",
+      "symbol": "AUDUSD",
+      "label": "أسترالي / دولار",
+      "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-27T20:09:07Z",
-      "price": 50046.5,
-      "5": 0.01011,
-      "15": -0.23785,
-      "60": -0.16069
+      "quotedAt": "2026-12-28T00:05:43Z",
+      "price": 0.65133852,
+      "5": 0.04559
     },
     {
-      "symbol": "ETHUSD",
-      "label": "Ethereum",
-      "category": "crypto",
+      "symbol": "NZDUSD",
+      "label": "نيوزيلندي / دولار",
+      "category": "forex",
       "proxy": false,
-      "quotedAt": "2026-12-27T20:09:10Z",
-      "price": 1603.91003418,
-      "5": 0.00125,
-      "15": -0.1463,
-      "60": -0.22084
+      "quotedAt": "2026-12-28T00:05:43Z",
+      "price": 0.53934526,
+      "5": 0.03237
+    },
+    {
+      "symbol": "XAGUSD",
+      "label": "الفضة — عقود COMEX الآجلة",
+      "category": "metals",
+      "proxy": true,
+      "quotedAt": "2026-12-27T23:56:28Z",
+      "price": 42.70500183,
+      "5": -0.09357,
+      "15": -0.12862
     }
   ]
 }
