@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:42:00.329205Z",
+  "updatedAt": "2026-12-31T17:18:25.703278Z",
   "weekStart": "2027-01-04",
   "source": "XOOMAR (US high-impact excerpt)",
   "sourceUrl": "https://xoomar.com/economic-calendar-api",
@@ -13,7 +13,7 @@
       "impact": "High",
       "forecast": "—",
       "actual": "—",
-      "previous": "—"
+      "previous": "188.0000"
     },
     {
       "id": "us-2027-01-08T13:30:00+00:00-Nonfarm Payrolls (Employment Situation)",
