@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-31T10:38:04Z",
+  "updated_at": "2026-12-31T18:38:12Z",
   "mode": "rss-attributed",
   "items": [
+    {
+      "id": "39a28099f75cf85be984",
+      "title": "صندوق النقد العربي يتوقع نمو الاقتصادات العربية 5.6% في 2027",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-31T14:45:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1155277/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D9%86%D9%85%D9%88-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-56-%D9%81%D9%8A-2027",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/31/1715572.webp"
+    },
+    {
+      "id": "8400331a92ff3a68fa1f",
+      "title": "طلبات إعانة البطالة الأميركية الأسبوعية ترتفع إلى 188 ألفاً بأقل من التوقعات",
+      "tag": "اقتصاد",
+      "src": "CNN Business Arabic",
+      "date": "2026-12-31T14:23:00Z",
+      "url": "https://cnnbusinessarabic.com/sectors/1155275/%D8%B7%D9%84%D8%A8%D8%A7%D8%AA-%D8%A5%D8%B9%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9-%D8%AA%D8%B1%D8%AA%D9%81%D8%B9-%D8%A5%D9%84%D9%89-188-%D8%A3%D9%84%D9%81%D8%A7-%D8%A8%D8%A3%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA",
+      "priority": 2,
+      "language": "ar",
+      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/31/1715571.webp"
+    },
     {
       "id": "899731b742c1cd84b74f",
       "title": "عجز الحساب الجاري لمصر يتراجع 12.3% في 3 أشهر",
       "tag": "اقتصاد",
       "src": "CNN Business Arabic",
-      "date": "2026-12-31T10:23:00Z",
+      "date": "2026-12-31T12:24:00Z",
       "url": "https://cnnbusinessarabic.com/sectors/1155269/%D8%B9%D8%AC%D8%B2-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D9%84%D9%85%D8%B5%D8%B1-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-123-%D9%81%D9%8A-3-%D8%A3%D8%B4%D9%87%D8%B1",
       "priority": 2,
       "language": "ar",
@@ -364,17 +386,6 @@
       "priority": 2,
       "language": "ar",
       "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/26/1715217.webp"
-    },
-    {
-      "id": "acb5ad24514d7b1d3ee5",
-      "title": "من سيدفع فاتورة الشيخوخة؟.. التقاعد يتحول إلى تحدٍ اقتصادي عالمي",
-      "tag": "اقتصاد",
-      "src": "CNN Business Arabic",
-      "date": "2026-12-26T20:40:00Z",
-      "url": "https://cnnbusinessarabic.com/sectors/1155049/%D9%85%D9%86-%D8%B3%D9%8A%D8%AF%D9%81%D8%B9-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D9%88%D8%AE%D8%A9-%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B9%D8%AF-%D9%8A%D8%AA%D8%AD%D9%88%D9%84-%D8%A5%D9%84%D9%89-%D8%AA%D8%AD%D8%AF-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A-%D8%B9%D8%A7%D9%84%D9%85%D9%8A",
-      "priority": 2,
-      "language": "ar",
-      "image": "https://cnnbusinessarabic.com/businesscnn/uploads/images/2026/12/26/1715214.webp"
     }
   ],
   "source_count": 2,
