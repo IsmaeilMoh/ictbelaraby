@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T02:56:47.465882Z",
+  "updatedAt": "2027-01-02T10:12:41.915958Z",
   "source": "Yahoo Finance public chart feed (unofficial)",
   "changeBasis": "Yahoo chart previous close; not uniform 24h",
   "items": [
@@ -49,7 +49,7 @@
       "category": "forex",
       "change": 0.8155,
       "price": 1.4464,
-      "quotedAt": "2027-01-02T00:00:00Z",
+      "quotedAt": "2027-01-02T05:20:23Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/USDCAD/"
     },
@@ -59,7 +59,7 @@
       "category": "forex",
       "change": -0.4916,
       "price": 0.6478,
-      "quotedAt": "2027-01-02T00:29:45Z",
+      "quotedAt": "2027-01-02T05:49:45Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/AUDUSD/"
     },
@@ -69,7 +69,7 @@
       "category": "forex",
       "change": -1.3173,
       "price": 0.5319,
-      "quotedAt": "2027-01-02T00:29:45Z",
+      "quotedAt": "2027-01-02T05:49:45Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/NZDUSD/"
     },
@@ -137,9 +137,9 @@
       "symbol": "BTCUSD",
       "label": "Bitcoin",
       "category": "crypto",
-      "change": -1.6775,
-      "price": 47227.33,
-      "quotedAt": "2027-01-02T02:56:40Z",
+      "change": -2.2522,
+      "price": 46951.26,
+      "quotedAt": "2027-01-02T10:12:37Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/BTCUSD/"
     },
@@ -147,9 +147,9 @@
       "symbol": "ETHUSD",
       "label": "Ethereum",
       "category": "crypto",
-      "change": 0.4504,
-      "price": 1543.15,
-      "quotedAt": "2027-01-02T02:56:41Z",
+      "change": -0.9472,
+      "price": 1521.68,
+      "quotedAt": "2027-01-02T10:12:37Z",
       "proxy": false,
       "url": "https://www.tradingview.com/symbols/ETHUSD/"
     }
