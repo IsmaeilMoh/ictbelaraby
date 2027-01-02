@@ -1,0 +1,254 @@
+{
+  "schema": "ict-research-monitor/1",
+  "startedAt": "2027-01-02T16:38:52.311Z",
+  "lastCycleAt": "2027-01-02T16:38:52.749Z",
+  "targets": {
+    "crypto:BTCUSDT:15": {
+      "market": "crypto",
+      "symbol": "BTCUSDT",
+      "frame": "15",
+      "lastAttempt": "2027-01-02T16:38:52.506Z",
+      "source": "Bybit V5 USDT",
+      "status": "blocked",
+      "lastCompleteAt": null,
+      "modelCount": 0,
+      "error": "BYBIT_HTTP_403",
+      "reason": "provider_access_denied",
+      "consecutiveFailures": 2,
+      "lastHealthyAt": "2027-01-02T02:30:00.000Z",
+      "lastRecoveredAt": "2027-01-02T02:43:42.697Z",
+      "blockedSince": "2027-01-02T09:38:57.568Z",
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2027-01-02T09:38:57.568Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2027-01-02T02:43:42.697Z",
+          "since": "2026-12-31T19:04:42.699Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-31T19:04:42.699Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-31T11:39:29.715Z",
+          "since": "2026-12-26T22:42:01.664Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-26T22:42:01.664Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-26T18:57:11.711Z",
+          "since": "2026-12-16T14:18:14.029Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-16T14:18:14.029Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-16T13:22:44.968Z",
+          "since": "2026-12-05T18:11:29.540Z"
+        }
+      ]
+    },
+    "crypto:BTCUSDT:5": {
+      "market": "crypto",
+      "symbol": "BTCUSDT",
+      "frame": "5",
+      "lastAttempt": "2027-01-02T16:38:52.663Z",
+      "source": "Bybit V5 USDT",
+      "status": "blocked",
+      "lastCompleteAt": null,
+      "modelCount": 0,
+      "error": "BYBIT_HTTP_403",
+      "reason": "provider_access_denied",
+      "consecutiveFailures": 2,
+      "lastHealthyAt": "2027-01-02T02:40:00.000Z",
+      "lastRecoveredAt": "2027-01-02T02:43:43.357Z",
+      "blockedSince": "2027-01-02T09:38:57.710Z",
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2027-01-02T09:38:57.710Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2027-01-02T02:43:43.357Z",
+          "since": "2026-12-31T19:04:42.817Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-31T19:04:42.817Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-31T11:39:30.343Z",
+          "since": "2026-12-26T22:42:01.811Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-26T22:42:01.811Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-26T18:57:12.362Z",
+          "since": "2026-12-16T14:18:14.080Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-16T14:18:14.080Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-16T13:22:45.539Z",
+          "since": "2026-12-05T18:11:29.730Z"
+        }
+      ]
+    },
+    "crypto:ETHUSDT:15": {
+      "market": "crypto",
+      "symbol": "ETHUSDT",
+      "frame": "15",
+      "lastAttempt": "2027-01-02T16:38:52.725Z",
+      "source": "Bybit V5 USDT",
+      "status": "blocked",
+      "lastCompleteAt": null,
+      "modelCount": 0,
+      "error": "BYBIT_HTTP_403",
+      "reason": "provider_access_denied",
+      "consecutiveFailures": 2,
+      "lastHealthyAt": "2027-01-02T02:30:00.000Z",
+      "lastRecoveredAt": "2027-01-02T02:43:43.592Z",
+      "blockedSince": "2027-01-02T09:38:57.771Z",
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2027-01-02T09:38:57.771Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2027-01-02T02:43:43.592Z",
+          "since": "2026-12-31T19:04:42.885Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-31T19:04:42.885Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-31T11:39:30.577Z",
+          "since": "2026-12-26T22:42:01.866Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-26T22:42:01.866Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-26T18:57:12.587Z",
+          "since": "2026-12-16T14:18:14.097Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-16T14:18:14.097Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-16T13:22:45.770Z",
+          "since": "2026-12-05T18:11:29.787Z"
+        }
+      ]
+    },
+    "crypto:ETHUSDT:5": {
+      "market": "crypto",
+      "symbol": "ETHUSDT",
+      "frame": "5",
+      "lastAttempt": "2027-01-02T16:38:52.737Z",
+      "source": "Bybit V5 USDT",
+      "status": "blocked",
+      "lastCompleteAt": null,
+      "modelCount": 0,
+      "error": "BYBIT_HTTP_403",
+      "reason": "provider_access_denied",
+      "consecutiveFailures": 2,
+      "lastHealthyAt": "2027-01-02T02:40:00.000Z",
+      "lastRecoveredAt": "2027-01-02T02:43:44.066Z",
+      "blockedSince": "2027-01-02T09:38:57.781Z",
+      "sourceHistory": [
+        {
+          "kind": "blocked",
+          "at": "2027-01-02T09:38:57.781Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2027-01-02T02:43:44.066Z",
+          "since": "2026-12-31T19:04:42.895Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-31T19:04:42.895Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-31T11:39:31.031Z",
+          "since": "2026-12-26T22:42:01.875Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-26T22:42:01.875Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-26T18:57:13.049Z",
+          "since": "2026-12-16T14:18:14.100Z"
+        },
+        {
+          "kind": "blocked",
+          "at": "2026-12-16T14:18:14.100Z",
+          "reason": "provider_access_denied"
+        },
+        {
+          "kind": "recovered",
+          "at": "2026-12-16T13:22:46.460Z",
+          "since": "2026-12-05T18:11:29.798Z"
+        }
+      ]
+    }
+  },
+  "observations": [],
+  "forward": {
+    "crypto:BTCUSDT:15": [],
+    "crypto:BTCUSDT:5": [],
+    "crypto:ETHUSDT:15": [],
+    "crypto:ETHUSDT:5": []
+  },
+  "cycleCount": 569,
+  "readyForExecution": false,
+  "limitations": [
+    "لا توجد تغذية Bid/Ask تنفيذية",
+    "بوابة الأخبار اختيارية وتفشل بالإغلاق عند نقص التغطية",
+    "لا تُرسل إشعارات Push",
+    "نتائج بحثية وليست صفقات أو توصيات معتمدة"
+  ]
+}
